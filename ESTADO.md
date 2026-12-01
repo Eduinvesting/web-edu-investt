@@ -1,6 +1,6 @@
 # ESTADO.md — Estado del proyecto
 
-_Última actualización: 20 de noviembre de 2026 (traspaso al chat madre)._
+_Última actualización: 1 de diciembre de 2026 (páginas legales publicadas)._
 
 ## Resumen en una línea
 
@@ -8,8 +8,9 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 
 ## Enlaces
 
-- Web publicada: https://eduinvesting.github.io/web-edu-investt/
-- Versión de prueba (Mercury): https://eduinvesting.github.io/web-edu-investt/preview-mercury.html
+- Web publicada: https://eduinvest.es (la dirección antigua de GitHub redirige aquí)
+- Aviso legal: https://eduinvest.es/aviso-legal.html · Privacidad: https://eduinvest.es/privacidad.html
+- Versión de prueba (Mercury): https://eduinvest.es/preview-mercury.html
 - Repositorio: https://github.com/Eduinvesting/web-edu-investt (rama `claude/wizardly-cannon-nz73cm`)
 - Pull request abierta: https://github.com/Eduinvesting/web-edu-investt/pull/1
 
@@ -30,6 +31,8 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 01/12/2026 | Fase 1 (parte 2): `privacidad.html` (versión básica, pendiente de revisión jurídica en la Fase 4) enlazada desde el formulario y el pie; «Aviso legal» del pie apunta al descargo de responsabilidad (el aviso legal LSSI completo llega en la Fase 4); posición en oro declarada en el artículo; quitadas las tarjetas «Próximamente» #02 y #03; pie sin «sin conflictos de interés» | `18cbbfd` |
 | 01/12/2026 | Línea fija de conflictos de interés en el pie (aprobada por Edu); va también en la plantilla de cada número (paso 5.7) | `b5247cf` |
 | 01/12/2026 | Dominio propio: archivo `CNAME` con `eduinvest.es` (comprado en DonDominio; DNS: 4 registros A de GitHub Pages y `www` → `eduinvesting.github.io`) | (este commit) |
+| 01/12/2026 | Fase 4: `aviso-legal.html` nuevo y enlazado desde el pie; `privacidad.html` completada (contacto hola@eduinvest.es, ImprovMX, cláusulas contractuales tipo de Beehiiv, base y plazo de los mensajes, sin decisiones automatizadas, cookies antibots de Beehiiv por su nombre); nota de privacidad del formulario con la información básica; quitadas frases de «compra/vende» y «gestión de cartera»; el formulario simulado de la prueba ya no dice que suscribe. Revisión contra la LSSI (BOE), el RGPD y el acuerdo de datos de Beehiiv en `../legal-revision.md` | `0fe9ad4` |
+| 01/12/2026 | Arreglado el menú del móvil: una llave `}` de más en el CSS anulaba la regla de 720 px (no salía el botón ☰ y no se apilaban las columnas); botón «Suscribirme» del menú legible | `ac66ea1` |
 
 ## Pendiente (por prioridad)
 
@@ -38,12 +41,12 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
    - Mantener el **embed de Beehiiv** (no el formulario píldora simulado de la prueba). Opciones: poner el embed en el hero y/o en el CTA final, y ajustar su estilo desde el panel de Beehiiv.
    - Conservar el modal del artículo del oro, la sección Sobre mí, el aviso de privacidad y el disclaimer literal.
    - Quitar `noindex` (la prueba lo tiene) y decidir si se borra `preview-mercury.html` después.
-3. **Corregir cifras del artículo del oro** (`index.html`, caja de datos y texto del `#modal-oro`). Se escribieron sin verificar con fuentes. Probablemente incorrectas:
+3. ~~**Corregir cifras del artículo del oro**~~ **Resuelto el 20/11 (`fb3086a`).** (`index.html`, caja de datos y texto del `#modal-oro`). Se escribieron sin verificar con fuentes. Probablemente incorrectas:
    - «+68 % subida del oro en 2020» → según datos de entrenamiento, en torno a un **25 %**.
    - «−28 % caída del oro en 2022» → cerró **prácticamente plano**.
    - Verificar también: correlación −0,82 con TIPS 10Y, «más de 1.000 toneladas compradas por bancos centrales en 2023» y «~10 % de demanda industrial».
    - Verificar con una fuente antes de cambiar y avisar al usuario.
-4. **Páginas legales.** Los enlaces `#politica-privacidad` y `#aviso-legal` **no llevan a ningún sitio**. Para una web española que recoge emails hacen falta Política de Privacidad (RGPD) y Aviso Legal (LSSI). Crear `privacidad.html` y `aviso-legal.html` con los datos que dé el usuario (titular, email de contacto…). No inventar datos personales.
+4. ~~**Páginas legales.**~~ **Resuelto el 01/12 (`0fe9ad4`).** Queda: formulario de Beehiiv que se cargue solo al pulsar (cookies, Fase 3). Los enlaces `#politica-privacidad` y `#aviso-legal` **no llevan a ningún sitio**. Para una web española que recoge emails hacen falta Política de Privacidad (RGPD) y Aviso Legal (LSSI). Crear `privacidad.html` y `aviso-legal.html` con los datos que dé el usuario (titular, email de contacto…). No inventar datos personales.
 5. **Consentimiento en el formulario de Beehiiv.** El documento original pedía una casilla de privacidad obligatoria; desde el 03/09 solo hay un texto. Preguntar al usuario si añadir el consentimiento desde la configuración del formulario en Beehiiv (no seguro de lo que exige la ley exactamente).
 6. **Ediciones #02 y #03** (ahora «Próximamente»). Usar la skill `nuevo-articulo`:
    - #02 «La ilusión del depósito bancario: lo que el 3 % no te cuenta» (inflación, ahorro, coste de no hacer nada).
