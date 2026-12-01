@@ -28,7 +28,8 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 20/11/2026 | Repo clonado en el ordenador del usuario; primera publicación desde el chat madre | `f9a0c5d` |
 | 20/11/2026 | Fase 1 (parte 1): cifras del oro verificadas y corregidas con fuentes (WGC, RBC, FRED) y nota de corrección; maqueta «#47» sustituida por un ejemplo sin fecha falsa; quitado el enlace duplicado «Filosofía»; «cartera familiar» → «Invierto mi propio dinero»; titular de artículos comprobable; quitada la horquilla 5-15 % de oro en cartera (sonaba a recomendación) | `fb3086a` |
 | 01/12/2026 | Fase 1 (parte 2): `privacidad.html` (versión básica, pendiente de revisión jurídica en la Fase 4) enlazada desde el formulario y el pie; «Aviso legal» del pie apunta al descargo de responsabilidad (el aviso legal LSSI completo llega en la Fase 4); posición en oro declarada en el artículo; quitadas las tarjetas «Próximamente» #02 y #03; pie sin «sin conflictos de interés» | `18cbbfd` |
-| 01/12/2026 | Línea fija de conflictos de interés en el pie (aprobada por Edu); va también en la plantilla de cada número (paso 5.7) | (este commit) |
+| 01/12/2026 | Línea fija de conflictos de interés en el pie (aprobada por Edu); va también en la plantilla de cada número (paso 5.7) | `b5247cf` |
+| 01/12/2026 | Dominio propio: archivo `CNAME` con `eduinvest.es` (comprado en DonDominio; DNS: 4 registros A de GitHub Pages y `www` → `eduinvesting.github.io`) | (este commit) |
 
 ## Pendiente (por prioridad)
 
