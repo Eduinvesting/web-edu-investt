@@ -9,6 +9,11 @@
   <meta property="og:title" content="La Letra Pequeña — @eduinvest" />
   <meta property="og:description" content="La letra pequeña del dinero, leída con calma. Cada lunes, con fuentes y sin recomendaciones." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://eduinvest.es/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:url" content="https://eduinvest.es/" />
   <link rel="preload" href="fonts/SourceSans3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="edu.webp" as="image" type="image/webp" />
@@ -46,7 +51,8 @@
     /* ---------- Cabecera ---------- */
     .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; padding: 12px var(--margen); background: rgba(245,244,239,.9); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s; }
     .nav.con-borde { border-bottom-color: var(--borde); }
-    .nav .marca { font-weight: 700; font-size: 1.15rem; color: var(--tinta); text-decoration: none; }
+    .nav .marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; }
+    .nav .marca img { height: 34px; width: auto; display: block; }
     .nav .marca small { font-weight: 400; color: var(--gris2); margin-left: 8px; font-size: .9rem; }
     .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; align-items: center; }
     .nav ul a { color: var(--gris); text-decoration: none; padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 3px; font-size: 1rem; }
@@ -198,7 +204,7 @@
     /* Pie */
     footer { background: var(--hoja); border-top: 1px solid var(--borde); padding: 56px var(--margen) 48px; position: relative; z-index: 2; }
     footer .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; }
-    footer .marca { font-weight: 700; font-size: 1.15rem; }
+    footer .marca img { width: 220px; height: auto; margin-bottom: 18px; }
     footer nav a { display: block; color: var(--gris); text-decoration: none; padding: 4px 0; }
     footer nav a:hover { color: var(--tinta); text-decoration: underline; }
     footer .aviso { font-size: .95rem; color: var(--gris); line-height: 1.55; }
@@ -240,6 +246,8 @@
       .nav ul a { min-height: 48px; }
       .nav ul .cta { margin: 8px 0 0; }
       .nav .menu { display: block; }
+      .nav .marca img { height: 28px; }
+      .nav .marca small { display: none; }
       .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
       .foto-portada { position: relative; top: auto; right: auto; height: auto; width: 100%; order: 0; }
       .foto-portada img { width: 100%; height: auto; }
@@ -284,7 +292,7 @@
 <body>
 
 <header class="nav" id="nav">
-  <a class="marca" href="#inicio">@eduinvest <small>La Letra Pequeña</small></a>
+  <a class="marca" href="#inicio" data-pestana="inicio"><img src="logo-cabecera.png" alt="EduInvest" width="853" height="200" /><small>La Letra Pequeña</small></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
   <ul id="navlinks" role="list">
     <li><a href="#inicio" data-pestana="inicio" aria-current="page">Inicio</a></li>
@@ -502,7 +510,7 @@
 <footer>
   <div class="cuerpo">
     <div>
-      <div class="marca">@eduinvest</div>
+      <div class="marca"><img src="logo.png" alt="EduInvest · Educación financiera independiente" width="857" height="262" loading="lazy" /></div>
       <nav aria-label="Enlaces legales">
         <a href="privacidad.html">Política de privacidad</a>
         <a href="aviso-legal.html">Aviso legal</a>
