@@ -1,5 +1,8 @@
 // preview-nueva.html = preview-ideas.html sin el panel amarillo de la prueba.
-// Uso (desde la carpeta del repo): node .claude/generar-preview-nueva.js
+// Uso (desde la carpeta del repo):
+//   node .claude/generar-preview-nueva.js          → solo preview-nueva.html
+//   node .claude/generar-preview-nueva.js index    → además index.html (la web publicada), indexable en Google
+// Regla: index.html solo se regenera cuando Edu aprueba los cambios de preview-ideas.
 const fs = require('fs');
 let s = fs.readFileSync('preview-ideas.html', 'utf8');
 function quitar(a, b, incluirB) {
@@ -16,3 +19,10 @@ s = s.replace('<title>Prueba · 12 ideas — La Letra Pequeña</title>', '<title
 if (/panel-ideas|ideas-btn|PRUEBA/.test(s)) throw new Error('Queda algo de la prueba');
 fs.writeFileSync('preview-nueva.html', s, 'utf8');
 console.log('preview-nueva.html generada:', s.split('\n').length, 'líneas');
+if (process.argv[2] === 'index') {
+  const robots = '  <meta name="robots" content="noindex, nofollow" />\n';
+  if (!s.includes(robots)) throw new Error('No encuentro el noindex');
+  const idx = s.replace(robots, '  <meta name="robots" content="index, follow" />\n  <link rel="canonical" href="https://eduinvest.es/" />\n');
+  fs.writeFileSync('index.html', idx, 'utf8');
+  console.log('index.html generada (indexable)');
+}

@@ -1125,7 +1125,9 @@
     if (location.hash !== '#' + (ir || p)) history.pushState(null, '', '#' + (ir || p));
     mostrar(p, ir);
   });
-  function desdeHash() { var h = location.hash.replace('#', ''), el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
+  /* direcciones de la web anterior (#hero, #newsletter, #suscripcion) siguen funcionando */
+  var antiguas = { hero: 'inicio', newsletter: 'recibes', suscripcion: 'suscribirme' };
+  function desdeHash() { var h = location.hash.replace('#', ''); h = antiguas[h] || h; var el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
   window.addEventListener('popstate', desdeHash);
   desdeHash();
 
