@@ -120,6 +120,23 @@
     .ruta td a, .ruta td button { display: block; color: var(--tinta); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
     .ruta td .mark { font-weight: 600; }
     .ruta td small { display: block; color: var(--boli); font-size: .9rem; margin-top: 2px; }
+    .guia { background: var(--hoja); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 24px 28px; margin-bottom: 28px; }
+    .guia .pregunta { font-weight: 600; font-size: 1.15rem; margin: 0 0 10px; }
+    .guia .pregunta small { font-weight: 400; color: var(--gris2); font-size: .95rem; margin-left: 6px; }
+    .guia .pregunta + .opciones { margin-bottom: 22px; }
+    .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opciones button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid var(--borde); background: var(--papel); color: var(--tinta); border-radius: 3px; cursor: pointer; }
+    .opciones button:hover { border-color: var(--tinta); }
+    .opciones button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+    .guia .resultado { margin: 4px 0 0; padding-top: 18px; border-top: 1px solid var(--regla); color: var(--gris); font-size: 1.05rem; }
+    .guia .resultado b { color: var(--tinta); }
+    .ruta td { position: relative; transition: opacity .35s; }
+    .ruta.con-ruta td:not(.en-ruta) { opacity: .38; }
+    .ruta.con-ruta td.en-ruta { background-image: linear-gradient(rgba(255,230,0,.35), rgba(255,230,0,.35)); background-repeat: no-repeat; background-size: 100% 100%; }
+    .ruta .orden { display: none; }
+    .ruta td.en-ruta .orden { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6em; height: 1.6em; padding: 0 .4em; margin: 0 .5em .15em 0; background: var(--tinta); color: var(--papel); font-weight: 700; font-size: .85rem; border-radius: 999px; vertical-align: middle; }
+    .ruta td .antes { display: block; margin-top: 8px; font-style: italic; color: var(--boli); font-size: .95rem; line-height: 1.35; }
+    .ruta td .antes[hidden] { display: none; }
     .ruta .leyenda { margin-top: 16px; color: var(--gris2); font-size: .95rem; }
 
     /* Sobre mí */
@@ -316,22 +333,42 @@
   <section class="ruta sub" id="empieza" hidden>
     <div class="cuerpo">
       <h2 class="titulo">Empieza aquí: la ruta, producto a producto.</h2>
-      <p class="intro">Cada casilla es un número, publicado o por publicar. Elige el producto que tengas o te ofrezcan y lee de izquierda a derecha: primero qué es, luego su letra pequeña, y al final cómo lo mira un analista.</p>
+      <p class="intro">Cada casilla es un artículo, publicado o por publicar. Responde a dos preguntas y te marco en qué orden leerlos; si quieres saltar a un nivel más alto, te digo qué conviene saber antes.</p>
+      <div class="guia" id="guia">
+        <p class="pregunta">¿Qué tienes, o qué te ofrecen? <small>Puedes marcar varios.</small></p>
+        <div class="opciones" role="group" aria-label="Productos">
+          <button type="button" data-prod="deposito">Un depósito</button>
+          <button type="button" data-prod="fondo">Un fondo de inversión</button>
+          <button type="button" data-prod="etf">Un ETF</button>
+          <button type="button" data-prod="plan">Un plan de pensiones</button>
+          <button type="button" data-prod="acciones">Acciones</button>
+          <button type="button" data-prod="bonos">Bonos o deuda pública</button>
+          <button type="button" data-prod="oro">Oro o Bitcoin</button>
+          <button type="button" data-prod="nada">Nada todavía</button>
+        </div>
+        <p class="pregunta">¿Cuánto sabes?</p>
+        <div class="opciones" role="group" aria-label="Nivel">
+          <button type="button" data-nivel="1">Empiezo de cero</button>
+          <button type="button" data-nivel="2">Entiendo lo básico</button>
+          <button type="button" data-nivel="3">Quiero el nivel de analista</button>
+        </div>
+        <p class="resultado" id="resultado" hidden></p>
+      </div>
       <div class="tabla">
-      <table>
+      <table id="tabla-ruta">
         <thead><tr><th>Producto</th><th>Conocer<small>qué es y cómo funciona</small></th><th>La letra pequeña<small>costes, riesgos, impuestos</small></th><th>Pensar como un analista<small>valoración, ciclos, régimen</small></th></tr></thead>
         <tbody>
-          <tr><th>Depósito</th><td>Qué es y cómo funciona</td><td>Inflación, rentabilidad real, fiscalidad</td><td>Por qué los bancos pagan lo que pagan</td></tr>
-          <tr><th>Fondo de inversión</th><td>Qué es, tipos</td><td><span class="mark" style="font-weight:600;color:var(--tinta)">Lo que de verdad pagas por un fondo</span><small>Nº 3 · 25 de enero</small></td><td>Cómo se evalúa a un gestor</td></tr>
-          <tr><th>ETF</th><td>Qué es</td><td>Réplica, divisa, costes ocultos</td><td>Índices y cómo se construyen</td></tr>
-          <tr><th>Plan de pensiones</th><td>Qué es</td><td>Comisiones, rescate, fiscalidad</td><td>Pensión pública frente a ahorro privado</td></tr>
-          <tr><th>Acciones</th><td>Qué es una acción, sectores</td><td>Dividendos, dilución, cuentas básicas</td><td><span class="mark" style="font-weight:600;color:var(--tinta)">Un beneficio auditado no es un beneficio de calidad</span><small>Nº 2 · 18 de enero</small></td></tr>
-          <tr><th>Bonos y deuda pública</th><td><span class="mark" style="font-weight:600;color:var(--tinta)">La deuda pública y la resta que lo decide todo</span><small>Nº 4 · 1 de febrero</small></td><td>Duración, riesgo de tipos</td><td>r − g y sostenibilidad de la deuda</td></tr>
-          <tr><th>Oro, Bitcoin…</th><td><button type="button" class="abrir-oro"><span class="mark">Por qué el oro no es solo un activo refugio</span><small>Nº 1 · 11 de enero</small></button></td><td>Mitos y costes</td><td>Su papel según el régimen macro</td></tr>
+          <tr data-prod="deposito"><th>Depósito</th><td data-prod="deposito" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es y cómo funciona</td><td data-prod="deposito" data-nivel="2"><span class="orden" aria-hidden="true"></span>Inflación, rentabilidad real, fiscalidad<span class="antes" hidden>Antes de leer esto conviene saber qué es y cómo funciona un depósito (columna «Conocer»).</span></td><td data-prod="deposito" data-nivel="3"><span class="orden" aria-hidden="true"></span>Por qué los bancos pagan lo que pagan<span class="antes" hidden>Antes de leer esto conviene saber inflación y rentabilidad real (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="fondo"><th>Fondo de inversión</th><td data-prod="fondo" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es, tipos</td><td data-prod="fondo" data-nivel="2"><span class="orden" aria-hidden="true"></span><span class="mark" style="font-weight:600;color:var(--tinta)">Lo que de verdad pagas por un fondo</span><small>Nº 3 · 25 de enero</small><span class="antes" hidden>Antes de leer esto conviene saber qué es un fondo y qué es el valor liquidativo (columna «Conocer»).</span></td><td data-prod="fondo" data-nivel="3"><span class="orden" aria-hidden="true"></span>Cómo se evalúa a un gestor<span class="antes" hidden>Antes de leer esto conviene saber comisiones y coste total de un fondo (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="etf"><th>ETF</th><td data-prod="etf" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es</td><td data-prod="etf" data-nivel="2"><span class="orden" aria-hidden="true"></span>Réplica, divisa, costes ocultos<span class="antes" hidden>Antes de leer esto conviene saber qué es un ETF y en qué se diferencia de un fondo (columna «Conocer»).</span></td><td data-prod="etf" data-nivel="3"><span class="orden" aria-hidden="true"></span>Índices y cómo se construyen<span class="antes" hidden>Antes de leer esto conviene saber réplica y costes de un ETF (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="plan"><th>Plan de pensiones</th><td data-prod="plan" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es</td><td data-prod="plan" data-nivel="2"><span class="orden" aria-hidden="true"></span>Comisiones, rescate, fiscalidad<span class="antes" hidden>Antes de leer esto conviene saber qué es un plan de pensiones (columna «Conocer»).</span></td><td data-prod="plan" data-nivel="3"><span class="orden" aria-hidden="true"></span>Pensión pública frente a ahorro privado<span class="antes" hidden>Antes de leer esto conviene saber comisiones y rescate de un plan (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="acciones"><th>Acciones</th><td data-prod="acciones" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es una acción, sectores</td><td data-prod="acciones" data-nivel="2"><span class="orden" aria-hidden="true"></span>Dividendos, dilución, cuentas básicas<span class="antes" hidden>Antes de leer esto conviene saber qué es una acción y qué sectores hay (columna «Conocer»).</span></td><td data-prod="acciones" data-nivel="3"><span class="orden" aria-hidden="true"></span><span class="mark" style="font-weight:600;color:var(--tinta)">Un beneficio auditado no es un beneficio de calidad</span><small>Nº 2 · 18 de enero</small><span class="antes" hidden>Antes de leer esto conviene saber las cuentas básicas: beneficio, caja y deuda (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="bonos"><th>Bonos y deuda pública</th><td data-prod="bonos" data-nivel="1"><span class="orden" aria-hidden="true"></span><span class="mark" style="font-weight:600;color:var(--tinta)">La deuda pública y la resta que lo decide todo</span><small>Nº 4 · 1 de febrero</small></td><td data-prod="bonos" data-nivel="2"><span class="orden" aria-hidden="true"></span>Duración, riesgo de tipos<span class="antes" hidden>Antes de leer esto conviene saber qué es un bono y qué es la deuda pública (columna «Conocer»).</span></td><td data-prod="bonos" data-nivel="3"><span class="orden" aria-hidden="true"></span>r − g y sostenibilidad de la deuda<span class="antes" hidden>Antes de leer esto conviene saber duración y riesgo de tipos (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="oro"><th>Oro, Bitcoin…</th><td data-prod="oro" data-nivel="1"><span class="orden" aria-hidden="true"></span><button type="button" class="abrir-oro"><span class="mark">Por qué el oro no es solo un activo refugio</span><small>Nº 1 · 11 de enero</small></button></td><td data-prod="oro" data-nivel="2"><span class="orden" aria-hidden="true"></span>Mitos y costes<span class="antes" hidden>Antes de leer esto conviene saber qué son el oro y Bitcoin como activos (columna «Conocer»).</span></td><td data-prod="oro" data-nivel="3"><span class="orden" aria-hidden="true"></span>Su papel según el régimen macro<span class="antes" hidden>Antes de leer esto conviene saber mitos y costes de tenerlos (columna «La letra pequeña»).</span></td></tr>
         </tbody>
       </table>
       </div>
-      <p class="leyenda">Lo marcado con rotulador ya tiene número y fecha. Lo demás está por escribir, en ese orden o en el que pidáis.</p>
+      <p class="leyenda">Lo marcado con rotulador ya tiene número y fecha. Lo demás está por escribir. Esto es un orden de lectura, no un consejo sobre tu dinero: para eso hay profesionales autorizados.</p>
     </div>
   </section>
 
@@ -607,6 +644,46 @@
   function desdeHash() { var h = location.hash.replace('#', ''); if (h === 'recibes') mostrar('inicio', 'recibes'); else mostrar(h || 'inicio'); }
   window.addEventListener('popstate', desdeHash);
   desdeHash();
+
+  /* Empieza aquí: orden de lectura según lo que tienes y lo que sabes */
+  (function () {
+    var guia = document.getElementById('guia'); if (!guia) return;
+    var secRuta = document.getElementById('empieza'), tabla = document.getElementById('tabla-ruta'), resultado = document.getElementById('resultado');
+    var orden = ['deposito', 'fondo', 'etf', 'plan', 'acciones', 'bonos', 'oro'];
+    var elegidos = [], nivel = 0;
+    var botProd = [].slice.call(guia.querySelectorAll('[data-prod]')), botNiv = [].slice.call(guia.querySelectorAll('[data-nivel]'));
+    botProd.forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var id = b.dataset.prod;
+        if (id === 'nada') { elegidos = elegidos.indexOf('nada') >= 0 ? [] : ['nada']; }
+        else { var i = elegidos.indexOf(id); if (i >= 0) elegidos.splice(i, 1); else elegidos.push(id); elegidos = elegidos.filter(function (x) { return x !== 'nada'; }); }
+        botProd.forEach(function (x) { x.setAttribute('aria-pressed', elegidos.indexOf(x.dataset.prod) >= 0 ? 'true' : 'false'); });
+        pintar();
+      });
+    });
+    botNiv.forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { nivel = +b.dataset.nivel; botNiv.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); pintar(); });
+    });
+    function pintar() {
+      var celdas = [].slice.call(tabla.querySelectorAll('td'));
+      celdas.forEach(function (c) { c.classList.remove('en-ruta'); c.querySelector('.orden').textContent = ''; var a = c.querySelector('.antes'); if (a) a.hidden = true; });
+      var prods = elegidos.indexOf('nada') >= 0 ? ['deposito', 'fondo'] : orden.filter(function (p) { return elegidos.indexOf(p) >= 0; });
+      if (!prods.length || !nivel) { secRuta.classList.remove('con-ruta'); resultado.hidden = true; return; }
+      var n = 0;
+      /* primero todo lo de nivel 1 de tus productos, luego el nivel 2, luego el 3: así nunca lees la letra pequeña de algo sin saber qué es */
+      for (var lv = 1; lv <= nivel; lv++) prods.forEach(function (p) {
+        var c = tabla.querySelector('td[data-prod="' + p + '"][data-nivel="' + lv + '"]'); if (!c) return;
+        n++; c.classList.add('en-ruta'); c.querySelector('.orden').textContent = n;
+        if (lv > 1) { var a = c.querySelector('.antes'); if (a) a.hidden = false; }
+      });
+      secRuta.classList.add('con-ruta');
+      var nombres = prods.map(function (p) { return tabla.querySelector('tr[data-prod="' + p + '"] th').textContent.toLowerCase(); }).join(', ');
+      resultado.innerHTML = '<b>Tu orden de lectura:</b> ' + n + ' artículos, numerados en la tabla. Primero qué es cada cosa (' + nombres + '); después su letra pequeña' + (nivel === 3 ? '; y al final, cómo lo mira un analista' : '') + '. Lo que aún no está escrito llegará en ese orden.' + (elegidos.indexOf('nada') >= 0 ? ' Como todavía no tienes nada, empezamos por lo que primero te van a ofrecer: un depósito y un fondo.' : '');
+      resultado.hidden = false;
+    }
+  })();
 
   /* Formulario de Beehiiv: se carga solo cuando el visitante lo pide (sin cookies hasta entonces) */
   var cargar = document.getElementById('cargar-form'), caja = document.getElementById('formulario');
