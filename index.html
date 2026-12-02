@@ -1700,6 +1700,15 @@
   /* Formulario de Beehiiv: se carga solo cuando el visitante lo pide (sin cookies hasta entonces) */
   var cargar = document.getElementById('cargar-form'), caja = document.getElementById('formulario');
   cargar.addEventListener('click', function () {
+    // Sin cookie de procedencia (bhv_attribution): Beehiiv solo la crea si ve etiquetas de campaña en la dirección o una web de origen.
+    try {
+      var dir = new URL(location.href), quitadas = false;
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gclsrc', 'dclid', 'wbraid', 'gbraid', 'gad_source', 'fbclid', 'msclkid', 'li_fat_id', 'ttclid', 'twclid'].forEach(function (k) {
+        if (dir.searchParams.has(k)) { dir.searchParams.delete(k); quitadas = true; }
+      });
+      if (quitadas) history.replaceState(history.state, '', dir.pathname + dir.search + dir.hash);
+      Object.defineProperty(document, 'referrer', { get: function () { return ''; }, configurable: true });
+    } catch (e) {}
     var s = document.createElement('script'); s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js'; s.setAttribute('data-beehiiv-form', 'b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4');
     var hueco = document.createElement('div'); hueco.className = 'beehiiv-embed-wrapper'; hueco.appendChild(s);
     var espera = document.createElement('p'); espera.className = 'form-espera'; espera.setAttribute('role', 'status');
