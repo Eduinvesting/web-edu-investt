@@ -10,7 +10,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 
 - Web publicada: https://eduinvest.es (la dirección antigua de GitHub redirige aquí)
 - Aviso legal: https://eduinvest.es/aviso-legal.html · Privacidad: https://eduinvest.es/privacidad.html
-- **Nuevo diseño en prueba (Papel y tinta): https://eduinvest.es/preview-nueva.html** · reglas en 
+- **Nuevo diseño en prueba (Papel y tinta): https://eduinvest.es/preview-nueva.html** · reglas en `.claude/skills/estilo-eduinvest`
 - Versión de prueba antigua (Mercury): https://eduinvest.es/preview-mercury.html (superada)
 - Repositorio: https://github.com/Eduinvesting/web-edu-investt (rama `claude/wizardly-cannon-nz73cm`)
 - Pull request abierta: https://github.com/Eduinvesting/web-edu-investt/pull/1
@@ -34,7 +34,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 01/12/2026 | Dominio propio: archivo `CNAME` con `eduinvest.es` (comprado en DonDominio; DNS: 4 registros A de GitHub Pages y `www` → `eduinvesting.github.io`) | (este commit) |
 | 01/12/2026 | Fase 4: `aviso-legal.html` nuevo y enlazado desde el pie; `privacidad.html` completada (contacto hola@eduinvest.es, ImprovMX, cláusulas contractuales tipo de Beehiiv, base y plazo de los mensajes, sin decisiones automatizadas, cookies antibots de Beehiiv por su nombre); nota de privacidad del formulario con la información básica; quitadas frases de «compra/vende» y «gestión de cartera»; el formulario simulado de la prueba ya no dice que suscribe. Revisión contra la LSSI (BOE), el RGPD y el acuerdo de datos de Beehiiv en `../legal-revision.md` | `0fe9ad4` |
 | 01/12/2026 | Arreglado el menú del móvil: una llave `}` de más en el CSS anulaba la regla de 720 px (no salía el botón ☰ y no se apilaban las columnas); botón «Suscribirme» del menú legible | `ac66ea1` |
-| 02/12/2026 | Fase 3: diseño «Papel y tinta» decidido con Edu modelo a modelo (muestras-*.html) y construido en : portada con cuentas anuales anotadas, pasar página, letra pequeña de fondo, Ruta EduInvest, Historial, Sobre mí, lector del oro, Beehiiv cargado al pulsar, fuente propia en /fonts, foto comprimida (edu.webp/jpg) |  |
+| 02/12/2026 | Fase 3: diseño «Papel y tinta» decidido con Edu modelo a modelo (muestras-*.html) y construido en `preview-nueva.html`: portada con cuentas anuales anotadas, pasar página, letra pequeña de fondo, Ruta EduInvest, Historial, Sobre mí, lector del oro, Beehiiv cargado al pulsar, fuente propia en /fonts, foto comprimida (edu.webp/jpg) | `7b15fd0` |
 
 ## Pendiente (por prioridad)
 
