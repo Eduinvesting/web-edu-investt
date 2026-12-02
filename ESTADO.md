@@ -39,6 +39,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 02/12/2026 | Muestra `muestras-portada.html` con ideas del Plan FIF: portada con la foto integrada, ficha, «Contacta conmigo», datos, y los artículos como índice; mandos papel/tinta y Source Sans 3/Montserrat. **Edu eligió la portada con foto, papel y Source Sans 3**; pasada a `preview-nueva.html` en lugar del documento sobre la mesa, con «Contacta conmigo» en el menú | `d4c4517` |
 | 02/12/2026 | Portada con foto (entera, baja con el scroll), «Artículos» como índice de los ocho lunes, logo de Edu en cabecera y pie, favicon y og.jpg | `c612cc3`+ |
 | 02/12/2026 | `banner.jpg` (el banner original de Edu, 1024×341) servido desde la web para usarlo como cabecera de los correos en Beehiiv | `7179323` |
+| 02/12/2026 | `banner-correo.jpg`: el banner con el logo centrado (mismo tamaño y fondo #F6F3EE) para la cabecera de los correos en Beehiiv | `0b7804a` |
 
 ## Pendiente (por prioridad)
 
