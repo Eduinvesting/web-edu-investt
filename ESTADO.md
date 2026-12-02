@@ -11,6 +11,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 - Web publicada: https://eduinvest.es (la dirección antigua de GitHub redirige aquí)
 - Aviso legal: https://eduinvest.es/aviso-legal.html · Privacidad: https://eduinvest.es/privacidad.html
 - **Nuevo diseño en prueba (Papel y tinta): https://eduinvest.es/preview-nueva.html** · reglas en `.claude/skills/estilo-eduinvest`
+- **Prueba con las 12 ideas de Pinterest/Dribbble: https://eduinvest.es/preview-ideas.html** (copia de preview-nueva con todo añadido; botón amarillo «Prueba · 12 ideas» abajo a la izquierda)
 - Versión de prueba antigua (Mercury): https://eduinvest.es/preview-mercury.html (superada)
 - Repositorio: https://github.com/Eduinvesting/web-edu-investt (rama `claude/wizardly-cannon-nz73cm`)
 - Pull request abierta: https://github.com/Eduinvesting/web-edu-investt/pull/1
@@ -40,6 +41,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 02/12/2026 | Portada con foto (entera, baja con el scroll), «Artículos» como índice de los ocho lunes, logo de Edu en cabecera y pie, favicon y og.jpg | `c612cc3`+ |
 | 02/12/2026 | `banner.jpg` (el banner original de Edu, 1024×341) servido desde la web para usarlo como cabecera de los correos en Beehiiv | `7179323` |
 | 02/12/2026 | `banner-correo.jpg`: el banner con el logo centrado (mismo tamaño y fondo #F6F3EE) para la cabecera de los correos en Beehiiv | `0b7804a` |
+| 02/12/2026 | `preview-ideas.html`: las 12 ideas montadas sobre preview-nueva para que Edu elija: lupa, papeles que vuelan, rotulador, cabecera de revista y «Lo que vas a leer en enero», ficha a mano, papel rasgado, calculadora del 1 %, glosario, barra de lectura, capitular, línea de correo y grano de papel. preview-nueva e index sin tocar | (este commit) |
 
 ## Pendiente (por prioridad)
 
