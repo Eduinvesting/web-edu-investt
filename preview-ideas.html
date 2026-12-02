@@ -434,6 +434,7 @@
       .columnas article + article { border-left: 0; border-top: 1px solid var(--regla); }
       .sobre .lema.a-mano { font-size: 1.2rem; }
       .linea-correo .lc-texto { font-size: 1.05rem; }
+      .linea-correo .lc-linea { flex-wrap: wrap; gap: 8px; } .linea-correo .lc-flecha { padding: 6px 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -789,8 +790,8 @@
     </div>
     <div class="formulario" id="formulario">
       <p>Pulsa la línea y escribe tu correo. Recibirás un mensaje para confirmar la suscripción.</p>
-      <button class="linea-correo" type="button" id="cargar-form" aria-label="Escribir mi correo: abre el formulario de suscripción"><span class="lc-etiqueta">Tu correo</span><span class="lc-linea"><span class="lc-cursor" aria-hidden="true"></span><span class="lc-texto">Escribe aquí tu correo</span><span class="lc-flecha">Suscribirme →</span></span></button>
-      <p class="legal">Al suscribirte, aceptas recibir La Letra Pequeña por correo. Responsable: Eduardo González Casals. Tu email se usa solo para enviarte la newsletter; lo guarda Beehiiv, la plataforma de envío (EE. UU.), y no se cede a nadie más. Puedes darte de baja con un clic en cualquier correo y ejercer tus derechos escribiendo a consultas@eduinvest.es. Más información en la <a href="privacidad.html">política de privacidad</a>. El formulario se carga al pulsar el botón; hasta entonces esta web no guarda ninguna cookie.</p>
+      <button class="linea-correo" type="button" id="cargar-form" aria-label="Escribir mi correo: abre el formulario de suscripción"><span class="lc-etiqueta">Tu correo</span><span class="lc-linea"><span class="lc-cursor" aria-hidden="true"></span><span class="lc-texto">Escribe tu correo</span><span class="lc-flecha">Suscribirme →</span></span></button>
+      <p class="legal">Al suscribirte, aceptas recibir La Letra Pequeña por correo. Responsable: Eduardo González Casals. Tu email se usa solo para enviarte la newsletter; lo guarda Beehiiv, la plataforma de envío (EE. UU.), y no se cede a nadie más. Puedes darte de baja con un clic en cualquier correo y ejercer tus derechos escribiendo a consultas@eduinvest.es. Más información en la <a href="privacidad.html">política de privacidad</a>. El formulario se carga al pulsar la línea; hasta entonces esta web no guarda ninguna cookie.</p>
     </div>
   </div>
 </section>
@@ -1076,22 +1077,22 @@
     clon.removeAttribute('id'); lente.appendChild(clon);
     function medir() { clon.style.width = doc.offsetWidth + 'px'; clon.style.height = doc.offsetHeight + 'px'; }
     function abrirExplica() { if (!explica.hidden) return; explica.hidden = false; boton.setAttribute('aria-expanded', 'true'); boton.textContent = 'Ocultar la explicación'; }
-    function situar(x, y) {
-      var R = lente.offsetWidth / 2;
-      lente.style.transform = 'translate(' + (doc.offsetLeft + x - R).toFixed(1) + 'px,' + (doc.offsetTop + y - R).toFixed(1) + 'px)';
+    function situar(x, y, dedo) {
+      medir(); var R = lente.offsetWidth / 2, sube = dedo ? R + 14 : 0; /* con el dedo, la lupa va por encima para que se vea */
+      lente.style.transform = 'translate(' + (doc.offsetLeft + x - R).toFixed(1) + 'px,' + (doc.offsetTop + y - R - sube).toFixed(1) + 'px)';
       clon.style.transform = 'translate(' + (R - x * K).toFixed(1) + 'px,' + (R - y * K).toFixed(1) + 'px) scale(' + K + ')';
       lente.classList.add('on');
       var d = doc.getBoundingClientRect(), rs = clave.getClientRects();
       for (var i = 0; i < rs.length; i++) { var c = rs[i]; if (x > c.left - d.left - 4 && x < c.right - d.left + 4 && y > c.top - d.top - 4 && y < c.bottom - d.top + 4) { abrirExplica(); break; } }
     }
-    function desdePuntero(e) { var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top); }
+    function desdePuntero(e) { var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top, e.pointerType === 'touch'); }
     medir(); window.addEventListener('resize', medir);
-    doc.addEventListener('pointerdown', function (e) { medir(); desdePuntero(e); });
+    doc.addEventListener('pointerdown', desdePuntero);
     doc.addEventListener('pointermove', desdePuntero);
     doc.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') lente.classList.remove('on'); });
     boton.addEventListener('click', function () {
       if (!explica.hidden) { explica.hidden = true; boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Enséñame la frase'; lente.classList.remove('on'); return; }
-      medir(); var d = doc.getBoundingClientRect(), c = clave.getClientRects()[0];
+      var d = doc.getBoundingClientRect(); medir(); var c = clave.getClientRects()[0];
       situar(c.left - d.left + Math.min(c.width / 2, 80), c.top - d.top + c.height / 2);
       abrirExplica();
     });
