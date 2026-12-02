@@ -260,6 +260,7 @@
     .form-espera { display: flex; align-items: center; gap: 10px; min-height: 58px; margin: 0; border-bottom: 2px solid var(--borde); color: var(--gris2); font-style: italic; font-size: 1.1rem; }
     .form-espera .lc-cursor { flex: none; width: 2px; height: 1.4em; background: var(--boli); animation: parpadeo 1.1s steps(1) infinite; }
     .form-espera a { font-style: normal; font-weight: 600; }
+    .form-espera.ya-suscrito { display: block; padding: 12px 0; font-style: normal; font-size: 1rem; color: var(--tinta); line-height: 1.5; }
 
     /* 10 · Letra capitular */
     .article-body > h2:first-child + p::first-letter { float: left; font-size: 4.1em; line-height: .8; font-weight: 700; margin: .07em .09em 0 -.02em; color: var(--tinta); }
@@ -1391,8 +1392,13 @@
     var espera = document.createElement('p'); espera.className = 'form-espera'; espera.setAttribute('role', 'status');
     espera.innerHTML = '<span class="lc-cursor" aria-hidden="true"></span>Cargando el formulario…';
     cargar.replaceWith(espera); espera.after(hueco); caja.querySelector('p').textContent = 'Escribe tu correo y pulsa Suscribirme. Recibirás un mensaje para confirmar la suscripción.';
-    var t0 = Date.now(), avisado = false;
+    var t0 = Date.now(), avisado = false, yaSuscrito = false;
+    s.addEventListener('beehiiv:form-suppressed', function () {
+      yaSuscrito = true; espera.classList.add('ya-suscrito');
+      espera.innerHTML = 'Desde este navegador ya te has suscrito: revisa tu correo (también spam y promociones).&nbsp;<a href="https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4" target="_blank" rel="noopener">¿Otro correo? Ábrelo aquí</a>';
+    });
     (function mirar() {
+      if (yaSuscrito) return;
       if (hueco.getBoundingClientRect().height > 20) { espera.remove(); return; }
       if (!avisado && Date.now() - t0 > 8000) { avisado = true; espera.innerHTML = 'Tarda más de lo normal.&nbsp;<a href="https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4" target="_blank" rel="noopener">Abrir el formulario en otra pestaña</a>'; }
       if (Date.now() - t0 < 60000) setTimeout(mirar, 200);
