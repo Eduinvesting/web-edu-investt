@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Prueba · 12 ideas — La Letra Pequeña</title>
+  <title>Prueba · 13 ideas nuevas — La Letra Pequeña</title>
   <meta name="description" content="La letra pequeña del dinero, leída con calma. Cada lunes, una página que casi nadie lee: unas cuentas, un fondo, un bono. Qué dice, qué significa y qué cambia." />
   <meta property="og:title" content="La Letra Pequeña — @eduinvest" />
   <meta property="og:description" content="La letra pequeña del dinero, leída con calma. Cada lunes, con fuentes y sin recomendaciones." />
@@ -429,6 +429,106 @@
     .article-correction { position: relative; }
     .article-correction::after { content: "Corregido"; position: absolute; top: -14px; right: 12px; padding: 1px 10px; border: 2px solid #B42318; border-radius: 3px; background: var(--hoja); color: #B42318; font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(5deg); }
 
+    /* ===================== Ronda 2 ===================== */
+    /* R10 · Composición: titulares equilibrados, sin palabras sueltas al final */
+    h1, h2, h3, .titulo { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }
+    html { hanging-punctuation: first; }
+    /* R9 · Al seleccionar texto, rotulador amarillo */
+    ::selection { background: rgba(255,230,0,.65); color: var(--tinta); }
+
+    /* R3 · Cinta de letra pequeña */
+    .cinta { position: relative; z-index: 2; overflow: hidden; background: var(--tinta); color: var(--papel); border-top: 1px solid var(--tinta); }
+    .cinta .pista { display: flex; width: max-content; animation: cinta 70s linear infinite; }
+    .cinta:hover .pista, .cinta:focus-within .pista { animation-play-state: paused; }
+    .cinta ul { display: flex; margin: 0; padding: 0; list-style: none; }
+    .cinta li { display: block; line-height: 52px; padding: 0 22px; white-space: nowrap; font-size: .98rem; }
+    .cinta li::after { content: ""; display: inline-block; vertical-align: middle; width: 6px; height: 6px; margin-left: 44px; background: #FFE600; transform: rotate(45deg); }
+    .cinta li b { color: #FFE600; font-weight: 600; }
+    @keyframes cinta { to { transform: translateX(-50%); } }
+
+    /* R2 · Lo grande y lo pequeño */
+    .comparar { position: relative; z-index: 2; background: var(--papel); border-top: 1px solid var(--borde); padding: 110px var(--margen) 100px; }
+    .comparar .intro { max-width: 40rem; color: var(--gris); font-size: 1.15rem; margin: 18px 0 34px; }
+    .comparador { position: relative; max-width: 880px; aspect-ratio: 16 / 8.5; min-height: 380px; border: 1px solid var(--tinta); box-shadow: var(--sombra-hoja); overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; --x: 6%; }
+    .comparador .capa { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(22px, 5vw, 56px); }
+    .capa.anuncio { background: var(--tinta); color: var(--papel); }
+    .capa.anuncio .eti { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: #FFE600; }
+    .capa.anuncio b { display: block; font-size: clamp(1.9rem, 5.2vw, 3.6rem); line-height: 1; letter-spacing: -.02em; }
+    .capa.anuncio span { font-size: clamp(1.05rem, 2.2vw, 1.4rem); }
+    .capa.anuncio small { font-size: .62rem; opacity: .65; }
+    .capa.letra { background: var(--hoja); color: var(--tinta); clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+    .capa.anuncio { padding-left: clamp(44px, 9vw, 96px); }
+    .capa.letra .eti { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris2); }
+    .capa.letra p { font-size: clamp(1rem, 2.1vw, 1.3rem); line-height: 1.35; max-width: 34em; }
+    .capa.letra p i { font-style: normal; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 85%; }
+    .comparador .asa { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; border-left: 2px solid #FFE600; pointer-events: none; }
+    .comparador .asa::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; width: 48px; height: 48px; margin: -24px 0 0 -25px; display: grid; place-items: center; border-radius: 50%; background: #FFE600; color: var(--tinta); font-weight: 800; letter-spacing: .1em; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .comparador:focus-within .asa::after { outline: 2px solid var(--boli); outline-offset: 3px; }
+    .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); }
+
+    /* R1 · Encuentra la trampa */
+    .trampa { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); padding: 110px var(--margen) 100px; }
+    .trampa .intro { max-width: 40rem; color: var(--gris); font-size: 1.15rem; margin: 18px 0 34px; }
+    .trampa .juego { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
+    .contrato { position: relative; background: var(--papel); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 24px 28px 20px; }
+    .contrato .cab { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
+    .contrato h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .clausula { display: block; width: calc(100% + 20px); min-height: 48px; margin: 0 -10px; padding: 9px 10px; border: 0; border-radius: 3px; background: none; color: var(--tinta); font: inherit; font-size: .98rem; line-height: 1.5; text-align: left; cursor: pointer; transition: background-color .2s, color .2s; }
+    .clausula:hover { background: rgba(28,79,163,.07); }
+    .clausula .n { margin-right: 6px; color: var(--gris2); font-variant-numeric: tabular-nums; }
+    .clausula.mal { color: var(--gris2); text-decoration: line-through; text-decoration-color: rgba(180,35,24,.55); cursor: default; background: none; }
+    .clausula.bien { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; cursor: default; }
+    .contrato .sello { position: absolute; right: 18px; top: 16px; background: var(--papel); animation: estampa .35s cubic-bezier(.2,1.6,.4,1) both; }
+    @keyframes estampa { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+    .veredicto { border-top: 2px solid var(--tinta); padding-top: 16px; color: var(--gris); }
+    .veredicto .marcador-t { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); margin-bottom: 10px; }
+    .veredicto h3 { color: var(--tinta); font-size: 1.35rem; margin-bottom: 8px; }
+    .veredicto dl { margin: 14px 0 18px; }
+    .veredicto dt { font-weight: 700; color: var(--tinta); }
+    .veredicto dd { margin: 2px 0 12px; }
+    .veredicto .nota { font-size: .9rem; color: var(--gris2); margin-top: 16px; }
+
+    /* R4 · Cabecera de periódico con la fecha y la cuenta atrás */
+    .cabecera-num .falta { color: var(--tinta); }
+
+    /* R5 · Notas al margen, a bolígrafo, en el artículo */
+    .con-nota { position: relative; }
+    .nota-margen { display: block; margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--boli); color: var(--boli); font-style: italic; font-size: .98rem; line-height: 1.3; }
+    @media (min-width: 1260px) {
+      .lector .hoja { max-width: 1010px; padding-left: 270px; }
+      .nota-margen { position: absolute; right: calc(100% + 44px); top: 4px; width: 180px; margin: 0; padding: 0; border: 0; text-align: right; transform: rotate(-2deg); }
+      .nota-margen::after { content: "→"; position: absolute; right: -1.6em; top: 0; }
+    }
+
+    /* R6 · Minutos que quedan en el artículo */
+    .quedan { position: fixed; z-index: 61; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--tinta); color: var(--papel); font-size: .92rem; font-variant-numeric: tabular-nums; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+    .quedan.ver { opacity: 1; }
+
+    /* R7 · Citar lo que subrayas */
+    .citar { position: fixed; z-index: 70; min-height: 44px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.3); transform: translate(-50%, -100%); }
+    .citar[hidden] { display: none; }
+    .citar::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tinta); }
+
+    /* R8 · Colofón y R11 · mensaje escondido en letra diminuta */
+    footer .colofon { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borde); font-size: .9rem; color: var(--gris2); }
+    footer .colofon b { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+    footer .diminuta { margin-top: 10px; font-size: 4px; line-height: 1.2; color: var(--gris2); letter-spacing: .02em; max-width: 60em; }
+
+    @media (max-width: 900px) {
+      .trampa .juego { grid-template-columns: 1fr; gap: 28px; }
+      .trampa, .comparar { padding: 80px var(--margen) 72px; }
+      .comparador { aspect-ratio: auto; min-height: 460px; }
+      .capa.anuncio b { font-size: 2.2rem; }
+      .contrato { padding: 20px 18px 16px; }
+      .contrato .sello { top: auto; bottom: -14px; right: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cinta .pista { animation: none; width: auto; } .cinta ul + ul { display: none; } .cinta ul { flex-wrap: wrap; } .cinta li { line-height: 44px; }
+      .contrato .sello { animation: none; } .quedan, .clausula { transition: none; }
+    }
+
     /* Panel de la prueba */
     .panel-ideas { position: fixed; left: 16px; bottom: 16px; z-index: 55; }
     .panel-ideas > button { min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--tinta); background: #FFE600; color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(28,34,48,.2); }
@@ -443,6 +543,8 @@
     .lista-ideas i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--gris2); min-width: 1.6em; }
 
     @media (max-width: 1180px) { .indice .al-margen { display: none; } }
+    @media (max-width: 1240px) { .nav .marca small { display: none; } .nav ul { gap: 2px; } .nav ul a { padding: 8px 9px; white-space: nowrap; } .nav ul .cta { padding: 0 12px; margin-left: 4px; } }
+    @media (max-width: 1060px) and (min-width: 901px) { .nav ul a { font-size: .95rem; padding: 8px 7px; } }
     @media (max-width: 900px) {
       body { font-size: 16px; }
       .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); border-bottom: 1px solid var(--borde); flex-direction: column; align-items: stretch; padding: 8px var(--margen) 16px; gap: 2px; }
@@ -539,35 +641,41 @@
     <p class="nota">Leo todo lo que llega. Eso sí: no doy consejos sobre tu dinero; para eso hay profesionales autorizados.</p>
   </div>
 </div>
+<div class="quedan" id="quedan" aria-hidden="true"></div>
+<button type="button" class="citar" id="citar" hidden>Copiar la cita</button>
 <div class="glosa" id="glosa" role="tooltip" hidden><b></b><span></span></div>
 <aside class="panel-ideas" aria-label="Ideas de esta página de prueba">
   <div class="lista-ideas" id="ideas-lista" hidden>
-    <h3>Inmersivas</h3>
+    <h3>Para jugar</h3>
     <ol>
-      <li><a href="#lupa" data-pestana="inicio" data-ir="lupa"><i>1</i>La lupa sobre la letra pequeña</a></li>
-      <li><a href="#papeles" data-pestana="inicio" data-ir="papeles"><i>2</i>Papeles que vuelan al bajar</a></li>
-      <li><a href="#inicio" data-pestana="inicio"><i>3</i>Rotulador que se pinta solo</a></li>
+      <li><a href="#trampa" data-pestana="inicio" data-ir="trampa"><i>1</i>Encuentra la trampa</a></li>
+      <li><a href="#comparar" data-pestana="inicio" data-ir="comparar"><i>2</i>Lo grande y lo pequeño</a></li>
+      <li><a href="#cinta" data-pestana="inicio" data-ir="cinta"><i>3</i>Cinta de letra pequeña</a></li>
     </ol>
-    <h3>Diseño</h3>
+    <h3>Más periódico</h3>
     <ol>
-      <li><a href="#revista" data-pestana="inicio" data-ir="revista"><i>4</i>Estilo revista: número y columnas</a></li>
-      <li><a href="#sobre-mi" data-pestana="sobre-mi"><i>5</i>Ficha escrita a mano (Sobre mí)</a></li>
-      <li><a href="#rasgado" data-pestana="inicio" data-ir="rasgado"><i>6</i>Papel rasgado entre secciones</a></li>
-    </ol>
-    <h3>Complementos</h3>
-    <ol>
-      <li><a href="#calculadora" data-pestana="inicio" data-ir="calculadora"><i>7</i>Calculadora: lo que cuesta un 1 %</a></li>
-      <li><button type="button" class="abrir-oro"><i>8</i>Glosario: palabras subrayadas</button></li>
-      <li><button type="button" class="abrir-oro"><i>9</i>Barra de lectura, arriba</button></li>
+      <li><a href="#inicio" data-pestana="inicio"><i>4</i>Fecha de hoy y cuenta atrás</a></li>
+      <li><button type="button" class="abrir-oro"><i>5</i>Notas al margen, a boli</button></li>
+      <li><button type="button" class="abrir-oro"><i>6</i>«Te quedan X min» al leer</button></li>
+      <li><button type="button" class="abrir-oro"><i>7</i>Subraya una frase y cítala</button></li>
     </ol>
     <h3>Detalles</h3>
     <ol>
-      <li><button type="button" class="abrir-oro"><i>10</i>Letra capitular del artículo</button></li>
-      <li><a href="#suscribirme" data-pestana="suscribirme"><i>11</i>Línea para escribir el correo</a></li>
-      <li><span class="sin-enlace"><i>12</i>Grano de papel en todo el fondo</span></li>
+      <li><a href="#suscribirme" data-pestana="suscribirme" data-ir="pie"><i>8</i>Colofón con lo que pesa la web</a></li>
+      <li><span class="sin-enlace"><i>9</i>Seleccionar = rotulador amarillo</span></li>
+      <li><span class="sin-enlace"><i>10</i>Titulares sin palabras sueltas</span></li>
+      <li><a href="#suscribirme" data-pestana="suscribirme" data-ir="pie"><i>11</i>Un secreto en letra diminuta</a></li>
+      <li><a href="404.html"><i>12</i>Página de error con estilo</a></li>
+      <li><span class="sin-enlace"><i>13</i>Cambio de pestaña más suave</span></li>
+    </ol>
+    <h3>También hecho</h3>
+    <ol>
+      <li><span class="sin-enlace"><i>·</i>Formulario de Beehiiv en papel y tinta</span></li>
+      <li><a href="aviso-legal.html"><i>·</i>Aviso legal y privacidad, nuevos</a></li>
+      <li><span class="sin-enlace"><i>·</i>Menú sin solaparse en pantallas medianas</span></li>
     </ol>
   </div>
-  <button type="button" id="ideas-btn" aria-expanded="false" aria-controls="ideas-lista">Prueba · 12 ideas</button>
+  <button type="button" id="ideas-btn" aria-expanded="false" aria-controls="ideas-lista">Prueba · 13 ideas nuevas</button>
 </aside>
 
 <header class="nav" id="nav">
@@ -735,6 +843,31 @@
   </template>
 </section>
 
+<!-- ============ RONDA 2 · Lo grande y lo pequeño ============ -->
+<section class="comparar" id="comparar" aria-labelledby="comparar-titulo">
+  <div class="cuerpo">
+    <h2 class="titulo" id="comparar-titulo">Lo que se lee en grande, y lo que dice en pequeño.</h2>
+    <p class="intro">Un anuncio inventado, de los que se ven a diario. Arrastra la raya amarilla hacia la derecha y lee lo mismo con la letra pequeña a tamaño normal.</p>
+    <div class="comparador" id="comparador">
+      <div class="capa anuncio" aria-hidden="true">
+        <span class="eti">Cuenta remunerada</span>
+        <b>Hasta un 5&nbsp;% de rentabilidad*</b>
+        <span>Sin comisiones. Tu dinero, disponible cuando quieras.</span>
+        <small>*Consulta condiciones.</small>
+      </div>
+      <div class="capa letra">
+        <span class="eti">La misma oferta, en letra pequeña</span>
+        <p><i>«Hasta un 5&nbsp;%»</i> es el máximo: 5&nbsp;% TAE solo los tres primeros meses y hasta 5.000&nbsp;€. Después, 0,10&nbsp;%.</p>
+        <p><i>«Sin comisiones»</i> si domicilias ingresos de al menos 1.000&nbsp;€ al mes. Si no, 4&nbsp;€ al mes.</p>
+        <p><i>«Disponible»</i> con 30 días de preaviso. Si sacas el dinero antes, pierdes los intereses del periodo.</p>
+      </div>
+      <div class="asa" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="6" step="1" id="comparador-rango" aria-label="Cuánta letra pequeña se ve: arrastra hacia la derecha para leer más" />
+    </div>
+    <p class="pista-uso">Ejemplo ilustrativo inventado: no es la oferta de ninguna entidad. Nada de esto es ilegal ni está escondido; está escrito. Solo hay que leerlo.</p>
+  </div>
+</section>
+
 <!-- ============ PRUEBA · 7 · Calculadora ============ -->
 <section class="calc" id="calculadora" aria-labelledby="calc-titulo">
   <div class="cuerpo">
@@ -760,6 +893,42 @@
     </div>
   </div>
 </section>
+
+<!-- ============ RONDA 2 · Encuentra la trampa ============ -->
+<section class="trampa" id="trampa" aria-labelledby="trampa-titulo">
+  <div class="cuerpo">
+    <h2 class="titulo" id="trampa-titulo">Encuentra la trampa.</h2>
+    <p class="intro">Tres contratos de ejemplo. En cada uno, una frase cambia todo lo demás. Toca la que creas que es: así se entrena el ojo antes de firmar.</p>
+    <div class="juego">
+      <div class="contrato" id="contrato" aria-live="polite"></div>
+      <div class="veredicto" id="veredicto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RONDA 2 · Cinta de letra pequeña ============ -->
+<div class="cinta" id="cinta" role="region" aria-label="Frases de letra pequeña">
+  <div class="pista">
+    <ul>
+      <li><b>«Hasta»</b> significa «como máximo», no «normalmente»</li>
+      <li><b>TAE</b> no es lo mismo que TIN</li>
+      <li><b>«Rentabilidades pasadas</b> no garantizan rentabilidades futuras»</li>
+      <li><b>«Sujeto a condiciones»</b>: las condiciones son la oferta</li>
+      <li><b>«Sin comisiones*»</b>: el asterisco también cuenta</li>
+      <li><b>«Garantizado»</b>: pregunta por quién y hasta cuánto</li>
+      <li><b>«Precio desde»</b> es el precio más bajo posible</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li><b>«Hasta»</b> significa «como máximo», no «normalmente»</li>
+      <li><b>TAE</b> no es lo mismo que TIN</li>
+      <li><b>«Rentabilidades pasadas</b> no garantizan rentabilidades futuras»</li>
+      <li><b>«Sujeto a condiciones»</b>: las condiciones son la oferta</li>
+      <li><b>«Sin comisiones*»</b>: el asterisco también cuenta</li>
+      <li><b>«Garantizado»</b>: pregunta por quién y hasta cuánto</li>
+      <li><b>«Precio desde»</b> es el precio más bajo posible</li>
+    </ul>
+  </div>
+</div>
 
 <!-- ============ Es para ti si / No es para ti si ============ -->
 <section class="parati" id="para-ti" aria-labelledby="parati-titulo">
@@ -970,7 +1139,7 @@
   </div>
 </section>
 
-<footer>
+<footer id="pie">
   <div class="cuerpo">
     <div>
       <div class="marca"><img src="logo.png" alt="EduInvest · Educación financiera independiente" width="857" height="262" loading="lazy" /></div>
@@ -984,6 +1153,8 @@
       <p>El contenido de esta página web, así como el material distribuido a través de la newsletter "La Letra Pequeña", tiene un carácter exclusivamente educativo, divulgativo e informativo. En ningún caso constituye asesoramiento financiero, legal, fiscal o una recomendación de inversión en activos financieros. Las opiniones expresadas son personales y no representan a ninguna entidad regulada. Invertir conlleva riesgo de pérdida de capital. Consulta siempre a un profesional autorizado antes de tomar decisiones de inversión.</p>
       <p style="margin-top:12px"><b>Conflictos de interés:</b> hice prácticas en banca privada. Si analizo un activo en el que tengo posición, lo indico.</p>
       <p class="copy">© <span id="year"></span> @eduinvest · Eduardo González Casals</p>
+      <p class="colofon">Colofón. Compuesta en Source Sans 3, servida desde esta misma web. Sin cookies, sin rastreadores y sin publicidad. Al abrirla ha pesado <b id="peso">poco</b>, menos que una foto hecha con el móvil. Escrita y montada a mano en España.</p>
+      <p class="diminuta">Si has llegado a leer esto, ya lees la letra pequeña mejor que casi todo el mundo. Aquí no hay trampa: es gratis, no hay publicidad y te das de baja con un clic. Bienvenido.</p>
     </div>
   </div>
 </footer>
@@ -1012,7 +1183,7 @@
 
 <h2>El motor técnico: tipos reales negativos</h2>
 
-<p>
+<p class="con-nota"><span class="nota-margen" role="note">Lo importante: el tipo de interés menos la inflación.</span>
   El principal driver del precio del oro no es el miedo genérico: es la evolución de los <strong>tipos de interés reales</strong> (tipos nominales menos inflación esperada). Durante casi dos décadas la relación fue muy estrecha y tiene una lógica económica coherente. Pero, como verás en los datos, desde 2022 se ha debilitado, y entender por qué es parte de la letra pequeña.
 </p>
 
@@ -1027,7 +1198,7 @@
   </p>
 </div>
 
-<div class="article-databox">
+<div class="article-databox con-nota"><span class="nota-margen" role="note">Fíjate en el salto: del 84&nbsp;% al 3&nbsp;%.</span>
   <div class="article-databox-label">Datos clave · Correlación oro / tipos reales</div>
   <div class="article-databox-grid">
     <div class="databox-item">
@@ -1056,7 +1227,7 @@
   Una vez establecida la correlación con los tipos reales, hay otros tres vectores que la mayoría de analistas de retail subestiman gravemente.
 </p>
 
-<p>
+<p class="con-nota"><span class="nota-margen" role="note">Lo que casi nadie mira.</span>
   <strong>1. Demanda de bancos centrales:</strong> Desde 2010, y de forma acelerada tras las sanciones a Rusia en 2022, los bancos centrales de economías emergentes —China, India, Polonia, Turquía— llevan comprando oro de forma sistemática para reducir su exposición al dólar. En 2023, los bancos centrales compraron 1.037 toneladas de oro, más de 1.000 por segundo año consecutivo (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks" target="_blank" rel="noopener">World Gold Council</a>). Eso explica buena parte de por qué en 2022 el oro aguantó aunque los tipos reales subían. Esto no es un fenómeno cíclico: es una tendencia estructural de dedolarización que tiene décadas por delante.
 </p>
 
@@ -1151,6 +1322,10 @@
   var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
   var titulos = { inicio: 'La Letra Pequeña — @eduinvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
   function mostrar(pestana, ir) {
+    if (!reduce && document.startViewTransition && document.readyState === 'complete') { var vt = document.startViewTransition(function () { mostrarYa(pestana, ir); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return; }
+    mostrarYa(pestana, ir);
+  }
+  function mostrarYa(pestana, ir) {
     if (!vistas[pestana]) pestana = 'inicio';
     var vista = vistas[pestana];
     [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce); });
@@ -1419,7 +1594,144 @@
     new MutationObserver(pintarBarra).observe(lector, { attributes: true, attributeFilter: ['class'] });
   })();
 
-  /* Panel con la lista de las 12 ideas */
+  /* ===================== Ronda 2 ===================== */
+
+  /* R4 · Cabecera de periódico: la fecha de hoy y cuánto falta para el Nº 01 */
+  (function () {
+    var cab = document.querySelector('.portada .cabecera-num'); if (!cab) return;
+    var hoy = new Date(), salida = Date.UTC(2027, 0, 11, 7, 0); // 11-ene-2027, 8:00 en Madrid
+    var fecha = hoy.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    fecha = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+    var html;
+    if (hoy.getTime() < salida) {
+      var d = Math.ceil((salida - hoy.getTime()) / 864e5), cuenta;
+      if (salida - hoy.getTime() < 864e5 && hoy.getDate() === 11) cuenta = 'El Nº 01 sale hoy a las 8:00';
+      else cuenta = d === 1 ? 'Falta 1 día para el Nº 01' : 'Faltan ' + d + ' días para el Nº 01';
+      html = '<span>Nº 00</span><span>' + fecha + '</span><span class="falta">' + cuenta + '</span>';
+    } else {
+      var n = Math.floor((hoy.getTime() - salida) / 6048e5) + 1;
+      html = '<span>Nº ' + (n < 10 ? '0' + n : n) + '</span><span>' + fecha + '</span><span>Cada lunes, 8:00</span>';
+    }
+    cab.innerHTML = html;
+  })();
+
+  /* R2 · Lo grande y lo pequeño: la raya amarilla descubre la letra pequeña */
+  (function () {
+    var c = document.getElementById('comparador'), r = document.getElementById('comparador-rango'); if (!c) return;
+    function poner() { c.style.setProperty('--x', r.value + '%'); }
+    r.addEventListener('input', poner); poner();
+  })();
+
+  /* R1 · Encuentra la trampa: tres contratos de ejemplo */
+  (function () {
+    var caja = document.getElementById('contrato'), ver = document.getElementById('veredicto'); if (!caja) return;
+    var casos = [
+      { tipo: 'Depósito a plazo', titulo: 'Depósito Bienvenida', frases: [
+          'El depósito tiene un plazo de 12 meses y el capital está cubierto por el Fondo de Garantía de Depósitos hasta 100.000 € por titular.',
+          'Remuneración del 4 % TAE durante los tres primeros meses; desde el cuarto mes y hasta el vencimiento, 0,25 % TAE.',
+          'Los intereses se abonan en la cuenta asociada al vencimiento del depósito.',
+          'Puede contratarse desde 1.000 € a través de la web o en cualquier oficina.'], trampa: 1,
+        dice: 'El 4 % solo dura tres meses. Los nueve restantes rinde un 0,25 %.',
+        significa: 'En el año completo, la rentabilidad real se queda alrededor de un 1,2 %. El 4 % del anuncio es el pico, no la media.' },
+      { tipo: 'Cuenta corriente', titulo: 'Cuenta Cero', frases: [
+          'Tarjeta de débito gratuita para el titular, sin cuota anual.',
+          'Transferencias inmediatas en euros sin coste dentro del Espacio Económico Europeo.',
+          'Exenta de comisión de mantenimiento siempre que se domicilien ingresos recurrentes de al menos 1.000 € al mes y se realicen tres pagos con tarjeta mensuales; en otro caso, 6 € al mes.',
+          'Acceso a la banca por internet y a la aplicación móvil sin coste.'], trampa: 2,
+        dice: '«Cero» comisiones solo si cumples dos condiciones cada mes. Si fallas una, pagas 6 €.',
+        significa: 'Son 72 € al año si no domicilias la nómina o se te olvidan los tres pagos. El nombre de la cuenta no forma parte del contrato; esta frase, sí.' },
+      { tipo: 'Fondo de inversión', titulo: 'Fondo Horizonte Mixto', frases: [
+          'El fondo invierte entre un 30 % y un 50 % en renta variable y el resto en renta fija de la zona euro.',
+          'Comisión de gestión: 1,35 % anual sobre el patrimonio. Comisión de depósito: 0,10 % anual.',
+          'Comisión de reembolso del 3 % si se reembolsan participaciones antes de transcurridos 24 meses desde la suscripción.',
+          'El valor liquidativo se publica cada día hábil.'], trampa: 2,
+        dice: 'Si sacas el dinero antes de dos años, te quedas sin un 3 % de lo que retires.',
+        significa: 'Además del 1,45 % anual de comisiones, salir pronto cuesta caro: con 10.000 €, 300 € de golpe. Mira siempre cuánto cuesta entrar, estar y salir.' }
+    ];
+    var i = 0, aciertos = 0, hecho = false;
+    function pintar() {
+      var c = casos[i]; hecho = false;
+      caja.innerHTML = '<div class="cab"><span>' + c.tipo + '</span><span>Ejemplo ' + (i + 1) + ' de 3</span></div><h3>' + c.titulo + '</h3>' +
+        c.frases.map(function (f, k) { return '<button type="button" class="clausula" data-k="' + k + '"><span class="n">' + (k + 1) + '.</span>' + f + '</button>'; }).join('');
+      ver.innerHTML = '<p class="marcador-t">Encontradas: ' + aciertos + ' de 3</p><h3>¿Cuál es la trampa?</h3><p>Lee las cuatro frases. Una de ellas cambia lo que parece que te ofrecen. Tócala.</p><p class="nota">Contratos inventados, con cifras de ejemplo: no son de ninguna entidad. Lo que cuenta es la forma de leerlos.</p>';
+    }
+    function resolver(k) {
+      var c = casos[i], b = caja.querySelectorAll('.clausula');
+      if (hecho || b[k].classList.contains('mal')) return;
+      if (k !== c.trampa) {
+        b[k].classList.add('mal'); b[k].setAttribute('aria-disabled', 'true');
+        ver.querySelector('h3').textContent = 'Esa no es. Sigue buscando.';
+        return;
+      }
+      hecho = true; if (caja.querySelectorAll('.mal').length === 0) aciertos++;
+      b[k].classList.add('bien');
+      [].forEach.call(b, function (x) { x.setAttribute('aria-disabled', 'true'); });
+      var sello = document.createElement('span'); sello.className = 'sello acertada'; sello.textContent = 'Encontrada'; caja.appendChild(sello);
+      var ult = i === casos.length - 1;
+      ver.innerHTML = '<p class="marcador-t">' + (ult ? 'Resultado' : 'Encontradas a la primera: ' + aciertos + ' de ' + (i + 1)) + '</p><h3>Esa es.</h3>' +
+        '<dl><dt>Lo que dice</dt><dd>' + c.dice + '</dd><dt>Lo que significa</dt><dd>' + c.significa + '</dd></dl>' +
+        (ult ? '<p>Has encontrado ' + aciertos + ' de 3 a la primera. Cada lunes, una página así, leída con calma.</p><p><a class="cta" href="#suscribirme" data-pestana="suscribirme">Quiero leer La Letra Pequeña</a></p><p><button type="button" class="enlace" id="trampa-otra">Volver a empezar</button></p>'
+             : '<button type="button" class="cta" id="trampa-otra">Siguiente contrato →</button>') +
+        '<p class="nota">Ejemplo ilustrativo con cifras inventadas.</p>';
+    }
+    caja.addEventListener('click', function (e) { var b = e.target.closest('.clausula'); if (b) resolver(+b.dataset.k); });
+    ver.addEventListener('click', function (e) {
+      if (!e.target.closest('#trampa-otra')) return;
+      if (i === casos.length - 1) { i = 0; aciertos = 0; } else i++;
+      pintar(); var p = caja.querySelector('.clausula'); if (p) p.focus({ preventScroll: true });
+    });
+    pintar();
+  })();
+
+  /* R6 · «Te quedan X min» mientras se lee el artículo */
+  (function () {
+    var q = document.getElementById('quedan'), cuerpo = lector.querySelector('.article-body'); if (!q || !cuerpo) return;
+    var total = Math.max(1, Math.round(cuerpo.textContent.trim().split(/\s+/).length / 220));
+    function pintarQ() {
+      if (!lector.classList.contains('abierto')) { q.classList.remove('ver'); return; }
+      var p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight), m = Math.ceil(total * (1 - p));
+      q.textContent = p > .97 ? 'Has llegado al final. Gracias por leer.' : (m <= 1 ? 'Te queda menos de 1 min' : 'Te quedan ' + m + ' min');
+      q.classList.toggle('ver', lector.scrollTop > 120);
+    }
+    lector.addEventListener('scroll', pintarQ, { passive: true });
+    new MutationObserver(pintarQ).observe(lector, { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  /* R7 · Subraya una frase del artículo y cópiala como cita, con la fuente */
+  (function () {
+    var bot = document.getElementById('citar'), cuerpo = lector.querySelector('.article-body'); if (!bot || !cuerpo) return;
+    var texto = '';
+    function mirar() {
+      var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) { bot.hidden = true; return; }
+      var r = sel.getRangeAt(0); if (!cuerpo.contains(r.commonAncestorContainer)) { bot.hidden = true; return; }
+      texto = sel.toString().replace(/\s+/g, ' ').trim(); if (texto.length < 15 || texto.length > 600) { bot.hidden = true; return; }
+      var c = r.getBoundingClientRect();
+      bot.style.left = Math.min(window.innerWidth - 90, Math.max(90, c.left + c.width / 2)) + 'px';
+      bot.style.top = Math.max(56, c.top - 10) + 'px';
+      bot.textContent = 'Copiar la cita'; bot.hidden = false;
+    }
+    document.addEventListener('selectionchange', function () { clearTimeout(mirar.t); mirar.t = setTimeout(mirar, 180); });
+    lector.addEventListener('scroll', function () { bot.hidden = true; }, { passive: true });
+    bot.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bot.addEventListener('click', function () {
+      var cita = '«' + texto + '» — Edu González, La Letra Pequeña (eduinvest.es)';
+      function ok() { bot.textContent = 'Cita copiada'; setTimeout(function () { bot.hidden = true; }, 1400); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(cita).then(ok, function () { bot.textContent = 'Copia con Ctrl+C'; });
+      else bot.textContent = 'Copia con Ctrl+C';
+    });
+  })();
+
+  /* R8 · Colofón: lo que ha pesado la página al abrirla */
+  window.addEventListener('load', function () {
+    var b = document.getElementById('peso'); if (!b || !window.performance || !performance.getEntriesByType) return;
+    setTimeout(function () {
+      var t = 0;
+      performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource')).forEach(function (e) { t += e.transferSize || e.encodedBodySize || 0; });
+      if (t > 0) b.textContent = (t / 1024 < 1000 ? Math.round(t / 1024) + ' KB' : (t / 1048576).toFixed(1).replace('.', ',') + ' MB');
+    }, 800);
+  });
+
+  /* Panel con la lista de las ideas */
   (function () {
     var b = document.getElementById('ideas-btn'), l = document.getElementById('ideas-lista'); if (!b) return;
     b.addEventListener('click', function () { var abrir = l.hidden; l.hidden = !abrir; b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });

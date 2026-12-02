@@ -12,8 +12,8 @@ function quitar(a, b, incluirB) {
 }
 quitar('<aside class="panel-ideas"', '</aside>\n', true);
 quitar('    /* Panel de la prueba */', '    @media (max-width: 1180px)', false);
-quitar('  /* Panel con la lista de las 12 ideas */', '  })();\n', true);
-s = s.replace('<title>Prueba · 12 ideas — La Letra Pequeña</title>', '<title>La Letra Pequeña — @eduinvest</title>')
+quitar('  /* Panel con la lista de las', '  })();\n', true);
+s = s.replace(/<title>Prueba[^<]*<\/title>/, '<title>La Letra Pequeña — @eduinvest</title>')
      .replace('PRUEBA · 12 ideas (2-dic-2026). Solo en preview-ideas.html', 'Ideas de Pinterest/Dribbble aprobadas por Edu (2-dic-2026)')
      .replace(/PRUEBA · /g, '');
 if (/panel-ideas|ideas-btn|PRUEBA/.test(s)) throw new Error('Queda algo de la prueba');
