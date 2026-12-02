@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Muestra · Portada con foto e índice — @eduinvest</title>
+  <link rel="preload" href="fonts/SourceSans3-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Solo para esta muestra: Montserrat desde Google Fonts. Si se elige, se descarga y se sirve desde la web, como Source Sans 3. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" />
+  <style>
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75);
+      --margen: clamp(24px, 6vw, 96px); --titulos: "Source Sans 3", Arial, Helvetica, sans-serif;
+      /* la portada: papel por defecto; en modo «tinta» se invierte */
+      --fondo: var(--papel); --texto: var(--tinta); --texto2: var(--gris); --texto3: var(--gris2); --linea: var(--borde); --tarjeta: var(--hoja); --boton: var(--tinta); --boton-texto: var(--papel); --nota: var(--boli); }
+    html.tinta { --fondo: #1C2230; --texto: #F5F4EF; --texto2: #C9CBD2; --texto3: #9AA0AC; --linea: rgba(245,244,239,.22); --tarjeta: #242B3B; --boton: #F5F4EF; --boton-texto: #1C2230; --nota: #9DB8F0; }
+    html.montserrat { --titulos: "Montserrat", "Source Sans 3", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--papel); color: var(--tinta); font-family: "Source Sans 3", Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3, .nav, .cta, .datos b, .indice summary { font-family: var(--titulos); }
+    html.montserrat h1 { letter-spacing: -.035em; }
+    a { color: var(--boli); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    img { max-width: 100%; display: block; }
+    .cuerpo { max-width: 1100px; margin: 0 auto; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--boton); color: var(--boton-texto); text-decoration: none; font-weight: 600; border-radius: 3px; border: 0; font-size: 1rem; cursor: pointer; }
+    .mark { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; color: var(--tinta); }
+
+    /* ---------- Aviso de muestra y mandos ---------- */
+    .aviso { background: var(--tinta); color: var(--papel); font-size: .9rem; padding: 8px var(--margen); text-align: center; }
+    .aviso a { color: #FFE600; }
+    .mandos { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 50; grid-auto-flow: column; gap: 18px; background: var(--hoja); border: 1px solid var(--borde); border-radius: 6px; box-shadow: 0 8px 24px rgba(28,34,48,.14); padding: 10px 12px; font-size: .9rem; display: grid; gap: 8px; }
+    .mandos div { display: flex; align-items: center; gap: 6px; }
+    @media (max-width: 900px) { .mandos { grid-auto-flow: row; gap: 6px; width: calc(100% - 32px); } }
+    .mandos span { color: var(--gris2); }
+    .mandos button { font: inherit; background: var(--papel); border: 1px solid var(--borde); border-radius: 3px; padding: 5px 10px; cursor: pointer; color: var(--tinta); min-height: 36px; }
+    .mandos button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+
+    /* ---------- Cabecera ---------- */
+    .portada-wrap { background: var(--fondo); color: var(--texto); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--margen); gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--texto); }
+    .logo .firma { font-style: italic; font-weight: 300; font-size: 2rem; line-height: 1; letter-spacing: -.02em; font-family: "Source Sans 3", Georgia, serif; }
+    .logo .firma b { font-weight: 700; font-style: normal; }
+    .logo small { display: block; font-size: .8rem; color: var(--texto3); font-weight: 400; }
+    .logo .hueco { border: 1px dashed var(--linea); border-radius: 3px; padding: 4px 8px; font-size: .75rem; color: var(--texto3); white-space: nowrap; }
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; align-items: center; }
+    .nav ul a { color: var(--texto2); text-decoration: none; padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 3px; font-size: .98rem; }
+    .nav ul a:hover { color: var(--texto); }
+    .nav ul .cta { min-height: 42px; padding: 0 18px; margin-left: 8px; }
+    .nav .menu { display: none; }
+
+    /* ---------- Portada con foto integrada ---------- */
+    .portada { position: relative; min-height: calc(100vh - 72px); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: end; padding: 48px var(--margen) 56px; }
+    .portada .texto { position: relative; z-index: 2; max-width: 44rem; padding-bottom: 8px; }
+    .portada .antes { font-size: .95rem; color: var(--nota); font-weight: 600; letter-spacing: .01em; padding-bottom: 10px; margin-bottom: 26px; border-bottom: 2px solid var(--nota); display: inline-block; }
+    .portada h1 { font-weight: 700; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.02em; max-width: 13ch; }
+    .portada .que { margin-top: 18px; font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 500; color: var(--texto2); letter-spacing: -.01em; }
+    .portada .lead { margin-top: 22px; font-size: 1.2rem; color: var(--nota); max-width: 36ch; font-weight: 600; line-height: 1.35; }
+    .portada .p { margin-top: 16px; color: var(--texto2); max-width: 48ch; font-size: 1.05rem; }
+    .portada .acciones { margin-top: 28px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .portada .acciones a:not(.cta) { color: var(--texto); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .datos { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--linea); display: flex; gap: 40px; flex-wrap: wrap; }
+    .datos b { display: block; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .datos span { font-size: .85rem; color: var(--texto3); }
+    .foto { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; z-index: 1; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 18%; }
+    .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--fondo) 0%, rgba(0,0,0,0) 48%), linear-gradient(to top, var(--fondo) 0%, rgba(0,0,0,0) 42%), linear-gradient(to bottom, var(--fondo) 0%, rgba(0,0,0,0) 14%); }
+    html.tinta .foto img { filter: saturate(.85) brightness(.92); }
+    .ficha { position: absolute; right: var(--margen); bottom: 56px; z-index: 3; width: min(280px, 60%); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 6px; padding: 14px 16px; font-size: .9rem; color: var(--texto2); line-height: 1.45; box-shadow: 0 10px 30px rgba(28,34,48,.12); }
+    .ficha b { display: block; color: var(--nota); font-size: 1rem; margin-bottom: 2px; }
+    /* entrada: la foto aparece, luego el texto */
+    .foto, .ficha { opacity: 0; transition: opacity 1.1s ease; }
+    .portada .texto > * { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+    .cargada .foto, .cargada .ficha { opacity: 1; } .cargada .ficha { transition-delay: 1.2s; }
+    .cargada .portada .texto > * { opacity: 1; transform: none; }
+    .cargada .texto > :nth-child(1) { transition-delay: .35s; } .cargada .texto > :nth-child(2) { transition-delay: .5s; } .cargada .texto > :nth-child(3) { transition-delay: .65s; }
+    .cargada .texto > :nth-child(4) { transition-delay: .8s; } .cargada .texto > :nth-child(5) { transition-delay: .95s; } .cargada .texto > :nth-child(6) { transition-delay: 1.1s; } .cargada .texto > :nth-child(7) { transition-delay: 1.25s; }
+
+    /* ---------- Índice: los artículos como el índice de un documento ---------- */
+    .indice { padding: 100px var(--margen) 110px; background: var(--hoja); border-top: 1px solid var(--borde); }
+    .indice h2 { font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; max-width: 18ch; }
+    .indice .intro { margin-top: 18px; color: var(--gris); max-width: 58ch; font-size: 1.1rem; }
+    .indice .cab { display: flex; justify-content: space-between; margin-top: 48px; padding-bottom: 10px; border-bottom: 1px solid var(--tinta); font-size: .9rem; color: var(--gris2); }
+    .indice details { border-bottom: 1px solid var(--regla); }
+    .indice summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.2em minmax(0, auto) 1fr auto 2.2em; align-items: baseline; gap: 14px; padding: 20px 0; font-size: 1.2rem; font-weight: 600; color: var(--tinta); }
+    .indice summary::-webkit-details-marker { display: none; }
+    .indice summary .n { font-variant-numeric: tabular-nums; color: var(--gris2); font-weight: 500; width: max-content; }
+    .indice summary .t { max-width: 34ch; }
+    .indice summary .puntos { border-bottom: 2px dotted var(--borde); transform: translateY(-.35em); min-width: 24px; }
+    .indice summary .f { font-variant-numeric: tabular-nums; color: var(--gris); font-weight: 500; white-space: nowrap; font-size: 1.05rem; }
+    .indice summary .mas { justify-self: end; width: 28px; height: 28px; border: 1px solid var(--borde); border-radius: 50%; display: inline-grid; place-items: center; font-weight: 400; color: var(--gris); transform: translateY(.2em); transition: transform .3s ease; }
+    .indice details[open] .mas { transform: translateY(.2em) rotate(45deg); }
+    .indice details p { padding: 0 0 22px 3.2em; margin-left: 14px; color: var(--gris); max-width: 60ch; font-size: 1.05rem; }
+    .indice details.primero { position: relative; }
+    .indice details.primero summary .n { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
+    .indice .al-margen { position: absolute; right: calc(100% + 18px); top: 22px; width: 9em; color: var(--boli); font-style: italic; font-size: .95rem; line-height: 1.3; text-align: right; }
+    .indice .nota { margin-top: 28px; font-size: .95rem; color: var(--gris2); max-width: 60ch; }
+
+    @media (max-width: 1100px) { .indice .al-margen { display: none; } }
+    @media (max-width: 900px) {
+      .nav ul { display: none; } .nav .menu { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linea); border-radius: 3px; background: none; color: var(--texto); font-size: 1.2rem; }
+      .logo .hueco { display: none; }
+      .portada { grid-template-columns: 1fr; padding: 0 0 48px; min-height: 0; align-items: start; }
+      .foto { position: relative; width: 100%; height: 72vh; min-height: 420px; }
+      .foto img { object-position: 50% 15%; }
+      .foto::after { background: linear-gradient(to top, var(--fondo) 0%, rgba(0,0,0,0) 38%); }
+      .ficha { position: relative; right: auto; bottom: auto; width: auto; margin: -56px var(--margen) 0; }
+      .portada .texto { padding: 28px var(--margen) 0; max-width: none; order: 2; }
+      .foto { order: 0; } .ficha { order: 1; }
+      .portada h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+      .datos { gap: 22px 28px; }
+      .indice { padding: 64px var(--margen) 80px; }
+      .indice summary { grid-template-columns: 2.6em 1fr auto; gap: 10px 12px; font-size: 1.08rem; }
+      .indice summary .puntos { display: none; }
+      .indice summary .f { grid-column: 2; font-size: .95rem; } .indice summary .mas { grid-column: 3; grid-row: 1; }
+      .indice details p { padding-left: 2.6em; margin-left: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .foto, .ficha, .portada .texto > * { transition: none !important; transform: none !important; opacity: 1 !important; } }
+  </style>
+</head>
+<body>
+
+<div class="aviso">Muestra del 2-dic · ideas de la página del Plan FIF pasadas a «papel y tinta». Nada de esto está aún en la <a href="preview-nueva.html">prueba</a>. Abajo, en el centro, puedes cambiar el fondo y la letra.</div>
+
+<div class="mandos" aria-label="Opciones de la muestra">
+  <div><span>Fondo</span><button type="button" data-modo="papel" aria-pressed="true">Papel</button><button type="button" data-modo="tinta" aria-pressed="false">Tinta</button></div>
+  <div><span>Letra</span><button type="button" data-letra="source" aria-pressed="true">Source Sans 3</button><button type="button" data-letra="montserrat" aria-pressed="false">Montserrat</button></div>
+</div>
+
+<div class="portada-wrap">
+<header class="nav">
+  <a class="logo" href="#"><span class="firma"><b>edu</b>invest<small>La Letra Pequeña</small></span><span class="hueco">aquí irá tu logo</span></a>
+  <button class="menu" aria-label="Abrir menú">☰</button>
+  <ul>
+    <li><a href="#">Qué recibes</a></li>
+    <li><a href="#">Artículos</a></li>
+    <li><a href="#">Empieza aquí</a></li>
+    <li><a href="#">Historial</a></li>
+    <li><a href="#">Sobre mí</a></li>
+    <li><a class="cta" href="mailto:consultas@eduinvest.es">Contacta conmigo</a></li>
+  </ul>
+</header>
+
+<section class="portada" aria-label="Portada">
+  <div class="texto">
+    <p class="antes">La Letra Pequeña, mi lectura para ti</p>
+    <h1>La letra pequeña del dinero, leída con calma.</h1>
+    <p class="que">Cuentas anuales, fondos, deuda pública.</p>
+    <p class="lead">Cada lunes, una página que casi nadie lee: qué dice, qué significa y qué cambia.</p>
+    <p class="p">Siete minutos de lectura, con las fuentes a la vista y con mis errores corregidos en público. Sin recomendaciones sobre tu dinero: aquí se aprende a leer.</p>
+    <div class="acciones"><a class="cta" href="#">Quiero leer La Letra Pequeña</a><a href="#">Ver qué recibes</a><a href="mailto:consultas@eduinvest.es">Contacta conmigo</a></div>
+    <div class="datos">
+      <div><b>7 min</b><span>Cada artículo</span></div>
+      <div><b>Lunes, 8:00</b><span>Cuándo llega</span></div>
+      <div><b>11 de enero</b><span>Primer número</span></div>
+      <div><b>Gratis</b><span>Y sin publicidad</span></div>
+    </div>
+  </div>
+  <div class="foto" aria-hidden="true">
+    <picture><source srcset="edu.webp" type="image/webp" /><img src="edu.jpg" alt="" width="900" height="1200" /></picture>
+  </div>
+  <aside class="ficha"><b>Edu González</b>Escribe La Letra Pequeña. Graduado en ADE, prácticas en banca privada. Lee cuentas anuales y folletos por gusto. @eduinvest en redes.</aside>
+</section>
+</div>
+
+<section class="indice" aria-labelledby="indice-titulo">
+  <div class="cuerpo">
+    <h2 id="indice-titulo">Los primeros ocho lunes.</h2>
+    <p class="intro">Los artículos, como el índice de un documento: número, título y fecha. Pulsa cualquiera para ver de qué va. Cuando se publique, el título llevará al artículo.</p>
+    <div class="cab"><span>Nº · Concepto</span><span>Lunes</span></div>
+    <details class="primero"><span class="al-margen">empieza por aquí</span><summary><span class="n">01</span><span class="t">Por qué el oro no es solo un activo refugio</span><span class="puntos"></span><span class="f">11 ene</span><span class="mas">+</span></summary><p>Qué mueve el oro cuando no hay crisis, y por qué la primera versión de este artículo tenía errores y cómo se corrigieron.</p></details>
+    <details><summary><span class="n">02</span><span class="t">Un beneficio auditado no es un beneficio de calidad</span><span class="puntos"></span><span class="f">18 ene</span><span class="mas">+</span></summary><p>Dos empresas con el mismo beneficio pueden estar en sitios muy distintos. En qué nota de las cuentas se ve.</p></details>
+    <details><summary><span class="n">03</span><span class="t">La letra pequeña de un fondo</span><span class="puntos"></span><span class="f">25 ene</span><span class="mas">+</span></summary><p>Lo que de verdad pagas en comisiones y en qué página del documento de datos fundamentales aparece.</p></details>
+    <details><summary><span class="n">04</span><span class="t">La deuda pública</span><span class="puntos"></span><span class="f">1 feb</span><span class="mas">+</span></summary><p>Quién la compra, quién la paga y hasta dónde aguanta, con las cifras oficiales del mes.</p></details>
+    <details><summary><span class="n">05</span><span class="t">El régimen económico en una tabla</span><span class="puntos"></span><span class="f">8 feb</span><span class="mas">+</span></summary><p>Crecimiento e inflación en cuatro casillas, y por qué cambia la lectura según en cuál estemos.</p></details>
+    <details><summary><span class="n">06</span><span class="t">El S&amp;P 500 por dentro</span><span class="puntos"></span><span class="f">15 feb</span><span class="mas">+</span></summary><p>Qué compras exactamente cuando compras «el mercado»: quién pesa, cuánto y por qué.</p></details>
+    <details><summary><span class="n">07</span><span class="t">Por qué el tamaño de la inversión importa más que la idea</span><span class="puntos"></span><span class="f">22 feb</span><span class="mas">+</span></summary><p>Una idea acertada con un tamaño equivocado sale mal. Cómo se piensa el tamaño, con ejemplos.</p></details>
+    <details><summary><span class="n">08</span><span class="t">El sistema de pensiones español, explicado con números</span><span class="puntos"></span><span class="f">1 mar</span><span class="mas">+</span></summary><p>De dónde sale el dinero de las pensiones y qué dicen las cifras oficiales, sin opinar sobre lo que deberías hacer.</p></details>
+    <p class="nota">Son los títulos de tu calendario de ocho semanas (versión 3, aprobada el 1-dic). Los jueves de Análisis irían en otra lista igual, más corta.</p>
+  </div>
+</section>
+
+<script>
+  var html = document.documentElement;
+  document.querySelectorAll('.mandos button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.modo) { html.classList.toggle('tinta', b.dataset.modo === 'tinta'); document.querySelectorAll('[data-modo]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
+      if (b.dataset.letra) { html.classList.toggle('montserrat', b.dataset.letra === 'montserrat'); document.querySelectorAll('[data-letra]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
+    });
+  });
+  if (location.hash.indexOf('tinta') > -1) document.querySelector('[data-modo="tinta"]').click();
+  if (location.hash.indexOf('montserrat') > -1) document.querySelector('[data-letra="montserrat"]').click();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('cargada'); }); });
+</script>
+</body>
+</html>
