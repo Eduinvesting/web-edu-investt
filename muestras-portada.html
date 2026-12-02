@@ -33,7 +33,7 @@
     .aviso a { color: #FFE600; }
     .mandos { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 50; grid-auto-flow: column; gap: 18px; background: var(--hoja); border: 1px solid var(--borde); border-radius: 6px; box-shadow: 0 8px 24px rgba(28,34,48,.14); padding: 10px 12px; font-size: .9rem; display: grid; gap: 8px; }
     .mandos div { display: flex; align-items: center; gap: 6px; }
-    @media (max-width: 900px) { .mandos { grid-auto-flow: row; gap: 6px; width: calc(100% - 32px); } }
+    @media (max-width: 900px) { .mandos { grid-auto-flow: row; gap: 4px; width: auto; padding: 6px 8px; font-size: .8rem; bottom: 8px; } .mandos button { min-height: 30px; padding: 3px 8px; } }
     .mandos span { color: var(--gris2); }
     .mandos button { font: inherit; background: var(--papel); border: 1px solid var(--borde); border-radius: 3px; padding: 5px 10px; cursor: pointer; color: var(--tinta); min-height: 36px; }
     .mandos button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
