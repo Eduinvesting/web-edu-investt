@@ -468,7 +468,7 @@
     .comparador:focus-within .asa::after { outline: 2px solid var(--boli); outline-offset: 3px; }
     .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); }
 
-    /* R1 · Encuentra la trampa */
+    /* R1 · Encuentra la frase que lo cambia todo */
     .trampa { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); padding: 110px var(--margen) 100px; }
     .trampa .intro { max-width: 40rem; color: var(--gris); font-size: 1.15rem; margin: 18px 0 34px; }
     .trampa .juego { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
@@ -507,8 +507,10 @@
     .quedan.ver { opacity: 1; }
 
     /* R7 · Citar lo que subrayas */
-    .citar { position: fixed; z-index: 70; min-height: 44px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.3); transform: translate(-50%, -100%); }
+    .citar { position: fixed; z-index: 70; min-height: 48px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.3); transform: translate(-50%, -100%); }
     .citar[hidden] { display: none; }
+    .citar.abajo { transform: translate(-50%, 0); }
+    .citar.abajo::after { bottom: auto; top: -6px; border-top: 0; border-bottom: 6px solid var(--tinta); }
     .citar::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tinta); }
 
     /* R8 · Colofón y R11 · mensaje escondido en letra diminuta */
@@ -525,7 +527,7 @@
       .contrato .sello { top: auto; bottom: -14px; right: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cinta .pista { animation: none; width: auto; } .cinta ul + ul { display: none; } .cinta ul { flex-wrap: wrap; } .cinta li { line-height: 44px; }
+      .cinta .pista { animation: none; width: auto; } .cinta ul + ul { display: none; } .cinta ul { flex-wrap: wrap; } .cinta li { line-height: 1.4; padding: 12px 22px; white-space: normal; }
       .contrato .sello { animation: none; } .quedan, .clausula { transition: none; }
     }
 
@@ -648,7 +650,7 @@
   <div class="lista-ideas" id="ideas-lista" hidden>
     <h3>Para jugar</h3>
     <ol>
-      <li><a href="#trampa" data-pestana="inicio" data-ir="trampa"><i>1</i>Encuentra la trampa</a></li>
+      <li><a href="#trampa" data-pestana="inicio" data-ir="trampa"><i>1</i>Encuentra la frase clave</a></li>
       <li><a href="#comparar" data-pestana="inicio" data-ir="comparar"><i>2</i>Lo grande y lo pequeño</a></li>
       <li><a href="#cinta" data-pestana="inicio" data-ir="cinta"><i>3</i>Cinta de letra pequeña</a></li>
     </ol>
@@ -894,11 +896,11 @@
   </div>
 </section>
 
-<!-- ============ RONDA 2 · Encuentra la trampa ============ -->
+<!-- ============ RONDA 2 · Encuentra la frase que lo cambia todo ============ -->
 <section class="trampa" id="trampa" aria-labelledby="trampa-titulo">
   <div class="cuerpo">
-    <h2 class="titulo" id="trampa-titulo">Encuentra la trampa.</h2>
-    <p class="intro">Tres contratos de ejemplo. En cada uno, una frase cambia todo lo demás. Toca la que creas que es: así se entrena el ojo antes de firmar.</p>
+    <h2 class="titulo" id="trampa-titulo">Encuentra la frase que lo cambia todo.</h2>
+    <p class="intro">Tres contratos de ejemplo. En cada uno hay una frase que cambia lo que parece que te ofrecen. No está escondida: está escrita. Tócala; así se entrena el ojo antes de firmar.</p>
     <div class="juego">
       <div class="contrato" id="contrato" aria-live="polite"></div>
       <div class="veredicto" id="veredicto"></div>
@@ -1153,7 +1155,7 @@
       <p>El contenido de esta página web, así como el material distribuido a través de la newsletter "La Letra Pequeña", tiene un carácter exclusivamente educativo, divulgativo e informativo. En ningún caso constituye asesoramiento financiero, legal, fiscal o una recomendación de inversión en activos financieros. Las opiniones expresadas son personales y no representan a ninguna entidad regulada. Invertir conlleva riesgo de pérdida de capital. Consulta siempre a un profesional autorizado antes de tomar decisiones de inversión.</p>
       <p style="margin-top:12px"><b>Conflictos de interés:</b> hice prácticas en banca privada. Si analizo un activo en el que tengo posición, lo indico.</p>
       <p class="copy">© <span id="year"></span> @eduinvest · Eduardo González Casals</p>
-      <p class="colofon">Colofón. Compuesta en Source Sans 3, servida desde esta misma web. Sin cookies, sin rastreadores y sin publicidad. Al abrirla ha pesado <b id="peso">poco</b>, menos que una foto hecha con el móvil. Escrita y montada a mano en España.</p>
+      <p class="colofon">Colofón. Compuesta en Source Sans 3, servida desde esta misma web. Sin cookies hasta que abres el formulario de suscripción, sin rastreadores y sin publicidad. Al abrirla ha pesado <b id="peso">poco</b>, menos que una foto hecha con el móvil. Escrita en España.</p>
       <p class="diminuta">Si has llegado a leer esto, ya lees la letra pequeña mejor que casi todo el mundo. Aquí no hay trampa: es gratis, no hay publicidad y te das de baja con un clic. Bienvenido.</p>
     </div>
   </div>
@@ -1622,25 +1624,25 @@
     r.addEventListener('input', poner); poner();
   })();
 
-  /* R1 · Encuentra la trampa: tres contratos de ejemplo */
+  /* R1 · Encuentra la frase que lo cambia todo: tres contratos de ejemplo */
   (function () {
     var caja = document.getElementById('contrato'), ver = document.getElementById('veredicto'); if (!caja) return;
     var casos = [
-      { tipo: 'Depósito a plazo', titulo: 'Depósito Bienvenida', frases: [
+      { tipo: 'Depósito a plazo', titulo: 'Condiciones principales', frases: [
           'El depósito tiene un plazo de 12 meses y el capital está cubierto por el Fondo de Garantía de Depósitos hasta 100.000 € por titular.',
           'Remuneración del 4 % TAE durante los tres primeros meses; desde el cuarto mes y hasta el vencimiento, 0,25 % TAE.',
           'Los intereses se abonan en la cuenta asociada al vencimiento del depósito.',
           'Puede contratarse desde 1.000 € a través de la web o en cualquier oficina.'], trampa: 1,
         dice: 'El 4 % solo dura tres meses. Los nueve restantes rinde un 0,25 %.',
-        significa: 'En el año completo, la rentabilidad real se queda alrededor de un 1,2 %. El 4 % del anuncio es el pico, no la media.' },
-      { tipo: 'Cuenta corriente', titulo: 'Cuenta Cero', frases: [
+        significa: 'En el año completo, la rentabilidad se queda alrededor de un 1,2 %. El 4 % del anuncio es el pico, no la media.' },
+      { tipo: 'Cuenta corriente', titulo: 'Condiciones principales', frases: [
           'Tarjeta de débito gratuita para el titular, sin cuota anual.',
           'Transferencias inmediatas en euros sin coste dentro del Espacio Económico Europeo.',
           'Exenta de comisión de mantenimiento siempre que se domicilien ingresos recurrentes de al menos 1.000 € al mes y se realicen tres pagos con tarjeta mensuales; en otro caso, 6 € al mes.',
           'Acceso a la banca por internet y a la aplicación móvil sin coste.'], trampa: 2,
-        dice: '«Cero» comisiones solo si cumples dos condiciones cada mes. Si fallas una, pagas 6 €.',
-        significa: 'Son 72 € al año si no domicilias la nómina o se te olvidan los tres pagos. El nombre de la cuenta no forma parte del contrato; esta frase, sí.' },
-      { tipo: 'Fondo de inversión', titulo: 'Fondo Horizonte Mixto', frases: [
+        dice: 'La cuenta no tiene comisión de mantenimiento solo si cumples dos condiciones cada mes. Si fallas una, pagas 6 €.',
+        significa: 'Son 72 € al año si no domicilias la nómina o se te olvidan los tres pagos. Lo que vale es esta frase, no el titular del anuncio.' },
+      { tipo: 'Fondo de inversión', titulo: 'Extracto del folleto', frases: [
           'El fondo invierte entre un 30 % y un 50 % en renta variable y el resto en renta fija de la zona euro.',
           'Comisión de gestión: 1,35 % anual sobre el patrimonio. Comisión de depósito: 0,10 % anual.',
           'Comisión de reembolso del 3 % si se reembolsan participaciones antes de transcurridos 24 meses desde la suscripción.',
@@ -1653,7 +1655,7 @@
       var c = casos[i]; hecho = false;
       caja.innerHTML = '<div class="cab"><span>' + c.tipo + '</span><span>Ejemplo ' + (i + 1) + ' de 3</span></div><h3>' + c.titulo + '</h3>' +
         c.frases.map(function (f, k) { return '<button type="button" class="clausula" data-k="' + k + '"><span class="n">' + (k + 1) + '.</span>' + f + '</button>'; }).join('');
-      ver.innerHTML = '<p class="marcador-t">Encontradas: ' + aciertos + ' de 3</p><h3>¿Cuál es la trampa?</h3><p>Lee las cuatro frases. Una de ellas cambia lo que parece que te ofrecen. Tócala.</p><p class="nota">Contratos inventados, con cifras de ejemplo: no son de ninguna entidad. Lo que cuenta es la forma de leerlos.</p>';
+      ver.innerHTML = '<p class="marcador-t">Encontradas: ' + aciertos + ' de 3</p><h3>¿Cuál es la frase clave?</h3><p>Lee las cuatro frases. Una de ellas cambia lo que parece que te ofrecen. Tócala.</p><p class="nota">Contratos inventados, con cifras de ejemplo: no son de ninguna entidad. Lo que cuenta es la forma de leerlos.</p>';
     }
     function resolver(k) {
       var c = casos[i], b = caja.querySelectorAll('.clausula');
@@ -1686,7 +1688,8 @@
   /* R6 · «Te quedan X min» mientras se lee el artículo */
   (function () {
     var q = document.getElementById('quedan'), cuerpo = lector.querySelector('.article-body'); if (!q || !cuerpo) return;
-    var total = Math.max(1, Math.round(cuerpo.textContent.trim().split(/\s+/).length / 220));
+    var mm = (lector.querySelector('.num') || {}).textContent || '', dicho = mm.match(/(\d+)\s*min/);
+    var total = dicho ? +dicho[1] : Math.max(1, Math.round(cuerpo.textContent.trim().split(/\s+/).length / 220));
     function pintarQ() {
       if (!lector.classList.contains('abierto')) { q.classList.remove('ver'); return; }
       var p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight), m = Math.ceil(total * (1 - p));
@@ -1707,7 +1710,8 @@
       texto = sel.toString().replace(/\s+/g, ' ').trim(); if (texto.length < 15 || texto.length > 600) { bot.hidden = true; return; }
       var c = r.getBoundingClientRect();
       bot.style.left = Math.min(window.innerWidth - 90, Math.max(90, c.left + c.width / 2)) + 'px';
-      bot.style.top = Math.max(56, c.top - 10) + 'px';
+      var dedo = window.matchMedia('(pointer: coarse)').matches; bot.classList.toggle('abajo', dedo);
+      bot.style.top = (dedo ? Math.min(window.innerHeight - 70, c.bottom + 14) : Math.max(56, c.top - 10)) + 'px';
       bot.textContent = 'Copiar la cita'; bot.hidden = false;
     }
     document.addEventListener('selectionchange', function () { clearTimeout(mirar.t); mirar.t = setTimeout(mirar, 180); });
