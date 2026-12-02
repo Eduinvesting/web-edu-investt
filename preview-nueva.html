@@ -83,6 +83,19 @@
     .portada .velo { position: absolute; inset: 0; background: var(--papel); opacity: 0; pointer-events: none; }
     .portada .ejemplo { position: absolute; right: var(--margen); bottom: 18px; font-size: .8rem; color: var(--gris2); }
 
+    /* ---------- Es para ti si / No es para ti si (misma hoja, quieto) ---------- */
+    .parati { position: relative; z-index: 2; background: var(--hoja); padding: 0 var(--margen) 110px; }
+    .parati .cuerpo { border-top: 1px solid var(--tinta); padding-top: 56px; }
+    .parati .titulo { margin-bottom: 40px; }
+    .parati .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+    .parati h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 18px; padding: 0 .15em; margin-left: -.15em; display: inline-block; }
+    .parati .si h3 { background: linear-gradient(transparent 38%, var(--marca) 38%, var(--marca) 92%, transparent 92%); }
+    .parati .no h3 { color: var(--gris); }
+    .parati ul { list-style: none; padding: 0; margin: 0; }
+    .parati li { padding: 14px 0; border-bottom: 1px solid var(--regla); font-size: 1.15rem; line-height: 1.5; color: var(--gris); max-width: 46ch; }
+    .parati .si li { color: var(--tinta); }
+    .parati .nota-pie { margin-top: 36px; color: var(--boli); font-style: italic; font-size: 1.05rem; max-width: 56ch; }
+    .parati .cta { margin-top: 32px; }
     /* ---------- Hoja que pasa página: «Qué recibes» ---------- */
     .recibes { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); border-radius: 10px 10px 0 0; box-shadow: 0 -24px 60px rgba(28,34,48,.14); padding: 110px var(--margen) 100px; min-height: 100vh; }
     .recibes .titulo { margin-bottom: 56px; }
@@ -90,10 +103,10 @@
     .lista > div { padding: 28px 0; border-bottom: 1px solid var(--regla); display: grid; grid-template-columns: 12em 1fr; gap: 28px; align-items: baseline; opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
     .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
     .lista p { font-size: 1.4rem; line-height: 1.5; max-width: 52ch; color: var(--gris); }
-    .recibes.vista .lista > div { opacity: 1; transform: none; }
-    .recibes.vista .lista > div:nth-child(1) { transition-delay: .2s; } .recibes.vista .lista > div:nth-child(1) b { background-size: 100% 60%; transition-delay: .55s; }
-    .recibes.vista .lista > div:nth-child(2) { transition-delay: 1.2s; } .recibes.vista .lista > div:nth-child(2) b { background-size: 100% 60%; transition-delay: 1.55s; }
-    .recibes.vista .lista > div:nth-child(3) { transition-delay: 2.2s; } .recibes.vista .lista > div:nth-child(3) b { background-size: 100% 60%; transition-delay: 2.55s; }
+    .recibes.visto .lista > div { opacity: 1; transform: none; }
+    .recibes.visto .lista > div:nth-child(1) { transition-delay: .2s; } .recibes.visto .lista > div:nth-child(1) b { background-size: 100% 60%; transition-delay: .55s; }
+    .recibes.visto .lista > div:nth-child(2) { transition-delay: 1.2s; } .recibes.visto .lista > div:nth-child(2) b { background-size: 100% 60%; transition-delay: 1.55s; }
+    .recibes.visto .lista > div:nth-child(3) { transition-delay: 2.2s; } .recibes.visto .lista > div:nth-child(3) b { background-size: 100% 60%; transition-delay: 2.55s; }
 
     /* ---------- Interior: la letra pequeña detrás ---------- */
     .interior { position: relative; z-index: 2; background: var(--papel); overflow: hidden; }
@@ -228,6 +241,10 @@
       .portada .ejemplo { position: static; margin-top: 12px; }
       .recibes { padding: 72px var(--margen) 80px; min-height: 0; border-radius: 0; box-shadow: none; }
       .recibes .titulo { margin-bottom: 32px; }
+      .parati { padding: 0 var(--margen) 80px; }
+      .parati .cuerpo { padding-top: 40px; }
+      .parati .dos { grid-template-columns: 1fr; gap: 36px; }
+      .parati li { font-size: 1.05rem; }
       .lista > div { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
       .lista b { font-size: 1.35rem; } .lista p { font-size: 1.15rem; }
       .interior > section, .suscribe { padding: 72px var(--margen) 80px; }
@@ -304,6 +321,35 @@
       <div><b>Algunos jueves</b><p>Un Análisis: mi lectura de algo que acaba de pasar, con fecha y con fecha de revisión. Luego reviso en público si acerté o no.</p></div>
       <div><b>Nunca</b><p>Consejos personalizados, recomendaciones sobre qué hacer con tu dinero ni publicidad.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ Es para ti si / No es para ti si ============ -->
+<section class="parati" id="para-ti" aria-labelledby="parati-titulo">
+  <div class="cuerpo">
+    <h2 class="titulo" id="parati-titulo">Antes de suscribirte, mira si encaja contigo.</h2>
+    <div class="dos">
+      <div class="si">
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li>Te han puesto delante un depósito, un fondo o un plan y quieres entender lo que firmas antes de firmarlo.</li>
+          <li>Prefieres un tema bien explicado a la semana que diez titulares al día.</li>
+          <li>Te gusta saber de dónde sale cada cifra, y que las fuentes estén a la vista.</li>
+          <li>Te vale alguien que va un paso por delante y aprende contigo, errores incluidos.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>Buscas que alguien te diga qué comprar y cuándo. Aquí vas a aprender a leer, no a recibir órdenes.</li>
+          <li>Quieres resultados en semanas. Esto va de entender, y entender lleva tiempo.</li>
+          <li>Ya analizas empresas para vivir de ello: casi todo te sonará.</li>
+          <li>No te apetece leer siete minutos seguidos. Es exactamente lo que vas a recibir cada lunes.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota-pie">Nada de lo que leas aquí es un consejo sobre tu dinero. Es una forma de leerlo con más calma.</p>
+    <a class="cta" href="#suscribirme" data-pestana="suscribirme">Quiero leer La Letra Pequeña</a>
   </div>
 </section>
 
@@ -604,8 +650,8 @@
   window.addEventListener('scroll', alScroll, { passive: true }); window.addEventListener('resize', alScroll); alScroll();
 
   /* Qué recibes: los bloques salen en orden cuando la hoja ya ha pasado */
-  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) recibes.classList.add('vista'); }); }, { threshold: 0.45 }).observe(recibes);
-  if (reduce) recibes.classList.add('vista');
+  new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) recibes.classList.add('visto'); }); }, { threshold: 0.45 }).observe(recibes);
+  if (reduce) recibes.classList.add('visto');
 
   /* Letra pequeña de fondo (cifras de ejemplo) */
   var clausulas = 'La sociedad gestora percibirá una comisión de gestión del 1,85 % anual sobre el patrimonio del fondo, devengada diariamente. Los costes de operación de la cartera no están incluidos en los gastos corrientes. Parte de la comisión de gestión podrá ser abonada a la entidad comercializadora en concepto de incentivos. Los reembolsos solicitados durante los tres primeros años devengarán una comisión del 2 %. El partícipe declara haber recibido el documento de datos fundamentales. Las rentabilidades pasadas no garantizan rentabilidades futuras. Conforme a la NIIF 16, los contratos de arrendamiento se reconocen en el balance como un activo por derecho de uso y un pasivo por arrendamiento. Para el descuento de los pagos se utiliza el tipo de interés incremental del Grupo, estimado por la dirección. La parte de principal de los pagos por arrendamientos se presenta dentro de las actividades de financiación. El emisor podrá amortizar anticipadamente los valores en las fechas previstas en las condiciones finales. ';
