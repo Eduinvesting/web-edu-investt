@@ -37,6 +37,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 02/12/2026 | Fase 3: diseño «Papel y tinta» decidido con Edu modelo a modelo (muestras-*.html) y construido en `preview-nueva.html`: portada con cuentas anuales anotadas, pasar página, letra pequeña de fondo, Ruta EduInvest, Historial, Sobre mí, lector del oro, Beehiiv cargado al pulsar, fuente propia en /fonts, foto comprimida (edu.webp/jpg) | `7b15fd0` |
 | 02/12/2026 | Prueba por pestañas y «Artículos» (`df535c0`); ruta guiada en «Empieza aquí» (`e3854e7`); bloque «Es para ti si / No es para ti si» en Inicio y arreglo de «Qué recibes», que desaparecía al marcarse como vista (`c8601eb`) | `c8601eb` |
 | 02/12/2026 | Muestra `muestras-portada.html` con ideas del Plan FIF: portada con la foto integrada, ficha, «Contacta conmigo», datos, y los artículos como índice; mandos papel/tinta y Source Sans 3/Montserrat. **Edu eligió la portada con foto, papel y Source Sans 3**; pasada a `preview-nueva.html` en lugar del documento sobre la mesa, con «Contacta conmigo» en el menú | `d4c4517` |
+| 02/12/2026 | Portada con foto (entera, baja con el scroll), «Artículos» como índice de los ocho lunes, logo de Edu en cabecera y pie, favicon y og.jpg | `c612cc3`+ |
 
 ## Pendiente (por prioridad)
 
