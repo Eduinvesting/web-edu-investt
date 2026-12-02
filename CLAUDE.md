@@ -64,7 +64,7 @@ El usuario conectó el formulario real en el commit `6df4e60`. Está en la pesta
 ```
 No lo sustituyas por un formulario propio: enviar a Beehiiv desde un formulario a medida exige su API con una clave secreta, que no puede ir en una web estática pública. Su estilo se ajusta desde el panel de Beehiiv.
 
-Comportamiento en la web: al pulsar la línea sale «Cargando el formulario…»; a los 8 s sin llegar, un enlace para abrirlo aparte (`https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4`). Si el navegador ya se suscribió, Beehiiv no lo muestra (cookie `bhv_f5ef44a7-4c2b-44bf-b651-c1c62a3537e4_subscribed`, evento `beehiiv:form-suppressed`) y la web dice «Desde este navegador ya te has suscrito…» con ese mismo enlace. Los cambios guardados en el panel de Beehiiv tardan ~10 min en verse (caché).
+Comportamiento en la web: al pulsar la línea sale «Cargando el formulario…»; a los 8 s sin llegar, un enlace para abrirlo aparte (`https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4`). Si el navegador ya se suscribió, Beehiiv no lo muestra (cookie `bhv_f5ef44a7-4c2b-44bf-b651-c1c62a3537e4_subscribed`, evento `beehiiv:form-suppressed`) y la web dice «Desde este navegador ya te has suscrito…» con ese mismo enlace. Antes de cargar loader.js, la web quita las etiquetas de campaña de la dirección y vacía `document.referrer` para que Beehiiv **no cree la cookie `bhv_attribution`** (decisión del 2-dic; privacidad §10 lo dice). No quitarlo sin hablarlo con Edu. Los cambios guardados en el panel de Beehiiv tardan ~10 min en verse (caché).
 
 ## Git y publicación
 
