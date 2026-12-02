@@ -57,7 +57,7 @@
     .nav .menu { display: none; background: none; border: 1px solid var(--borde); border-radius: 3px; width: 44px; height: 44px; cursor: pointer; font-size: 1.2rem; color: var(--tinta); }
 
     /* ---------- Portada: la foto integrada en el fondo (decidido el 2-dic) ---------- */
-    .portada { position: sticky; top: 0; z-index: 1; height: 100vh; min-height: 640px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: end; padding: 72px var(--margen) 56px; }
+    .portada { position: relative; z-index: 1; min-height: 100vh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: end; padding: 72px var(--margen) 56px; }
     .portada .texto { position: relative; z-index: 2; max-width: 44rem; }
     .portada .antes { font-size: .95rem; color: var(--boli); font-weight: 600; padding-bottom: 10px; margin-bottom: 26px; border-bottom: 2px solid var(--boli); display: inline-block; }
     .portada h1 { font-weight: 700; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em; max-width: 13ch; }
@@ -69,9 +69,9 @@
     .datos { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--borde); display: flex; gap: 40px; flex-wrap: wrap; }
     .datos b { display: block; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .datos span { font-size: .85rem; color: var(--gris2); }
-    .foto-portada { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; z-index: 0; }
-    .foto-portada img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 18%; }
-    .foto-portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--papel) 0%, rgba(0,0,0,0) 48%), linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 42%), linear-gradient(to bottom, var(--papel) 0%, rgba(0,0,0,0) 14%); }
+    .foto-portada { position: absolute; top: 72px; right: calc(var(--margen) * .6); height: min(calc(100vh - 72px), 62vw); z-index: 0; }
+    .foto-portada img { height: 100%; width: auto; }
+    .foto-portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--papel) 0%, rgba(0,0,0,0) 26%), linear-gradient(to left, var(--papel) 0%, rgba(0,0,0,0) 12%), linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 22%), linear-gradient(to bottom, var(--papel) 0%, rgba(0,0,0,0) 8%); }
     .ficha-autor { position: absolute; right: var(--margen); bottom: 56px; z-index: 2; width: min(280px, 60%); background: var(--hoja); border: 1px solid var(--borde); border-radius: 6px; padding: 14px 16px; font-size: .9rem; color: var(--gris); line-height: 1.45; box-shadow: 0 10px 30px rgba(28,34,48,.12); }
     .ficha-autor b { display: block; color: var(--boli); font-size: 1rem; margin-bottom: 2px; }
     /* entrada: la foto aparece, luego el texto, por último la ficha */
@@ -81,7 +81,6 @@
     .cargada .portada .texto > * { opacity: 1; transform: none; }
     .cargada .portada .texto > :nth-child(1) { transition-delay: .35s; } .cargada .portada .texto > :nth-child(2) { transition-delay: .5s; } .cargada .portada .texto > :nth-child(3) { transition-delay: .65s; }
     .cargada .portada .texto > :nth-child(4) { transition-delay: .8s; } .cargada .portada .texto > :nth-child(5) { transition-delay: .95s; } .cargada .portada .texto > :nth-child(6) { transition-delay: 1.1s; } .cargada .portada .texto > :nth-child(7) { transition-delay: 1.25s; }
-    .portada .velo { position: absolute; inset: 0; z-index: 3; background: var(--papel); opacity: 0; pointer-events: none; }
 
     /* ---------- Es para ti si / No es para ti si (misma hoja, quieto) ---------- */
     .parati { position: relative; z-index: 2; background: var(--hoja); padding: 0 var(--margen) 110px; }
@@ -116,11 +115,21 @@
     .intro { color: var(--gris); font-size: 1.2rem; max-width: 60ch; margin: 20px 0 36px; }
 
     /* Números */
-    .tarjeta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--hoja); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 28px 32px; max-width: 760px; }
-    .tarjeta .num { color: var(--gris2); font-size: .95rem; }
-    .tarjeta h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; margin: 6px 0 10px; }
-    .tarjeta p { color: var(--gris); max-width: 56ch; }
-    .tarjeta .cta { white-space: nowrap; }
+    .indice { margin-top: 44px; }
+    .indice .cab { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--tinta); font-size: .9rem; color: var(--gris2); }
+    .indice details { border-bottom: 1px solid var(--regla); position: relative; }
+    .indice summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.2em minmax(0, auto) 1fr auto 2.2em; align-items: baseline; gap: 14px; padding: 20px 0; font-size: 1.2rem; font-weight: 600; color: var(--tinta); }
+    .indice summary::-webkit-details-marker { display: none; }
+    .indice summary .n { font-variant-numeric: tabular-nums; color: var(--gris2); font-weight: 500; width: max-content; }
+    .indice summary .t { max-width: 34ch; }
+    .indice summary .puntos { border-bottom: 2px dotted var(--borde); transform: translateY(-.35em); min-width: 24px; }
+    .indice summary .f { font-variant-numeric: tabular-nums; color: var(--gris); font-weight: 500; white-space: nowrap; font-size: 1.05rem; }
+    .indice summary .mas { justify-self: end; width: 28px; height: 28px; border: 1px solid var(--borde); border-radius: 50%; display: inline-grid; place-items: center; font-weight: 400; color: var(--gris); transform: translateY(.2em); transition: transform .3s ease; }
+    .indice details[open] .mas { transform: translateY(.2em) rotate(45deg); }
+    .indice details p { padding: 0 0 22px 3.2em; margin-left: 14px; color: var(--gris); max-width: 60ch; font-size: 1.05rem; }
+    .indice details p + p { margin-top: -6px; }
+    .indice details.primero summary .n { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
+    .indice .al-margen { position: absolute; right: calc(100% + 18px); top: 22px; width: 9em; color: var(--boli); font-style: italic; font-size: .95rem; line-height: 1.3; text-align: right; }
     .proximos { margin-top: 28px; color: var(--gris); max-width: 60ch; }
 
     /* Ruta */
@@ -223,6 +232,7 @@
     .lector .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--regla); font-size: .95rem; color: var(--gris2); }
     body.sin-scroll { overflow: hidden; }
 
+    @media (max-width: 1180px) { .indice .al-margen { display: none; } }
     @media (max-width: 900px) {
       body { font-size: 16px; }
       .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); border-bottom: 1px solid var(--borde); flex-direction: column; align-items: stretch; padding: 8px var(--margen) 16px; gap: 2px; }
@@ -230,10 +240,10 @@
       .nav ul a { min-height: 48px; }
       .nav ul .cta { margin: 8px 0 0; }
       .nav .menu { display: block; }
-      .portada { position: relative; height: auto; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
-      .foto-portada { position: relative; width: 100%; height: 72vh; min-height: 420px; order: 0; }
-      .foto-portada img { object-position: 50% 15%; }
-      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 38%); }
+      .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
+      .foto-portada { position: relative; top: auto; right: auto; height: auto; width: 100%; order: 0; }
+      .foto-portada img { width: 100%; height: auto; }
+      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 30%); }
       .ficha-autor { position: relative; right: auto; bottom: auto; width: auto; margin: -56px var(--margen) 0; order: 1; }
       .portada .texto { padding: 28px var(--margen) 0; max-width: none; order: 2; }
       .portada h1 { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
@@ -248,7 +258,10 @@
       .lista b { font-size: 1.35rem; } .lista p { font-size: 1.15rem; }
       .interior > section, .suscribe { padding: 72px var(--margen) 80px; }
       .fondo-letra { columns: 1; }
-      .tarjeta { grid-template-columns: 1fr; }
+      .indice summary { grid-template-columns: 2.6em 1fr auto; gap: 10px 12px; font-size: 1.08rem; }
+      .indice summary .puntos { display: none; }
+      .indice summary .f { grid-column: 2; font-size: .95rem; } .indice summary .mas { grid-column: 3; grid-row: 1; }
+      .indice details p { padding-left: 2.6em; margin-left: 12px; }
       .ruta .tabla { overflow-x: auto; margin: 0 calc(-1 * var(--margen)); padding: 0 var(--margen) 8px; }
       .ruta table { min-width: 720px; }
       .sobre .cuerpo { grid-template-columns: 1fr; gap: 36px; }
@@ -306,7 +319,6 @@
     <picture><source srcset="edu.webp" type="image/webp" /><img src="edu.jpg" alt="" width="900" height="1200" fetchpriority="high" /></picture>
   </div>
   <aside class="ficha-autor"><b>Edu González</b>Escribe La Letra Pequeña. Graduado en ADE, prácticas en banca privada. Lee cuentas anuales y folletos por gusto. @eduinvest en redes.</aside>
-  <div class="velo" id="velo"></div>
 </section>
 
 <!-- ============ Qué recibes (pasa página) ============ -->
@@ -359,16 +371,19 @@
   <section id="articulos" class="sub" hidden>
     <div class="cuerpo">
       <h2 class="titulo">Artículos.</h2>
-      <p class="intro">Cada lunes, uno nuevo. El primero sale el 11 de enero de 2027; mientras tanto, este es el ejemplo de lo que vas a recibir.</p>
-      <article class="tarjeta">
-        <div>
-          <div class="num">Ejemplo · Concepto · 8 min</div>
-          <h3>Por qué el oro no es solo un activo refugio</h3>
-          <p>La narrativa del «puerto seguro» es real pero incompleta: el oro se mueve por los tipos reales y por quién lo compra. Con fuentes, y con una corrección a la vista.</p>
-        </div>
-        <button class="cta" type="button" id="abrir-oro">Leer el artículo</button>
-      </article>
-      <p class="proximos">Después del oro: un beneficio auditado no es un beneficio de calidad (18 de enero), lo que de verdad pagas por un fondo (25 de enero) y la deuda pública y la resta que lo decide todo (1 de febrero).</p>
+      <p class="intro">Cada lunes, uno nuevo, a partir del 11 de enero de 2027. Este es el índice de los ocho primeros: pulsa uno para ver de qué va. Cuando se publique, el título llevará al artículo.</p>
+      <div class="indice">
+        <div class="cab"><span>Nº · Concepto</span><span>Lunes</span></div>
+        <details class="primero"><span class="al-margen">empieza por aquí</span><summary><span class="n">01</span><span class="t">Por qué el oro no es solo un activo refugio</span><span class="puntos"></span><span class="f">11 ene</span><span class="mas">+</span></summary><p>Qué mueve el oro cuando no hay crisis, y por qué la primera versión de este artículo tenía errores y cómo se corrigieron.</p><p><button type="button" class="cta" id="abrir-oro">Leer la versión actual, de ejemplo</button></p></details>
+        <details><summary><span class="n">02</span><span class="t">Un beneficio auditado no es un beneficio de calidad</span><span class="puntos"></span><span class="f">18 ene</span><span class="mas">+</span></summary><p>Dos empresas con el mismo beneficio pueden estar en sitios muy distintos. En qué nota de las cuentas se ve.</p></details>
+        <details><summary><span class="n">03</span><span class="t">La letra pequeña de un fondo</span><span class="puntos"></span><span class="f">25 ene</span><span class="mas">+</span></summary><p>Lo que de verdad pagas en comisiones y en qué página del documento de datos fundamentales aparece.</p></details>
+        <details><summary><span class="n">04</span><span class="t">La deuda pública</span><span class="puntos"></span><span class="f">1 feb</span><span class="mas">+</span></summary><p>Quién la compra, quién la paga y hasta dónde aguanta, con las cifras oficiales del mes.</p></details>
+        <details><summary><span class="n">05</span><span class="t">El régimen económico en una tabla</span><span class="puntos"></span><span class="f">8 feb</span><span class="mas">+</span></summary><p>Crecimiento e inflación en cuatro casillas, y por qué cambia la lectura según en cuál estemos.</p></details>
+        <details><summary><span class="n">06</span><span class="t">El S&amp;P 500 por dentro</span><span class="puntos"></span><span class="f">15 feb</span><span class="mas">+</span></summary><p>Qué compras exactamente cuando compras «el mercado»: quién pesa, cuánto y por qué.</p></details>
+        <details><summary><span class="n">07</span><span class="t">Por qué el tamaño de la inversión importa más que la idea</span><span class="puntos"></span><span class="f">22 feb</span><span class="mas">+</span></summary><p>Una idea acertada con un tamaño equivocado sale mal. Cómo se piensa el tamaño, con ejemplos.</p></details>
+        <details><summary><span class="n">08</span><span class="t">El sistema de pensiones español, explicado con números</span><span class="puntos"></span><span class="f">1 mar</span><span class="mas">+</span></summary><p>De dónde sale el dinero de las pensiones y qué dicen las cifras oficiales, sin opinar sobre lo que deberías hacer.</p></details>
+      </div>
+      <p class="proximos">Los jueves, cada dos semanas, un Análisis con fecha. Se irán añadiendo aquí en otra lista como esta.</p>
     </div>
   </section>
 
@@ -633,12 +648,10 @@
   if (reduce) body.classList.add('cargada');
   else requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.add('cargada'); }); });
 
-  /* Pasar página: la portada se atenúa cuando la hoja siguiente sube */
-  var velo = document.getElementById('velo'), recibes = document.getElementById('recibes'), fondo = document.getElementById('fondo-letra'), interior = fondo.parentElement;
+  /* La hoja de «Qué recibes» y la letra pequeña del interior */
+  var recibes = document.getElementById('recibes'), fondo = document.getElementById('fondo-letra'), interior = fondo.parentElement;
   function alScroll() {
     nav.classList.toggle('con-borde', window.scrollY > 10);
-    if (window.innerWidth > 900) { var r = recibes.getBoundingClientRect(), p = Math.min(1, Math.max(0, 1 - r.top / window.innerHeight)); velo.style.opacity = (p * 0.65).toFixed(3); }
-    else velo.style.opacity = 0;
     if (!reduce) { var ri = interior.getBoundingClientRect(); fondo.style.transform = 'translateY(' + (ri.top * -0.12).toFixed(1) + 'px)'; }
   }
   window.addEventListener('scroll', alScroll, { passive: true }); window.addEventListener('resize', alScroll); alScroll();
