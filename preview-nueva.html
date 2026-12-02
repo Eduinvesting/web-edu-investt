@@ -28,6 +28,14 @@
     img { max-width: 100%; display: block; }
     :focus-visible { outline: 2px solid var(--boli); outline-offset: 3px; }
     section, footer { scroll-margin-top: 72px; }
+    /* Pestañas: solo se muestra la vista elegida en el menú */
+    .vista { display: none; }
+    .vista.activa { display: block; }
+    .vista.entra > * { animation: entra .45s ease both; }
+    @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .nav ul a[aria-current="page"] { color: var(--tinta); background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: calc(100% - 24px) 8px; background-position: 12px 70%; }
+    .nav ul a.cta[aria-current="page"] { background-image: none; color: var(--papel); }
+    .interior.vista.activa { display: block; }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
     .cta:hover { background: #2A3346; }
     .mark { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
@@ -90,7 +98,7 @@
     /* ---------- Interior: la letra pequeña detrás ---------- */
     .interior { position: relative; z-index: 2; background: var(--papel); overflow: hidden; }
     .fondo-letra { position: absolute; inset: 0; z-index: 0; pointer-events: none; columns: 3 320px; column-gap: 40px; padding: 40px var(--margen); font-size: 11px; line-height: 1.5; color: rgba(28,34,48,.085); text-align: justify; hyphens: auto; will-change: transform; }
-    .interior > section { position: relative; z-index: 1; padding: 110px var(--margen) 100px; border-top: 1px solid var(--borde); }
+    .interior > section { position: relative; z-index: 1; padding: 110px var(--margen) 100px; min-height: calc(100vh - 72px); }
     .interior > section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 40%, rgba(245,244,239,.92) 0%, rgba(245,244,239,.55) 45%, rgba(245,244,239,0) 100%); }
     .intro { color: var(--gris); font-size: 1.2rem; max-width: 60ch; margin: 20px 0 36px; }
 
@@ -232,22 +240,24 @@
 <header class="nav" id="nav">
   <a class="marca" href="#inicio">@eduinvest <small>La Letra Pequeña</small></a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
-  <ul id="navlinks">
-    <li><a href="#recibes">Qué recibes</a></li>
-    <li><a href="#numeros">Números</a></li>
-    <li><a href="#empieza">Empieza aquí</a></li>
-    <li><a href="#historial">Historial</a></li>
-    <li><a href="#sobre-mi">Sobre mí</a></li>
-    <li><a class="cta" href="#suscribirme">Suscribirme</a></li>
+  <ul id="navlinks" role="list">
+    <li><a href="#inicio" data-pestana="inicio" aria-current="page">Inicio</a></li>
+    <li><a href="#recibes" data-pestana="inicio" data-ir="recibes">Qué recibes</a></li>
+    <li><a href="#articulos" data-pestana="articulos">Artículos</a></li>
+    <li><a href="#empieza" data-pestana="empieza">Empieza aquí</a></li>
+    <li><a href="#historial" data-pestana="historial">Historial</a></li>
+    <li><a href="#sobre-mi" data-pestana="sobre-mi">Sobre mí</a></li>
+    <li><a class="cta" href="#suscribirme" data-pestana="suscribirme">Suscribirme</a></li>
   </ul>
 </header>
 
 <!-- ============ Portada ============ -->
-<section class="portada" id="inicio" aria-label="Portada">
+<div class="vista activa" id="inicio" data-vista>
+<section class="portada" aria-label="Portada">
   <div class="texto">
     <h1>La letra pequeña del dinero, leída con calma.</h1>
     <p class="sub">Cada lunes, una página que casi nadie lee: unas cuentas, un fondo, un bono. Qué dice, qué significa y qué cambia.</p>
-    <a class="cta" href="#suscribirme">Quiero leer La Letra Pequeña</a>
+    <a class="cta" href="#suscribirme" data-pestana="suscribirme">Quiero leer La Letra Pequeña</a>
     <p class="sin">Sin recomendaciones. Con fuentes y con mis errores a la vista.</p>
   </div>
   <div class="mesa">
@@ -280,14 +290,16 @@
   </div>
 </section>
 
-<div class="interior">
+</div><!-- /inicio -->
+
+<div class="interior vista" id="interior">
   <div class="fondo-letra" id="fondo-letra" aria-hidden="true"></div>
 
   <!-- ============ Números ============ -->
-  <section id="numeros">
+  <section id="articulos" class="sub" hidden>
     <div class="cuerpo">
-      <h2 class="titulo">Números publicados.</h2>
-      <p class="intro">El primer número de La Letra Pequeña sale el lunes 11 de enero de 2027. Mientras tanto, este artículo es el ejemplo de lo que vas a recibir.</p>
+      <h2 class="titulo">Artículos.</h2>
+      <p class="intro">Cada lunes, uno nuevo. El primero sale el 11 de enero de 2027; mientras tanto, este es el ejemplo de lo que vas a recibir.</p>
       <article class="tarjeta">
         <div>
           <div class="num">Ejemplo · Concepto · 8 min</div>
@@ -301,7 +313,7 @@
   </section>
 
   <!-- ============ Empieza aquí ============ -->
-  <section class="ruta" id="empieza">
+  <section class="ruta sub" id="empieza" hidden>
     <div class="cuerpo">
       <h2 class="titulo">Empieza aquí: la ruta, producto a producto.</h2>
       <p class="intro">Cada casilla es un número, publicado o por publicar. Elige el producto que tengas o te ofrezcan y lee de izquierda a derecha: primero qué es, luego su letra pequeña, y al final cómo lo mira un analista.</p>
@@ -324,7 +336,7 @@
   </section>
 
   <!-- ============ Historial ============ -->
-  <section class="hist" id="historial">
+  <section class="hist sub" id="historial" hidden>
     <div class="cuerpo">
       <h2 class="titulo">Historial: lo que dije y lo que pasó.</h2>
       <p class="intro">Cada Análisis lleva una fecha, una lectura y una fecha de revisión. Aquí quedan todos, con su estado, aciertos y errores incluidos. Nada se borra.</p>
@@ -353,7 +365,7 @@
   </section>
 
   <!-- ============ Sobre mí ============ -->
-  <section class="sobre" id="sobre-mi">
+  <section class="sobre sub" id="sobre-mi" hidden>
     <div class="cuerpo">
       <figure class="foto">
         <picture>
@@ -378,7 +390,7 @@
 </div>
 
 <!-- ============ Suscripción ============ -->
-<section class="suscribe" id="suscribirme">
+<section class="suscribe vista" id="suscribirme">
   <div class="cuerpo">
     <div>
       <h2 class="titulo">Recíbela cada lunes a las 8:00.</h2>
@@ -571,6 +583,30 @@
   document.getElementById('cerrar-lector').addEventListener('click', cerrar);
   lector.addEventListener('click', function (e) { if (e.target === lector) cerrar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lector.classList.contains('abierto')) cerrar(); });
+
+  /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
+  var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
+  var titulos = { inicio: 'La Letra Pequeña — @eduinvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
+  function mostrar(pestana, ir) {
+    if (!vistas[pestana]) pestana = 'inicio';
+    var vista = vistas[pestana];
+    [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce); });
+    [].forEach.call(document.querySelectorAll('.interior .sub'), function (sec) { sec.hidden = sec.id !== pestana; });
+    [].forEach.call(document.querySelectorAll('[data-pestana]'), function (a) { if (a.dataset.pestana === pestana && !a.dataset.ir) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.title = titulos[pestana];
+    if (ir) { var el = document.getElementById(ir); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    else window.scrollTo({ top: 0, behavior: 'auto' });
+    alScroll();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-pestana]'); if (!a) return;
+    e.preventDefault(); var p = a.dataset.pestana, ir = a.dataset.ir || '';
+    if (location.hash !== '#' + (ir || p)) history.pushState(null, '', '#' + (ir || p));
+    mostrar(p, ir);
+  });
+  function desdeHash() { var h = location.hash.replace('#', ''); if (h === 'recibes') mostrar('inicio', 'recibes'); else mostrar(h || 'inicio'); }
+  window.addEventListener('popstate', desdeHash);
+  desdeHash();
 
   /* Formulario de Beehiiv: se carga solo cuando el visitante lo pide (sin cookies hasta entonces) */
   var cargar = document.getElementById('cargar-form'), caja = document.getElementById('formulario');
