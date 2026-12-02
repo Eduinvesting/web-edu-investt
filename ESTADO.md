@@ -4,14 +4,14 @@ _Última actualización: 2 de diciembre de 2026 (nuevo diseño «Papel y tinta»
 
 ## Resumen en una línea
 
-La web está publicada y funcionando con el formulario real de Beehiiv. Hay una versión de prueba con el diseño de Mercury **pendiente de que el usuario la apruebe** para pasarla a la web principal. Desde el 20/11/2026 el proyecto lo lleva el **chat madre** en el ordenador de Edu; el historial y el contexto completos están en **`docs/TRASPASO.md`**.
+**Desde el 2/12/2026 la web publicada tiene el diseño «Papel y tinta»** con las 12 ideas (aprobado por Edu), con el formulario real de Beehiiv cargado al pulsar. Cómo se cambia: se edita `preview-ideas.html`, Edu lo aprueba y `node .claude/generar-preview-nueva.js index` regenera `preview-nueva.html` e `index.html`. Desde el 20/11/2026 el proyecto lo lleva el **chat madre** en el ordenador de Edu; el historial y el contexto completos están en **`docs/TRASPASO.md`**.
 
 ## Enlaces
 
-- Web publicada: https://eduinvest.es (la dirección antigua de GitHub redirige aquí)
+- Web publicada: https://eduinvest.es (diseño «Papel y tinta» desde el 2/12/2026; la dirección antigua de GitHub redirige aquí)
 - Aviso legal: https://eduinvest.es/aviso-legal.html · Privacidad: https://eduinvest.es/privacidad.html
-- **Nuevo diseño en prueba (Papel y tinta): https://eduinvest.es/preview-nueva.html** · reglas en `.claude/skills/estilo-eduinvest`
-- **Prueba con las 12 ideas de Pinterest/Dribbble: https://eduinvest.es/preview-ideas.html** (versión de trabajo con el botón amarillo «Prueba · 12 ideas»; preview-nueva es la misma sin ese botón y se genera con `node .claude/generar-preview-nueva.js`)
+- Copia de la web publicada, sin indexar: https://eduinvest.es/preview-nueva.html · reglas de estilo en `.claude/skills/estilo-eduinvest`
+- **Página de trabajo para cambios nuevos: https://eduinvest.es/preview-ideas.html** (versión de trabajo con el botón amarillo «Prueba · 12 ideas»; preview-nueva es la misma sin ese botón y se genera con `node .claude/generar-preview-nueva.js`)
 - Versión de prueba antigua (Mercury): https://eduinvest.es/preview-mercury.html (superada)
 - Repositorio: https://github.com/Eduinvesting/web-edu-investt (rama `claude/wizardly-cannon-nz73cm`)
 - Pull request abierta: https://github.com/Eduinvesting/web-edu-investt/pull/1
@@ -43,6 +43,7 @@ La web está publicada y funcionando con el formulario real de Beehiiv. Hay una 
 | 02/12/2026 | `banner-correo.jpg`: el banner con el logo centrado (mismo tamaño y fondo #F6F3EE) para la cabecera de los correos en Beehiiv | `0b7804a` |
 | 02/12/2026 | `preview-ideas.html`: las 12 ideas montadas sobre preview-nueva para que Edu elija: lupa, papeles que vuelan, rotulador, cabecera de revista y «Lo que vas a leer en enero», ficha a mano, papel rasgado, calculadora del 1 %, glosario, barra de lectura, capitular, línea de correo y grano de papel. preview-nueva e index sin tocar | `aca8780` |
 | 02/12/2026 | Edu aprueba las 12 ideas. Además: «Contacta conmigo» abre una ventana con la dirección (copiar, Gmail, Outlook o programa de correo) porque el enlace mailto le abría el buscador de Chrome; la lupa cambia de documento cada lunes (fondo, depósito, bonos) con botón «Otro documento»; Historial rediseñado (marcador, sellos, fe de erratas con antes/después). `preview-nueva.html` se genera ahora desde `preview-ideas.html` sin el panel amarillo: `node .claude/generar-preview-nueva.js` | `bd7e36e` |
+| 02/12/2026 | **3.11: la web nueva pasa a `index.html`** (aprobada por Edu: «la nueva con todas las ideas implementadas»). Indexable y con canonical; las direcciones antiguas #hero, #newsletter y #suscripcion llevan a su pestaña. Primera carga ≈ 205 KB, sin recursos externos, carga completa ≈ 0,4 s; sin errores de consola ni scroll lateral en móvil | `4e98291` |
 
 ## Pendiente (por prioridad)
 

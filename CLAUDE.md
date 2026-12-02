@@ -21,7 +21,8 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | **La web en producción.** Un único archivo: HTML + CSS en `<style>` + JS en `<script>`. ~2.200 líneas, comentado por bloques. |
+| `index.html` | **La web en producción**, generada desde `preview-ideas.html` (ver abajo). Un único archivo HTML + CSS + JS. |
+| `preview-ideas.html` | Página de trabajo: aquí se hacen los cambios antes de que Edu los apruebe. |
 | `preview-mercury.html` | Versión de prueba con el formato de mercury.com. Pendiente de aprobación. Formularios **no** conectados. `noindex`. |
 | `IMAGEN EDU TRADING.png` | Foto de Edu (vertical, 1086×1448, 1,8 MB). **El nombre tiene espacios** → en HTML se escribe `IMAGEN%20EDU%20TRADING.png`. |
 | `ESTADO.md` | Estado del proyecto, decisiones y tareas pendientes. Actualízalo al terminar cada tarea. |
@@ -29,33 +30,17 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 | `docs/TRASPASO.md` | Traspaso completo del chat cloud: historial con commits, decisiones (también las descartadas), preferencias de diseño, ideas, Beehiiv, problemas técnicos y preguntas sin contestar. |
 | `.claude/skills/` | Skills del proyecto: `nuevo-articulo`, `verificar-web`, `publicar-cambios`. |
 
-## Estructura de `index.html` (orden en la página)
+## Cómo se cambia la web (desde el 2/12/2026)
 
-1. `<header id="navbar">` — navbar fija con blur, menú hamburguesa en móvil (`#navToggle` / `#navMobile`).
-2. `<section id="hero">` — H1 "Lo que la banca te oculta, explicado en negro sobre blanco.", CTA y fila de métricas.
-3. `<section id="filosofia">` (contiene `<div id="newsletter">`) — 3 pilares: Transparencia radical, Macroeconomía y contexto real, Criterio y autodidactismo.
-4. `<section id="sobre-mi">` — foto + cita "No te enseño a invertir. Te enseño a ver lo que el sistema no quiere que veas." + 2 bloques (El propósito / Quién soy) + píldoras.
-5. `<section id="articulos">` — rejilla de artículos: #01 oro (publicado, abre `#modal-oro`), #02 y #03 "Próximamente".
-6. `#modal-oro` — lector modal del artículo completo. JS genérico: `openArticle(id)`, `closeArticle(id)`, Escape y clic fuera cierran.
-7. `<section id="suscripcion">` — izquierda: maqueta de newsletter; derecha: **formulario real de Beehiiv**.
-8. `<footer id="footer">` — logo, enlaces legales y **disclaimer financiero obligatorio**.
-
-## Sistema de diseño (index.html)
-
-```
---bg-primary #0B0F19   fondo obsidiana
---bg-secondary #161C2A tarjetas
---bg-card #1A2235
---accent #00E676       verde neón (CTA)   · hover #00C664
---text-primary #FFFFFF · --text-secondary #94A3B8
---border rgba(148,163,184,.12) · --radius 12px · --transition all .3s ease
-Fuente: Plus Jakarta Sans (Google Fonts)
-```
-En `preview-mercury.html` se usa la misma paleta pero con pesos 500 (no 800), botones píldora y cambio de tema por sección; ver `docs/DISENO-MERCURY.md`.
+- **No se edita `index.html` a mano.** Se trabaja en `preview-ideas.html` (lleva un botón amarillo de prueba), Edu lo aprueba y se ejecuta `node .claude/generar-preview-nueva.js index`, que genera `preview-nueva.html` (copia sin indexar) e `index.html` (indexable, con canonical), quitando el panel de prueba.
+- Estilo «Papel y tinta»: reglas en `.claude/skills/estilo-eduinvest`. Fuente Source Sans 3 servida desde `/fonts` (sin Google Fonts). Colores: papel #F5F4EF, hoja #FFF, tinta #1C2230, boli #1C4FA3, rotulador amarillo.
+- Pestañas: Inicio (portada, Qué recibes, papeles que vuelan, lupa, calculadora, Es para ti si…, Lo que vas a leer en enero), Artículos, Empieza aquí, Historial, Sobre mí, Suscribirme. Las direcciones antiguas #hero, #newsletter y #suscripcion siguen funcionando.
+- «Contacta conmigo» y cualquier enlace mailto abren una ventana con la dirección (copiar, Gmail, Outlook, programa de correo).
+- La lupa tiene sus documentos de ejemplo en `<template class="doc-lupa">` y cambia sola cada lunes; para añadir uno, se copia una plantilla.
 
 ## Reglas técnicas (del documento de especificaciones original)
 
-- **Sin frameworks ni librerías JS pesadas.** HTML/CSS/JS vanilla, sin paso de compilación. Solo Google Fonts como recurso externo (más el script de Beehiiv).
+- **Sin frameworks ni librerías JS pesadas.** HTML/CSS/JS vanilla, sin paso de compilación. Ningún recurso externo salvo el script de Beehiiv, que solo se carga al pulsar (sin cookies hasta entonces).
 - **Mobile-first.** Elementos táctiles de **mínimo 48 px**. Sin scroll horizontal (compruébalo).
 - **HTML5 semántico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`. Comentarios por bloque.
 - Animaciones sutiles (`transition .3s`), aparición al hacer scroll con `IntersectionObserver` (clase `.reveal` → `.visible`). Respeta `prefers-reduced-motion`.
@@ -70,7 +55,7 @@ En `preview-mercury.html` se usa la misma paleta pero con pesos 500 (no 800), bo
 
 ## Formulario de suscripción (Beehiiv)
 
-El usuario conectó el formulario real en el commit `6df4e60`. Está en `#suscripcion`:
+El usuario conectó el formulario real en el commit `6df4e60`. Está en la pestaña `#suscribirme` y se carga al pulsar la línea de correo:
 ```html
 <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js"
         data-beehiiv-form="b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4"></script>
