@@ -37,6 +37,8 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 - Pestañas: Inicio (portada, Qué recibes, papeles que vuelan, lupa, calculadora, Es para ti si…, Lo que vas a leer en enero), Artículos, Empieza aquí, Historial, Sobre mí, Suscribirme. Las direcciones antiguas #hero, #newsletter y #suscripcion siguen funcionando.
 - «Contacta conmigo» y cualquier enlace mailto abren una ventana con la dirección (copiar, Gmail, Outlook, programa de correo).
 - La lupa tiene sus documentos de ejemplo en `<template class="doc-lupa">` y cambia sola cada lunes; para añadir uno, se copia una plantilla.
+- Los arreglos pequeños de algo que ya está publicado se aplican **con el mismo script** a `index.html`, `preview-nueva.html` y `preview-ideas.html` (así la ronda pendiente no se pierde ni se pisa). El script generador quita el panel de prueba desde `  /* Panel con la lista de las` y cambia cualquier `<title>Prueba…`.
+- Páginas aparte con el mismo estilo: `aviso-legal.html` y `privacidad.html` (hoja blanca, índice de apartados, ventana de contacto; **el texto legal no se cambia sin el sí de Edu**) y `404.html` (rutas absolutas, `noindex`).
 
 ## Reglas técnicas (del documento de especificaciones original)
 
@@ -62,12 +64,14 @@ El usuario conectó el formulario real en el commit `6df4e60`. Está en la pesta
 ```
 No lo sustituyas por un formulario propio: enviar a Beehiiv desde un formulario a medida exige su API con una clave secreta, que no puede ir en una web estática pública. Su estilo se ajusta desde el panel de Beehiiv.
 
+Comportamiento en la web: al pulsar la línea sale «Cargando el formulario…»; a los 8 s sin llegar, un enlace para abrirlo aparte (`https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4`). Si el navegador ya se suscribió, Beehiiv no lo muestra (cookie `bhv_f5ef44a7-4c2b-44bf-b651-c1c62a3537e4_subscribed`, evento `beehiiv:form-suppressed`) y la web dice «Desde este navegador ya te has suscrito…» con ese mismo enlace. Los cambios guardados en el panel de Beehiiv tardan ~10 min en verse (caché).
+
 ## Git y publicación
 
 - Repo: `Eduinvesting/web-edu-investt` (público). Rama de trabajo: **`claude/wizardly-cannon-nz73cm`**. PR abierta: **#1** (rama → `main`). `main` solo tiene el commit inicial y **no se puede hacer push directo** (403).
-- **GitHub Pages publica desde la rama `claude/wizardly-cannon-nz73cm`, carpeta raíz.** Cada push se ve en 1-2 min en:
-  - Web: https://eduinvesting.github.io/web-edu-investt/
-  - Prueba Mercury: https://eduinvesting.github.io/web-edu-investt/preview-mercury.html
+- **GitHub Pages publica desde la rama `claude/wizardly-cannon-nz73cm`, carpeta raíz**, con el dominio **https://eduinvest.es**. Cada push se ve en 1-2 min en:
+  - Web: https://eduinvest.es/
+  - Página de trabajo: https://eduinvest.es/preview-ideas.html
 - El usuario a veces sube archivos desde la web de GitHub: **haz `git pull` antes de empezar**.
 - Detalle de los pasos: skill `publicar-cambios`.
 
