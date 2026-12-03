@@ -211,31 +211,6 @@
     footer .aviso b { color: var(--tinta); font-weight: 600; }
     footer .copy { margin-top: 32px; font-size: .9rem; color: var(--gris2); }
 
-    /* Lector del artículo */
-    .lector { position: fixed; inset: 0; z-index: 60; background: rgba(28,34,48,.55); display: none; overflow-y: auto; padding: 40px var(--margen); }
-    .lector.abierto { display: block; }
-    .lector .hoja { background: var(--hoja); max-width: 760px; margin: 0 auto; padding: 48px clamp(24px, 5vw, 64px) 64px; box-shadow: 0 30px 80px rgba(0,0,0,.35); position: relative; }
-    .lector .cerrar { position: sticky; top: 0; float: right; width: 48px; height: 48px; margin: -24px -24px 0 0; border: 1px solid var(--borde); border-radius: 3px; background: var(--hoja); font-size: 1.3rem; cursor: pointer; color: var(--tinta); }
-    .lector .num { color: var(--gris2); font-size: .95rem; }
-    .lector h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: 8px 0 12px; }
-    .lector .meta { color: var(--gris2); font-size: .95rem; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--regla); }
-    .article-body { font-size: 1.1rem; line-height: 1.65; }
-    .article-body h2 { font-size: 1.45rem; font-weight: 700; margin: 36px 0 12px; line-height: 1.2; }
-    .article-body p { margin: 0 0 16px; max-width: 66ch; }
-    .article-body a { color: var(--boli); }
-    .article-pullquote { font-size: 1.3rem; line-height: 1.4; font-weight: 600; margin: 28px 0; padding: 0 0 0 20px; border-left: 3px solid var(--tinta); max-width: 60ch; }
-    .article-analogy { background: var(--papel); border: 1px solid var(--borde); padding: 20px 24px; margin: 24px 0; }
-    .article-analogy-label { font-weight: 600; margin-bottom: 8px; }
-    .article-analogy p { margin: 0; }
-    .article-databox { border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--regla); padding: 20px 0; margin: 28px 0; }
-    .article-databox-label { font-weight: 600; margin-bottom: 14px; }
-    .article-databox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .databox-value { font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: 6px; }
-    .databox-label { font-size: .95rem; color: var(--gris); line-height: 1.4; }
-    .article-sources { font-size: .95rem; color: var(--gris); margin-top: 16px; }
-    .article-correction { background: var(--papel); border-left: 3px solid var(--boli); padding: 16px 20px; margin: 28px 0; font-size: 1rem; color: var(--gris); }
-    .article-position { font-size: 1rem; }
-    .lector .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--regla); font-size: .95rem; color: var(--gris2); }
     body.sin-scroll { overflow: hidden; }
 
     /* ============================================================
@@ -262,8 +237,6 @@
     .form-espera a { font-style: normal; font-weight: 600; }
     .form-espera.ya-suscrito { display: block; padding: 12px 0; font-style: normal; font-size: 1rem; color: var(--tinta); line-height: 1.5; }
 
-    /* 10 · Letra capitular */
-    .article-body > h2:first-child + p::first-letter { float: left; font-size: 4.1em; line-height: .8; font-weight: 700; margin: .07em .09em 0 -.02em; color: var(--tinta); }
 
     /* 9 · Barra de lectura */
     .progreso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 75; background: var(--boli); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
@@ -431,8 +404,6 @@
     .pie-errata { margin: 20px 0 0; color: var(--gris); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
     a.enlace { display: inline-flex; align-items: center; }
     .enlace { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; min-height: 48px; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-    .article-correction { position: relative; }
-    .article-correction::after { content: "Corregido"; position: absolute; top: -14px; right: 12px; padding: 1px 10px; border: 2px solid #B42318; border-radius: 3px; background: var(--hoja); color: #B42318; font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(5deg); }
 
     /* ===================== Ronda 2 ===================== */
     /* R10 · Composición: titulares equilibrados, sin palabras sueltas al final */
@@ -498,26 +469,6 @@
     /* R4 · Cabecera de periódico con la fecha y la cuenta atrás */
     .cabecera-num .falta { color: var(--tinta); }
 
-    /* R5 · Notas al margen, a bolígrafo, en el artículo */
-    .con-nota { position: relative; }
-    .nota-margen { display: block; margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--boli); color: var(--boli); font-style: italic; font-size: .98rem; line-height: 1.3; }
-    @media (min-width: 1260px) {
-      .lector .hoja { max-width: 1010px; padding-left: 270px; }
-      .nota-margen { position: absolute; right: calc(100% + 44px); top: 4px; width: 180px; margin: 0; padding: 0; border: 0; text-align: right; transform: rotate(-2deg); }
-      .nota-margen::after { content: "→"; position: absolute; right: -1.6em; top: 0; }
-    }
-
-    /* R6 · Minutos que quedan en el artículo */
-    .quedan { position: fixed; z-index: 61; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--tinta); color: var(--papel); font-size: .92rem; font-variant-numeric: tabular-nums; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
-    .quedan.ver { opacity: 1; }
-
-    /* R7 · Citar lo que subrayas */
-    .citar { position: fixed; z-index: 70; min-height: 48px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.3); transform: translate(-50%, -100%); }
-    .citar[hidden] { display: none; }
-    .citar.abajo { transform: translate(-50%, 0); }
-    .citar.abajo::after { bottom: auto; top: -6px; border-top: 0; border-bottom: 6px solid var(--tinta); }
-    .citar::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tinta); }
-
     /* R8 · Colofón y R11 · mensaje escondido en letra diminuta */
     footer .colofon { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borde); font-size: .9rem; color: var(--gris2); }
     footer .colofon b { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -533,7 +484,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .cinta .pista { animation: none; width: auto; } .cinta ul + ul { display: none; } .cinta ul { flex-wrap: wrap; } .cinta li { line-height: 1.4; padding: 12px 22px; white-space: normal; }
-      .contrato .sello { animation: none; } .quedan, .clausula { transition: none; }
+      .contrato .sello { animation: none; } .clausula { transition: none; }
     }
 
     /* Panel de la prueba */
@@ -591,8 +542,6 @@
       .hist tr { border-bottom: 1px solid var(--regla); padding: 10px 0; } .hist td { border: 0; padding: 4px 0; }
       .hist td[data-l]::before { content: attr(data-l); display: block; font-size: .85rem; color: var(--gris2); }
       .suscribe .cuerpo, footer .cuerpo { grid-template-columns: 1fr; gap: 32px; }
-      .lector { padding: 0; } .lector .hoja { padding: 24px 20px 48px; } .lector .cerrar { margin: 0; }
-      .article-databox-grid { grid-template-columns: 1fr; }
       /* PRUEBA · 12 ideas (móvil) */
       .parati { padding-top: 64px; }
       .papeles { height: 220vh; }
@@ -648,8 +597,6 @@
     <p class="nota">Leo todo lo que llega. Eso sí: no doy consejos sobre tu dinero; para eso hay profesionales autorizados.</p>
   </div>
 </div>
-<div class="quedan" id="quedan" aria-hidden="true"></div>
-<button type="button" class="citar" id="citar" hidden>Copiar la cita</button>
 <div class="glosa" id="glosa" role="tooltip" hidden><b></b><span></span></div>
 <aside class="panel-ideas" aria-label="Ideas de esta página de prueba">
   <div class="lista-ideas" id="ideas-lista" hidden>
@@ -1166,122 +1113,6 @@
   </div>
 </footer>
 
-<!-- ============ Lector del artículo ============ -->
-<div class="lector" id="lector" role="dialog" aria-modal="true" aria-labelledby="lector-titulo">
-  <div class="hoja">
-    <button class="cerrar" type="button" id="cerrar-lector" aria-label="Cerrar artículo">✕</button>
-    <div class="num">Ejemplo · Concepto · 8 min de lectura</div>
-    <h1 id="lector-titulo">Por qué el oro no es solo un activo refugio</h1>
-    <div class="meta">Edu · @eduinvest · Versión corregida en noviembre de 2026</div>
-    <div class="article-body">
-<h2>Introducción: el relato incompleto del "puerto seguro"</h2>
-
-<p>
-  Cuando los mercados tiemblan, la narrativa es siempre la misma: "el oro sube porque los inversores buscan refugio". Es cierto. Pero es una verdad tan parcial que, tomada como única explicación, puede llevarte a tomar decisiones de inversión erróneas.
-</p>
-
-<p>
-  El oro no es un activo simple. Es simultáneamente una materia prima industrial, una reserva de valor milenaria, un instrumento de política monetaria para los bancos centrales y un termómetro de la confianza en el sistema financiero global. Entenderlo solo como "refugio" es como describir el agua diciendo únicamente que apaga la sed.
-</p>
-
-<div class="article-pullquote">
-  El oro no sube porque la gente tiene miedo. El oro sube cuando el coste de oportunidad de tenerlo cae —y eso ocurre en circunstancias mucho más específicas de lo que la mayoría cree.
-</div>
-
-<h2>El motor técnico: tipos reales negativos</h2>
-
-<p class="con-nota"><span class="nota-margen" role="note">Lo importante: el tipo de interés menos la inflación.</span>
-  El principal driver del precio del oro no es el miedo genérico: es la evolución de los <strong>tipos de interés reales</strong> (tipos nominales menos inflación esperada). Durante casi dos décadas la relación fue muy estrecha y tiene una lógica económica coherente. Pero, como verás en los datos, desde 2022 se ha debilitado, y entender por qué es parte de la letra pequeña.
-</p>
-
-<p>
-  El oro no ofrece cupón, dividendo ni renta. Tenerlo tiene un coste de oportunidad: todo lo que podrías ganar si invirtieras ese capital en un bono del Tesoro, por ejemplo. Cuando los tipos reales son elevados y positivos, ese coste de oportunidad es alto, y el oro resulta poco atractivo. Cuando los tipos reales caen —porque la inflación supera a los tipos nominales, o porque los bancos centrales recortan agresivamente— el coste de oportunidad del oro se desvanece, y el activo se vuelve competitivo.
-</p>
-
-<div class="article-analogy">
-  <div class="article-analogy-label">Analogía · Vida cotidiana</div>
-  <p>
-    Imagina que tienes 10.000€ guardados en casa en un cajón. Si el banco te ofrece un depósito al 4%, el coste de tener ese dinero en el cajón es de 400€ al año en intereses que dejas de ganar. Eso es exactamente lo que ocurre con el oro: no "produce" nada, y cuando el dinero en "el cajón del sistema" (bonos, depósitos) ofrece rentabilidad real positiva, el oro pierde atractivo. Cuando los tipos reales van a cero o negativo, guardar el dinero "en el cajón de oro" ya no tiene tanto coste relativo. Y el precio sube.
-  </p>
-</div>
-
-<div class="article-databox con-nota"><span class="nota-margen" role="note">Fíjate en el salto: del 84&nbsp;% al 3&nbsp;%.</span>
-  <div class="article-databox-label">Datos clave · Correlación oro / tipos reales</div>
-  <div class="article-databox-grid">
-    <div class="databox-item">
-      <div class="databox-value">84%</div>
-      <div class="databox-label">Del movimiento del oro ligado al tipo real a 10 años de EE.UU. entre 2005 y 2021 (R²). En 2022-2023, solo un 3%</div>
-    </div>
-    <div class="databox-item">
-      <div class="databox-value">+24,6%</div>
-      <div class="databox-label">Subida del oro en 2020 (en dólares), con el tipo real a 10 años cayendo hasta el −1%</div>
-    </div>
-    <div class="databox-item">
-      <div class="databox-value">+0,4%</div>
-      <div class="databox-label">Oro en 2022 (en dólares), aunque el tipo real a 10 años pasó de −0,7% a +1,4%</div>
-    </div>
-  </div>
-  <p class="article-sources">
-    Fuentes: R² de <a href="https://www.rbcwealthmanagement.com/en-us/insights/golds-regime-change" target="_blank" rel="noopener">RBC Wealth Management (jun-2025)</a>.
-    Rentabilidad del oro: World Gold Council, <a href="https://www.gold.org/goldhub/research/outlook-2021" target="_blank" rel="noopener">Gold Outlook 2021</a> y <a href="https://www.gold.org/goldhub/research/gold-market-commentary-december-2022" target="_blank" rel="noopener">Gold Market Commentary dic-2022</a>.
-    Tipo real a 10 años (medias mensuales): Reserva Federal de St. Louis, <a href="https://fred.stlouisfed.org/series/FII10" target="_blank" rel="noopener">serie FII10</a>.
-  </p>
-</div>
-
-<h2>Desarrollo: más allá del refugio — los tres factores ignorados</h2>
-
-<p>
-  Una vez establecida la correlación con los tipos reales, hay otros tres vectores que la mayoría de analistas de retail subestiman gravemente.
-</p>
-
-<p class="con-nota"><span class="nota-margen" role="note">Lo que casi nadie mira.</span>
-  <strong>1. Demanda de bancos centrales:</strong> Desde 2010, y de forma acelerada tras las sanciones a Rusia en 2022, los bancos centrales de economías emergentes —China, India, Polonia, Turquía— llevan comprando oro de forma sistemática para reducir su exposición al dólar. En 2023, los bancos centrales compraron 1.037 toneladas de oro, más de 1.000 por segundo año consecutivo (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks" target="_blank" rel="noopener">World Gold Council</a>). Eso explica buena parte de por qué en 2022 el oro aguantó aunque los tipos reales subían. Esto no es un fenómeno cíclico: es una tendencia estructural de dedolarización que tiene décadas por delante.
-</p>
-
-<p>
-  <strong>2. Demanda industrial y tecnológica:</strong> El oro no es solo joyería y lingotes. Es un conductor eléctrico excepcional con resistencia a la corrosión que lo hace imprescindible en electrónica de precisión, conectores, semiconductores y, de forma creciente, en tecnología médica y aeroespacial. La tecnología se llevó 298 toneladas en 2023, en torno al 7% de la demanda total, y la mayor parte fue electrónica (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/technology" target="_blank" rel="noopener">World Gold Council</a>). Es una demanda estable pero pequeña, y en 2023 marcó el mínimo de la serie: no mueve el precio, pero la narrativa "refugio" la ignora.
-</p>
-
-<p>
-  <strong>3. Comportamiento en distintos ciclos de mercado:</strong> La correlación del oro con la renta variable es cercana a cero a largo plazo, pero varía significativamente según el régimen de mercado. En recesiones deflacionarias (2008-2009), el oro inicialmente cae junto a todo lo demás, porque los inversores liquidan posiciones para cubrir pérdidas en otros activos. Pero se recupera mucho más rápido. En la estanflación de los años 70 (inflación + bajo crecimiento), el oro brilló con especial intensidad. En 2022, con inflación alta pero tipos reales subiendo con fuerza, se quedó prácticamente plano en dólares: ni brilló ni se hundió. En expansiones con tipos bajos (2009-2020), también subió. El único entorno donde pierde atractivo de forma sostenida es el de crecimiento sólido con tipos reales positivos y altos.
-</p>
-
-<div class="article-pullquote">
-  Los bancos centrales de economías emergentes no compran oro porque tengan miedo. Lo compran porque quieren independencia del sistema financiero occidental. Eso es una demanda estructural, no especulativa.
-</div>
-
-<h2>Conclusión: ¿cómo pensar el oro en cartera?</h2>
-
-<p>
-  El oro es un activo legítimo y con fundamentos sólidos. Pero para entenderlo hay que saber <em>exactamente</em> qué papel cumple y qué condiciones lo favorecen.
-</p>
-
-<p>
-  No es una apuesta al apocalipsis. Puede funcionar como cobertura contra la pérdida de valor de las divisas fiduciarias, contra los tipos reales negativos y contra la inestabilidad geopolítica que fragmenta el orden financiero global. En ese sentido, quien lo incluye en una cartera diversificada suele hacerlo no como especulación, sino como póliza de seguro con fundamento macroeconómico.
-</p>
-
-<p>
-  Un error frecuente es tratarlo como algo que "sube cuando hay miedo" y olvidarlo cuando "la situación se calma". Eso es reaccionar a la narrativa, no al análisis. Y en los mercados, la narrativa siempre llega tarde.
-</p>
-
-<p>
-  <strong>Para entender el oro, la pregunta útil no es "¿está el mundo en peligro?". Es: "¿qué está pasando con los tipos reales, y qué peso tienen la dedolarización y el riesgo geopolítico?"</strong>
-</p>
-
-<div class="article-correction">
-  <strong>Corrección · noviembre de 2026.</strong> La primera versión de este artículo daba cifras sin fuente que eran erróneas: una subida del oro del 68% en 2020 (fue del 24,6%), una caída del 28% en 2022 (subió un 0,4%), una correlación de −0,82 que no he podido documentar y un 10% de demanda industrial (es en torno al 7%). Las he sustituido por datos con su fuente. Equivocarse es parte de aprender; esconderlo, no.
-</div>
-
-<p class="article-sources article-position">
-  <strong>Posiciones del autor:</strong> en el momento de publicar este artículo tengo posición en oro.
-</p>
-
-
-    </div>
-    <div class="disclaimer">Este artículo tiene carácter exclusivamente educativo e informativo. No constituye asesoramiento financiero ni recomendación de inversión. Invertir en materias primas implica riesgo de pérdida de capital.</div>
-  </div>
-</div>
-
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1314,15 +1145,6 @@
   /* Letra pequeña de fondo (cifras de ejemplo) */
   var clausulas = 'La sociedad gestora percibirá una comisión de gestión del 1,85 % anual sobre el patrimonio del fondo, devengada diariamente. Los costes de operación de la cartera no están incluidos en los gastos corrientes. Parte de la comisión de gestión podrá ser abonada a la entidad comercializadora en concepto de incentivos. Los reembolsos solicitados durante los tres primeros años devengarán una comisión del 2 %. El partícipe declara haber recibido el documento de datos fundamentales. Las rentabilidades pasadas no garantizan rentabilidades futuras. Conforme a la NIIF 16, los contratos de arrendamiento se reconocen en el balance como un activo por derecho de uso y un pasivo por arrendamiento. Para el descuento de los pagos se utiliza el tipo de interés incremental del Grupo, estimado por la dirección. La parte de principal de los pagos por arrendamientos se presenta dentro de las actividades de financiación. El emisor podrá amortizar anticipadamente los valores en las fechas previstas en las condiciones finales. ';
   var t = ''; for (var i = 0; i < 40; i++) t += clausulas; fondo.textContent = t;
-
-  /* Lector del artículo */
-  var lector = document.getElementById('lector'), ultimo = null;
-  function abrir(e) { ultimo = e.currentTarget; lector.classList.add('abierto'); body.classList.add('sin-scroll'); lector.scrollTop = 0; document.getElementById('cerrar-lector').focus(); }
-  function cerrar() { lector.classList.remove('abierto'); body.classList.remove('sin-scroll'); if (ultimo) ultimo.focus(); }
-  [].forEach.call(document.querySelectorAll('.abrir-oro'), function (b) { b.addEventListener('click', abrir); });
-  document.getElementById('cerrar-lector').addEventListener('click', cerrar);
-  lector.addEventListener('click', function (e) { if (e.target === lector) cerrar(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lector.classList.contains('abierto')) cerrar(); });
 
   /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
   var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
@@ -1499,7 +1321,7 @@
     var caja = document.getElementById('contacto'); if (!caja) return;
     var copiar = document.getElementById('copiar-correo'), aviso = document.getElementById('copiado'), dir = 'consultas@eduinvest.es', origen = null;
     function abrirC(a) { origen = a; caja.hidden = false; body.classList.add('sin-scroll'); aviso.textContent = ''; copiar.focus(); }
-    function cerrarC() { if (caja.hidden) return; caja.hidden = true; if (!lector.classList.contains('abierto')) body.classList.remove('sin-scroll'); if (origen) origen.focus(); }
+    function cerrarC() { if (caja.hidden) return; caja.hidden = true; body.classList.remove('sin-scroll'); if (origen) origen.focus(); }
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
       if (caja.contains(a)) { setTimeout(cerrarC, 0); return; }
@@ -1553,7 +1375,7 @@
       }
     }
     aplicarGlosario = function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); };
-    [].forEach.call(document.querySelectorAll('.article-body, .explica, .calc .intro, .calc .nota, .lista p, .parati .si'), function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); });
+    [].forEach.call(document.querySelectorAll('.explica, .calc .intro, .calc .nota, .lista p, .parati .si'), function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); });
 
     var glosa = document.getElementById('glosa'), activo = null, fijo = false;
     function colocarG() {
@@ -1583,21 +1405,16 @@
     document.addEventListener('focusout', function (e) { if (e.target === activo && !fijo) cerrarG(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && activo) { cerrarG(); e.stopPropagation(); } }, true);
     window.addEventListener('scroll', cerrarG, { passive: true });
-    lector.addEventListener('scroll', cerrarG, { passive: true });
   })();
 
-  /* 9 · Barra de lectura: la página, o el artículo si está abierto */
+  /* 9 · Barra de lectura */
   (function () {
     var barra = document.getElementById('progreso'); if (!barra) return;
     function pintarBarra() {
-      var p;
-      if (lector.classList.contains('abierto')) p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight);
-      else { var h = document.documentElement.scrollHeight - window.innerHeight; p = h > 0 ? window.scrollY / h : 0; }
+      var h = document.documentElement.scrollHeight - window.innerHeight, p = h > 0 ? window.scrollY / h : 0;
       barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
     }
     extrasScroll.push(pintarBarra);
-    lector.addEventListener('scroll', pintarBarra, { passive: true });
-    new MutationObserver(pintarBarra).observe(lector, { attributes: true, attributeFilter: ['class'] });
   })();
 
   /* ===================== Ronda 2 ===================== */
@@ -1687,46 +1504,6 @@
       pintar(); var p = caja.querySelector('.clausula'); if (p) p.focus({ preventScroll: true });
     });
     pintar();
-  })();
-
-  /* R6 · «Te quedan X min» mientras se lee el artículo */
-  (function () {
-    var q = document.getElementById('quedan'), cuerpo = lector.querySelector('.article-body'); if (!q || !cuerpo) return;
-    var mm = (lector.querySelector('.num') || {}).textContent || '', dicho = mm.match(/(\d+)\s*min/);
-    var total = dicho ? +dicho[1] : Math.max(1, Math.round(cuerpo.textContent.trim().split(/\s+/).length / 220));
-    function pintarQ() {
-      if (!lector.classList.contains('abierto')) { q.classList.remove('ver'); return; }
-      var p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight), m = Math.ceil(total * (1 - p));
-      q.textContent = p > .97 ? 'Has llegado al final. Gracias por leer.' : (m <= 1 ? 'Te queda menos de 1 min' : 'Te quedan ' + m + ' min');
-      q.classList.toggle('ver', lector.scrollTop > 120);
-    }
-    lector.addEventListener('scroll', pintarQ, { passive: true });
-    new MutationObserver(pintarQ).observe(lector, { attributes: true, attributeFilter: ['class'] });
-  })();
-
-  /* R7 · Subraya una frase del artículo y cópiala como cita, con la fuente */
-  (function () {
-    var bot = document.getElementById('citar'), cuerpo = lector.querySelector('.article-body'); if (!bot || !cuerpo) return;
-    var texto = '';
-    function mirar() {
-      var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) { bot.hidden = true; return; }
-      var r = sel.getRangeAt(0); if (!cuerpo.contains(r.commonAncestorContainer)) { bot.hidden = true; return; }
-      texto = sel.toString().replace(/\s+/g, ' ').trim(); if (texto.length < 15 || texto.length > 600) { bot.hidden = true; return; }
-      var c = r.getBoundingClientRect();
-      bot.style.left = Math.min(window.innerWidth - 90, Math.max(90, c.left + c.width / 2)) + 'px';
-      var dedo = window.matchMedia('(pointer: coarse)').matches; bot.classList.toggle('abajo', dedo);
-      bot.style.top = (dedo ? Math.min(window.innerHeight - 70, c.bottom + 14) : Math.max(56, c.top - 10)) + 'px';
-      bot.textContent = 'Copiar la cita'; bot.hidden = false;
-    }
-    document.addEventListener('selectionchange', function () { clearTimeout(mirar.t); mirar.t = setTimeout(mirar, 180); });
-    lector.addEventListener('scroll', function () { bot.hidden = true; }, { passive: true });
-    bot.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    bot.addEventListener('click', function () {
-      var cita = '«' + texto + '» — Edu González, La Letra Pequeña (eduinvest.es)';
-      function ok() { bot.textContent = 'Cita copiada'; setTimeout(function () { bot.hidden = true; }, 1400); }
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(cita).then(ok, function () { bot.textContent = 'Copia con Ctrl+C'; });
-      else bot.textContent = 'Copia con Ctrl+C';
-    });
   })();
 
   /* R8 · Colofón: lo que ha pesado la página al abrirla */

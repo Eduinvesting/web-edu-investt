@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa de la web para Google. Cada página de artículo se añade aquí cuando deja de llevar «noindex» (skill nuevo-articulo). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://eduinvest.es/</loc>
+  </url>
+</urlset>

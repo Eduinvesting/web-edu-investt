@@ -50,7 +50,8 @@ y enlaza igual cualquier otra mención (Empieza aquí, Historial, «Lo que vas a
 Mientras no lo apruebe, la página lleva `<meta name="robots" content="noindex, nofollow" />` (ya viene así en la plantilla). Para que Google la indexe:
 1. Cambia esa línea a `<meta name="robots" content="index, follow" />` en `articulos/<slug>.html`.
 2. Asegúrate de que `index.html` enlaza a la página (se regenera desde `preview-ideas.html` con el script, con el sí de Edu).
-3. Opcional: si existe `sitemap.xml`, añade la dirección; y pídela en Google Search Console («Inspección de URL»).
+3. **Añádela a `sitemap.xml`** (en la raíz del repo; `robots.txt` ya apunta a él) con un bloque `<url><loc>https://eduinvest.es/articulos/<slug>.html</loc></url>`. Mientras lleve `noindex` **no** se pone en el sitemap.
+4. Opcional: pídela en Google Search Console («Inspección de URL»).
 
 ## 6. Cerrar
 
