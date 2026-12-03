@@ -1,50 +1,60 @@
 ---
 name: nuevo-articulo
-description: Escribe y publica un artículo nuevo de la newsletter "La Letra Pequeña" en la web de @eduinvest (tarjeta en la rejilla de #articulos + modal lector con el artículo completo). Úsala cuando el usuario pida un artículo, una edición nueva o completar las ediciones "Próximamente".
+description: Escribe y publica un artículo nuevo de la newsletter "La Letra Pequeña" en la web de @eduinvest, cada uno en su propia página (/articulos/<slug>.html) hecha con la plantilla, y enlazado desde la pestaña Artículos. Úsala cuando el usuario pida un artículo, una edición nueva o la página de un número.
 ---
 
 # Nuevo artículo de La Letra Pequeña
 
+Desde el 3-dic-2026 **cada artículo tiene su propia página**: `https://eduinvest.es/articulos/<slug>.html`, con su título, descripción, canonical y Open Graph, para compartirla en Instagram y WhatsApp y que Google la indexe. El primero es `articulos/oro-activo-refugio.html`.
+
 ## 1. Antes de escribir
 
-- `git pull` (el usuario a veces sube cambios desde GitHub).
-- Mira la última edición publicada en `index.html` (`.article-edition`) para numerar la siguiente (#02, #03…).
-- Si la edición ya existe como tarjeta "Próximamente" (`.article-card.coming-soon`), **reutiliza su título** salvo que el usuario diga otro.
+- `git pull` (el usuario a veces sube cambios desde GitHub). Lee la skill `estilo-eduinvest`.
+- Mira la pestaña Artículos de `preview-ideas.html` (`#articulos .indice`) para saber el número y la fecha que tocan; reutiliza el título de su fila salvo que Edu diga otro.
 
 ## 2. Contenido (obligatorio)
 
-Estilo: divulgativo pero riguroso, tuteando al lector, frases directas, sin vender nada. En español de España.
+Estilo: divulgativo pero riguroso, tuteando al lector, frases directas, sin vender nada. En español de España. Nunca contra la banca ni contra entidades concretas: el enemigo es la letra pequeña.
 
-Estructura del `.article-body`:
-1. `h2` **Introducción**: desmonta la idea simplista que tiene la mayoría.
+Estructura del cuerpo:
+1. `h2` **Introducción**: desmonta la idea simplista que tiene la mayoría. El primer párrafo lleva capitular solo.
 2. `h2` **Desarrollo** (2-3 apartados): argumentos técnicos y mecanismos.
-3. Al menos **una analogía cotidiana** en `.article-analogy` (como la del "dinero en el cajón" en el artículo del oro).
-4. Una **caja de datos** `.article-databox` con 3 cifras clave.
+3. Al menos **una analogía cotidiana** en `.article-analogy` (con `.article-analogy-label`).
+4. Una **caja de datos** `.article-databox` con 3 cifras (`.databox-value` + `.databox-label`) y sus fuentes en `.article-sources`.
 5. 1-2 **citas destacadas** `.article-pullquote`.
-6. `h2` **Conclusión**: qué hacer con esto y la pregunta correcta que debe hacerse el lector.
-7. `.modal-disclaimer` con el aviso educativo.
+6. Notas al margen opcionales: `<p class="con-nota"><span class="nota-margen" role="note">…</span>…</p>`.
+7. `h2` **Conclusión**: la pregunta correcta que debe hacerse el lector.
+8. **Posiciones del autor** (`.article-sources.article-position`) y, si hubo errores, `.article-correction`.
+9. El **aviso educativo propio del artículo** va en `{{AVISO}}` (obligatorio).
 
-**Rigor de los datos (no negociable):**
-- Cada cifra de la caja de datos y del texto debe salir de una fuente verificable. El entorno cloud tiene acceso a BCE, Fed, BdE, INE, CNMV, BLS, Reuters, Yahoo Finance, Investing, Trading Economics, Expansión, Cinco Días y elEconomista.
-- Si no puedes verificar una cifra, quítala o márcala explícitamente como "ejemplo ilustrativo".
-- Al terminar, enumera al usuario las fuentes de cada cifra.
-- Nunca recomiendes comprar o vender un activo concreto.
+**Rigor de los datos (no negociable):** cada cifra con una fuente verificable enlazada; si no se puede verificar, se quita o se marca «ejemplo ilustrativo». Al terminar, enumera a Edu las fuentes. Nunca recomiendes comprar o vender un activo concreto.
 
-## 3. HTML: copia el patrón del artículo del oro
+## 3. La página: copiar la plantilla
 
-Busca en `index.html` la tarjeta con `openArticle('oro')` y el bloque `<div id="modal-oro" …>`. Cópialos y cambia el identificador (`oro` → p. ej. `deposito`) en **todos** estos sitios:
+1. Copia `.claude/skills/nuevo-articulo/plantilla-articulo.html` a `articulos/<slug>.html`.
+   - **Slug**: corto, en minúsculas, con guiones, sin número ni «ejemplo» (p. ej. `letra-pequena-de-un-fondo`). Una vez compartido **no se cambia**.
+2. Borra el comentario de instrucciones del principio y sustituye **todo** lo que va entre `{{ }}` (`SLUG`, `TITULO`, `DESCRIPCION`, `NUM`, `META`, `CUERPO`, `AVISO`, `OG_IMAGEN`). Comprueba que no queda ningún `{{`.
+3. **No toques** el pie (disclaimer financiero literal y conflictos de interés), la ventana de contacto ni los enlaces a `/#suscribirme`. No se copia el formulario de Beehiiv: el botón lleva a la pestaña de suscripción.
+4. Estilo y funciones son comunes a todas las páginas: `articulos/articulo.css` (estilo) y `articulos/articulo.js` (barra de lectura, «te quedan X min», glosario, citar, compartir, contacto). Si añades un término al glosario, ponlo en `articulo.js` **y** en `preview-ideas.html`.
+5. Rutas siempre absolutas (`/fonts/…`, `/logo.png`), porque la página vive en una subcarpeta.
+6. Imagen al compartir: por defecto `https://eduinvest.es/og.jpg` (1200×630, 37 KB). Si se hace una propia, JPG de 1200×630 y menos de 100 KB en `articulos/og/`.
 
-- Tarjeta: `onclick="openArticle('ID')"`, `onkeydown="if(event.key==='Enter'||event.key===' ')openArticle('ID')"` y `aria-label="Leer artículo: TÍTULO"`.
-- Modal: `id="modal-ID"`, `aria-labelledby="modal-ID-title"`, `onclick="closeArticleOnOverlay(event, 'ID')"`, botón `closeArticle('ID')` y `<h1 id="modal-ID-title">`.
+## 4. Enlazarla desde la web
 
-Tarjeta: `.article-edition` ("Edición #0N · Categoría"), `h3` con el título, `.article-card-excerpt` de 2-3 líneas y 3 `.article-tag`. Si sustituye a un placeholder, **quita la clase `coming-soon`** y el `.coming-soon-badge`.
+En `preview-ideas.html`, en la fila del número dentro de `#articulos .indice`, añade dentro del `<details>`:
+`<p><a class="cta" href="articulos/<slug>.html">Leer el artículo</a></p>`
+y enlaza igual cualquier otra mención (Empieza aquí, Historial, «Lo que vas a leer»). La web publicada (`index.html`) solo cambia cuando Edu aprueba la ronda y se ejecuta `node .claude/generar-preview-nueva.js index`.
 
-El JS (`openArticle` / `closeArticle` / Escape) es genérico: no hay que tocarlo.
+## 5. De «noindex» a indexable (cuando Edu lo apruebe)
 
-Si el diseño Mercury ya está en `index.html`, actualiza también la tarjeta correspondiente de "En el foco" y el panel "Archivo" del acordeón (insignia "Disponible").
+Mientras no lo apruebe, la página lleva `<meta name="robots" content="noindex, nofollow" />` (ya viene así en la plantilla). Para que Google la indexe:
+1. Cambia esa línea a `<meta name="robots" content="index, follow" />` en `articulos/<slug>.html`.
+2. Asegúrate de que `index.html` enlaza a la página (se regenera desde `preview-ideas.html` con el script, con el sí de Edu).
+3. Opcional: si existe `sitemap.xml`, añade la dirección; y pídela en Google Search Console («Inspección de URL»).
 
-## 4. Cerrar
+## 6. Cerrar
 
-1. Verifica con la skill `verificar-web` (abre el modal en la captura y comprueba el móvil).
-2. Publica con la skill `publicar-cambios`.
-3. Actualiza `ESTADO.md` (tabla "Hecho" y lista de pendientes).
+1. Verifica con la skill `verificar-web` en 1440×900 y 390×844: cero errores de consola, cero scroll horizontal, zonas táctiles de 48 px, y que con «reducir movimiento» se ve todo. La página está en una subcarpeta con rutas absolutas: sírvela con un servidor local (no `file://`).
+2. Comprueba la vista previa: `title`, `description`, `canonical` y las etiquetas `og:` de la página, y que la imagen og existe y pesa poco.
+3. Publica con la skill `publicar-cambios` y comprueba en vivo con `curl` (código 200, `noindex` hasta la aprobación).
+4. Actualiza `ESTADO.md`.
