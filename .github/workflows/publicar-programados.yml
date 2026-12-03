@@ -1,0 +1,76 @@
+# Publica sola, con el ordenador apagado, cada página que se deja preparada en
+# _programados/AAAA-MM-DD/ (p. ej. la del número del lunes antes de las 8:00).
+# Cómo se usa: skill .claude/skills/nuevo-articulo (apartado «Dejar un número programado»).
+#
+# IMPORTANTE: GitHub solo ejecuta las horas programadas (schedule) y el botón
+# «Run workflow» con la copia de este archivo que está en la rama principal (main).
+# Hay una copia idéntica en main y otra en la rama de la web; si cambias una, cambia las dos.
+name: Publicar programados
+
+on:
+  schedule:
+    # En UTC. Dos pasadas por si GitHub se retrasa o se salta una:
+    # invierno 5:17 y 6:17 en Madrid; verano 6:17 y 7:17. Siempre antes de las 8:00.
+    - cron: '17 4 * * *'
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [claude/wizardly-cannon-nz73cm]
+    paths: ['_programados/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-programados
+  cancel-in-progress: false
+
+env:
+  RAMA_WEB: claude/wizardly-cannon-nz73cm
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar la rama de la web
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.RAMA_WEB }}
+          fetch-depth: 0
+
+      - name: Mover lo que toca hoy
+        id: publicar
+        run: bash .github/scripts/publicar-programados.sh
+
+      - name: Guardar y subir a la rama de la web
+        if: steps.publicar.outputs.hay == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publicación programada: ${{ steps.publicar.outputs.rutas }}"
+          for intento in 1 2 3 4; do
+            if git pull --rebase origin "$RAMA_WEB" && git push origin "HEAD:$RAMA_WEB"; then
+              exit 0
+            fi
+            sleep $((intento * 15))
+          done
+          echo "ERROR: no se pudo subir el cambio" >&2
+          exit 1
+
+      - name: Comprobar en vivo que la página responde
+        if: steps.publicar.outputs.hay == 'si'
+        run: |
+          for ruta in ${{ steps.publicar.outputs.rutas }}; do
+            url="https://eduinvest.es/$ruta"
+            for i in $(seq 1 30); do
+              codigo=$(curl -s -o /tmp/pagina -w '%{http_code}' "$url?comprobacion=$RANDOM$i" || true)
+              if [ "$codigo" = "200" ] && { [[ "$ruta" != *.html ]] || ! grep -qE '<meta name="robots" content="[^"]*noindex' /tmp/pagina; }; then
+                echo "En vivo: $url"
+                continue 2
+              fi
+              sleep 20
+            done
+            echo "ERROR: $url no está en vivo tras 10 minutos (último código: $codigo)" >&2
+            exit 1
+          done
