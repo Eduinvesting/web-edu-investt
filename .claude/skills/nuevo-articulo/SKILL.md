@@ -53,6 +53,24 @@ Mientras no lo apruebe, la página lleva `<meta name="robots" content="noindex, 
 3. **Añádela a `sitemap.xml`** (en la raíz del repo; `robots.txt` ya apunta a él) con un bloque `<url><loc>https://eduinvest.es/articulos/<slug>.html</loc></url>`. Mientras lleve `noindex` **no** se pone en el sitemap.
 4. Opcional: pídela en Google Search Console («Inspección de URL»).
 
+## 5 bis. Dejar un número programado (se publica solo, con el ordenador apagado)
+
+Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las 8:00) y su «Read Online» lleva a `https://eduinvest.es/articulos/<slug>.html`. Esa página tiene que estar en vivo **antes de las 8:00 del lunes**. Para eso existe el workflow `.github/workflows/publicar-programados.yml` (script: `.github/scripts/publicar-programados.sh`).
+
+1. Prepara la página como en los apartados 3 y 6, pero guárdala en **`_programados/AAAA-MM-DD/articulos/<slug>.html`**, donde la fecha es el lunes de salida (hora de Madrid). Si lleva imagen og propia, va en `_programados/AAAA-MM-DD/articulos/og/…`. La ruta bajo la fecha es la ruta final en la web.
+2. Déjala con `<meta name="robots" content="noindex, nofollow" />`: el workflow la cambia a `index, follow` al publicarla y añade su dirección a `sitemap.xml` (**no** la pongas tú en el sitemap).
+3. Verifica la página antes con un servidor local, como siempre. Las carpetas que empiezan por `_` **no se publican** en GitHub Pages: antes de su fecha la dirección da 404, y en `_programados/` tampoco se ve.
+4. Commit y push a la rama de la web (skill `publicar-cambios`). El push de `_programados/` lanza ya una pasada: si la fecha es futura, no hace nada.
+5. Ese día, a las 04:17 y 05:17 UTC (5:17 y 6:17 en Madrid en invierno, 6:17 y 7:17 en verano), el workflow mueve la página a su sitio, hace commit como `github-actions[bot]`, lo sube a la rama y espera hasta comprobar con `curl` que responde 200 sin `noindex`. Ese push con `GITHUB_TOKEN` **sí** lanza la reconstrucción de GitHub Pages (comprobado el 3-dic-2026: commit `037fd48` → «pages build and deployment»).
+6. En Beehiiv, «Custom Read Online URL» = `https://eduinvest.es/articulos/<slug>.html` (guía `guia-programar-envio.md` en la carpeta de trabajo).
+7. Haz `git pull` antes de seguir trabajando: el bot habrá subido un commit.
+
+**Reglas del script:** solo publica carpetas con nombre `AAAA-MM-DD` y fecha de hoy o anterior; nunca sobrescribe un archivo que ya exista (si pasa, falla y GitHub avisa por correo); se puede lanzar a mano en GitHub → Actions → «Publicar programados» → «Run workflow».
+
+**Ojo:** GitHub solo ejecuta las horas programadas y el botón «Run workflow» con la copia del workflow que está en `main`. Hay una copia idéntica en `main` y en la rama de la web: si cambias el workflow, cámbialo en las dos (en `main`, con un PR que acepta Edu). El script vive solo en la rama de la web.
+
+**Lo que no hace:** no añade el enlace al número en la pestaña Artículos de `index.html`. Ese enlace se prepara en `preview-ideas.html` y entra con la ronda que Edu aprueba (apartado 4).
+
 ## 6. Cerrar
 
 1. Verifica con la skill `verificar-web` en 1440×900 y 390×844: cero errores de consola, cero scroll horizontal, zonas táctiles de 48 px, y que con «reducir movimiento» se ve todo. La página está en una subcarpeta con rutas absolutas: sírvela con un servidor local (no `file://`).
