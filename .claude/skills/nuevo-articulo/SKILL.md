@@ -61,9 +61,11 @@ Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las
 2. Déjala con `<meta name="robots" content="noindex, nofollow" />`: el workflow la cambia a `index, follow` al publicarla y añade su dirección a `sitemap.xml` (**no** la pongas tú en el sitemap).
 3. Verifica la página antes con un servidor local, como siempre. Las carpetas que empiezan por `_` **no se publican** en GitHub Pages: antes de su fecha la dirección da 404, y en `_programados/` tampoco se ve.
 4. Commit y push a la rama de la web (skill `publicar-cambios`). El push de `_programados/` lanza ya una pasada: si la fecha es futura, no hace nada.
-5. Ese día, a las 04:17 y 05:17 UTC (5:17 y 6:17 en Madrid en invierno, 6:17 y 7:17 en verano), el workflow mueve la página a su sitio, hace commit como `github-actions[bot]`, lo sube a la rama y espera hasta comprobar con `curl` que responde 200 sin `noindex`. Ese push con `GITHUB_TOKEN` **sí** lanza la reconstrucción de GitHub Pages (comprobado el 3-dic-2026: commit `037fd48` → «pages build and deployment»).
+5. Ese día, a las 04:17, 05:17 y 06:17 UTC (5:17, 6:17 y 7:17 en Madrid en invierno; una hora más tarde en verano), la primera pasada que llegue el workflow mueve la página a su sitio, hace commit como `github-actions[bot]`, lo sube a la rama y espera hasta comprobar con `curl` que responde 200 sin `noindex`. Ese push con `GITHUB_TOKEN` **sí** lanza la reconstrucción de GitHub Pages (comprobado el 3-dic-2026: commit `037fd48` → «pages build and deployment»).
 6. En Beehiiv, «Custom Read Online URL» = `https://eduinvest.es/articulos/<slug>.html` (guía `guia-programar-envio.md` en la carpeta de trabajo).
 7. Haz `git pull` antes de seguir trabajando: el bot habrá subido un commit.
+
+**Plan B (antes de cada lunes):** comprueba en https://github.com/Eduinvesting/web-edu-investt/actions/workflows/publicar-programados.yml que el workflow no está desactivado (GitHub desactiva las tareas programadas de un repo público tras 60 días sin actividad; si sale el aviso, se reactiva con un botón). Si un lunes a las 7:30 la página no está en vivo, Edu abre ese enlace desde el móvil y pulsa «Run workflow» (rama `main`): una pasada saltada no manda correo de error.
 
 **Reglas del script:** solo publica carpetas con nombre `AAAA-MM-DD` y fecha de hoy o anterior; nunca sobrescribe un archivo que ya exista (si pasa, falla y GitHub avisa por correo); se puede lanzar a mano en GitHub → Actions → «Publicar programados» → «Run workflow».
 
