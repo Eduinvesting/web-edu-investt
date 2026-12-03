@@ -9,7 +9,7 @@ description: Guarda y publica cambios de la web de @eduinvest en GitHub (commit 
 
 - Repo: `Eduinvesting/web-edu-investt` · rama de trabajo: **`claude/wizardly-cannon-nz73cm`**
 - GitHub Pages publica **desde esa rama** (carpeta raíz). Tarda 1-2 minutos tras el push.
-- URL base: `https://eduinvesting.github.io/web-edu-investt/` (+ nombre del archivo si no es `index.html`).
+- URL base: `https://eduinvest.es/` (+ nombre del archivo si no es `index.html`).
 - `main` está protegida: **nunca hagas push a `main`**. La PR #1 (rama → `main`) solo se fusiona si el usuario lo pide.
 
 ## Pasos
