@@ -9,10 +9,12 @@ name: Publicar programados
 
 on:
   schedule:
-    # En UTC. Dos pasadas por si GitHub se retrasa o se salta una:
-    # invierno 5:17 y 6:17 en Madrid; verano 6:17 y 7:17. Siempre antes de las 8:00.
+    # En UTC. Tres pasadas por si GitHub se retrasa o se salta alguna:
+    # invierno 5:17, 6:17 y 7:17 en Madrid; verano 6:17, 7:17 y 8:17 (la última, solo de reserva).
+    # Si una pasada ya publicó, las siguientes no hacen nada.
     - cron: '17 4 * * *'
     - cron: '17 5 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
   push:
     branches: [claude/wizardly-cannon-nz73cm]
