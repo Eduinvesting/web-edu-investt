@@ -1,0 +1,57 @@
+# Recordatorio mensual de copias (paso 6.2, fila 4 de automatizaciones.md; Edu lo eligió el 4-dic-2026).
+#
+# El día 1 de cada mes, a las 08:00 UTC (9:00 en Madrid en invierno, 10:00 en verano),
+# abre un aviso («issue») en este repo, asignado a Edu, con los pasos para exportar
+# los suscriptores de Beehiiv y guardarlos en su Google Drive. GitHub le manda un correo.
+# Edu lo cierra al terminar. El aviso NO contiene datos de suscriptores (el repo es público).
+#
+# IMPORTANTE: GitHub solo ejecuta las horas programadas desde la copia de este archivo
+# que está en main. Hay una copia idéntica en main y en la rama de la web; si cambias
+# una, cambia las dos (en main, con una PR que acepta Edu).
+name: Recordatorio mensual de copias
+
+on:
+  schedule:
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  recordar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Abrir el aviso del mes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mes=$(TZ=Europe/Madrid LC_ALL=C date +%Y-%m)
+          titulo="Copia mensual $mes: exporta los suscriptores de Beehiiv"
+          if gh issue list --state all --search "in:title \"$titulo\"" --json title --jq '.[].title' | grep -qxF "$titulo"; then
+            echo "El aviso de $mes ya existe; no se repite."
+            exit 0
+          fi
+          cat > /tmp/aviso.md <<'TEXTO'
+          Hola, Edu. Toca la copia mensual (unos 3 minutos). Cuando acabes, cierra este aviso con «Close issue».
+
+          **1. Exporta los suscriptores de Beehiiv**
+          1. Entra en https://app.beehiiv.com y abre «La Letra Pequeña».
+          2. Ve a **Audience → Subscribers**.
+          3. Pulsa **Export** (o los tres puntos → Export) y elige todos los suscriptores. Beehiiv te manda el archivo .csv por correo o lo descarga.
+
+          **2. Guárdalo en tu Google Drive**
+          1. Abre https://drive.google.com y entra en la carpeta «EduInvest copias» (créala la primera vez).
+          2. Sube el .csv con el nombre `suscriptores-AAAA-MM.csv`.
+          3. Borra el .csv de Descargas: lleva datos personales de tus lectores.
+
+          **No lo subas a GitHub ni lo mandes por chat.** Si alguien pide que borres sus datos, se borran de Beehiiv y de las copias de Drive.
+
+          **3. Copia de la carpeta de trabajo**
+          Comprueba en https://github.com/Eduinvesting/eduinvest-trabajo/commits/main que el último cambio es de este mes. Si no, dile a Claude: «sube la copia de la carpeta de trabajo».
+
+          _Aviso automático de la tarea «Recordatorio mensual de copias» (.github/workflows/recordatorio-mensual.yml)._
+          TEXTO
+          gh issue create --title "$titulo" --body-file /tmp/aviso.md --assignee "${{ github.repository_owner }}"
