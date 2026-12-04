@@ -42,7 +42,7 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 
 ## Reglas técnicas (del documento de especificaciones original)
 
-- **Sin frameworks ni librerías JS pesadas.** HTML/CSS/JS vanilla, sin paso de compilación. Ningún recurso externo salvo el script de Beehiiv, que solo se carga al pulsar (sin cookies hasta entonces).
+- **Sin frameworks ni librerías JS pesadas.** HTML/CSS/JS vanilla, sin paso de compilación. Ningún recurso externo salvo el script de Beehiiv, que solo se carga al pulsar (sin cookies hasta entonces), y la llamada del contador de visitas `contador.js` a GoatCounter (código propio servido desde la web, sin cookies; no cuenta en páginas de prueba ni con «no rastrear»; privacidad §10 lo explica, no cambiarlo sin hablarlo con Edu).
 - **Mobile-first.** Elementos táctiles de **mínimo 48 px**. Sin scroll horizontal (compruébalo).
 - **HTML5 semántico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`. Comentarios por bloque.
 - Animaciones sutiles (`transition .3s`), aparición al hacer scroll con `IntersectionObserver` (clase `.reveal` → `.visible`). Respeta `prefers-reduced-motion`.

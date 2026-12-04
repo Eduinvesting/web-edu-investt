@@ -160,3 +160,6 @@
 
   if (reduce) doc.style.scrollBehavior = 'auto';
 })();
+
+/* Contador de visitas sin cookies (GoatCounter): ver /contador.js y privacidad §10 */
+(function () { var c = document.createElement('script'); c.src = '/contador.js'; c.defer = true; document.body.appendChild(c); })();
