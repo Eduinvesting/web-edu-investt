@@ -1,0 +1,103 @@
+# Aviso si la web se cae (paso 6.2, fila 3 de automatizaciones.md; Edu dijo «sí, ya» el 4-dic-2026).
+#
+# Cada hora abre https://eduinvest.es/ y todas las páginas de sitemap.xml (los números
+# publicados entran solos en el sitemap). Si alguna no responde 200, la portada no dice
+# «La Letra Pequeña» o lleva «noindex», o la tarea «Publicar programados» está desactivada,
+# la pasada falla y GitHub manda un correo a Edu.
+# Antes de dar por caída una página la prueba 3 veces, con 1 minuto entre intentos.
+#
+# IMPORTANTE: GitHub solo ejecuta las horas programadas desde la copia de este archivo
+# que está en main. Hay una copia idéntica en main y en la rama de la web; si cambias
+# una, cambia las dos (en main, con una PR que acepta Edu).
+name: Vigilar la web
+
+on:
+  schedule:
+    - cron: '41 * * * *'   # cada hora, en el minuto 41 (los minutos en punto van más cargados)
+  workflow_dispatch:
+    inputs:
+      probar_aviso:
+        description: 'Fallar a propósito para comprobar que llega el correo de aviso'
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: vigilar-web
+  cancel-in-progress: true
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Prueba del aviso (solo si se pide)
+        if: inputs.probar_aviso
+        run: |
+          echo "::error::Prueba: esta pasada falla a propósito. Si te llega el correo de GitHub, el aviso funciona."
+          exit 1
+
+      - name: Comprobar la web en vivo
+        run: |
+          set -u
+          DOMINIO="https://eduinvest.es"
+          fallos=0
+
+          # Descarga una dirección y guarda código HTTP y contenido. 3 intentos.
+          probar() {
+            local url="$1" codigo=""
+            for intento in 1 2 3; do
+              codigo=$(curl -sL --max-time 30 -o /tmp/pagina -w '%{http_code}' "$url?vigilancia=$(date +%s)" || true)
+              [ "$codigo" = "200" ] && return 0
+              [ "$intento" -lt 3 ] && sleep 60
+            done
+            echo "::error::$url no responde bien (código: ${codigo:-sin respuesta})"
+            return 1
+          }
+
+          # 1. Portada
+          if probar "$DOMINIO/"; then
+            if ! grep -q "La Letra Pequeña" /tmp/pagina; then
+              echo "::error::La portada responde, pero no dice «La Letra Pequeña»: puede que se esté sirviendo otra página."
+              fallos=$((fallos+1))
+            elif grep -qE '<meta name="robots" content="[^"]*noindex' /tmp/pagina; then
+              echo "::error::La portada lleva «noindex»: Google dejaría de mostrarla."
+              fallos=$((fallos+1))
+            else
+              echo "Bien: $DOMINIO/"
+            fi
+          else
+            fallos=$((fallos+1))
+          fi
+
+          # 2. Todas las páginas del mapa de la web
+          if probar "$DOMINIO/sitemap.xml"; then
+            for url in $(grep -oE '<loc>[^<]+</loc>' /tmp/pagina | sed -E 's#</?loc>##g'); do
+              [ "$url" = "$DOMINIO/" ] && continue
+              if probar "$url"; then echo "Bien: $url"; else fallos=$((fallos+1)); fi
+            done
+          else
+            fallos=$((fallos+1))
+          fi
+
+          if [ "$fallos" -gt 0 ]; then
+            echo "::error::$fallos comprobación(es) fallida(s). Mira https://www.githubstatus.com (estado de GitHub Pages) y avisa a Claude."
+            exit 1
+          fi
+          echo "Todo en orden."
+
+      - name: Comprobar que las tareas programadas siguen activas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub desactiva las tareas programadas de un repo público tras 60 días sin actividad.
+          desactivadas=$(gh api "repos/${{ github.repository }}/actions/workflows" \
+            --jq '.workflows[] | select(.path | startswith(".github/workflows/")) | select(.state != "active") | "\(.name) (\(.state))"')
+          if [ -n "$desactivadas" ]; then
+            echo "::error::Tareas desactivadas: $desactivadas. Reactívalas en https://github.com/${{ github.repository }}/actions (botón «Enable workflow»)."
+            exit 1
+          fi
+          echo "Todas las tareas programadas están activas."
