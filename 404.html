@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Página no encontrada — La Letra Pequeña</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <style>
+    /* Página de error en estilo «Papel y tinta». Rutas absolutas: GitHub Pages la sirve desde cualquier dirección. */
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("/fonts/SourceSans3-latin.woff2") format("woff2"); }
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); font-family: "Source Sans 3", Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    header { padding: 14px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--borde); }
+    header a { display: inline-flex; align-items: center; min-height: 48px; }
+    header img { height: 30px; width: auto; display: block; }
+    main { flex: 1; display: grid; place-items: center; padding: 40px 16px 64px; }
+    .hoja { position: relative; width: min(640px, 100%); background: var(--hoja); padding: clamp(28px, 6vw, 56px); box-shadow: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); transform: rotate(-.6deg); }
+    .cab { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; margin-bottom: 22px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+    h1 { margin: 0 0 14px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+    .mark { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 88%; }
+    p { margin: 0 0 14px; color: var(--gris); }
+    .sello { position: absolute; top: -18px; right: 20px; padding: 3px 12px; border: 2.5px solid #B42318; border-radius: 4px; color: #B42318; background: var(--hoja); font-weight: 800; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; }
+    .cta.sec { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
+    .pie { margin-top: 26px; padding-top: 12px; border-top: 1px dashed var(--borde); font-size: .8rem; color: var(--gris2); }
+    :focus-visible { outline: 2px solid var(--boli); outline-offset: 3px; }
+    @media (max-width: 560px) { .hoja { transform: none; } header img { height: 24px; } }
+  </style>
+</head>
+<body>
+  <header><a href="/"><img src="/logo-cabecera.png" alt="EduInvest · La Letra Pequeña" width="853" height="200" /></a></header>
+  <main>
+    <div class="hoja">
+      <span class="sello">Error 404</span>
+      <div class="cab"><span>La Letra Pequeña</span><span>Fe de erratas</span></div>
+      <h1>Esta página no aparece <span class="mark">ni en la letra pequeña</span>.</h1>
+      <p>La dirección que buscas no existe o ha cambiado de sitio. Puede que el enlace estuviera mal escrito, o que el error sea mío: si es así, lo corregiré a la vista, como todo lo demás.</p>
+      <div class="acciones">
+        <a class="cta" href="/">Ir a la portada</a>
+        <a class="cta sec" href="/#articulos">Ver los artículos</a>
+      </div>
+      <p class="pie">¿Has llegado aquí desde un enlace de esta web? Escríbeme a consultas@eduinvest.es y lo arreglo.</p>
+    </div>
+  </main>
+</body>
+</html>

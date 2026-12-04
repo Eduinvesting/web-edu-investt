@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aviso legal de @eduinvest y de la newsletter La Letra Pequeña: titular, finalidad educativa y condiciones de uso." />
+  <meta name="robots" content="index, follow" />
+  <title>Aviso legal — @eduinvest</title>
+  <link rel="icon" href="favicon.png" />
+  <style>
+    /* Estilo «Papel y tinta», el mismo que la web principal */
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); --margen: clamp(16px, 5vw, 64px); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--papel); color: var(--tinta); font-family: "Source Sans 3", Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--boli); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--boli); outline-offset: 3px; }
+
+    /* Cabecera */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(245,244,239,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borde); padding: 10px var(--margen); }
+    header .inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { display: flex; align-items: center; min-height: 48px; }
+    .logo img { height: 30px; width: auto; display: block; }
+    .back { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; color: var(--tinta); text-decoration: none; font-weight: 600; border: 1px solid var(--tinta); border-radius: 3px; white-space: nowrap; }
+    .back:hover { background: var(--hoja); }
+
+    /* La hoja del documento */
+    main { position: relative; max-width: 800px; margin: clamp(24px, 5vw, 56px) auto clamp(40px, 7vw, 88px); padding: clamp(28px, 6vw, 72px) clamp(20px, 6vw, 80px) clamp(36px, 6vw, 72px); background: var(--hoja); box-shadow: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); counter-reset: none; }
+    main::before { content: "Documento legal · La Letra Pequeña"; display: block; margin-bottom: 18px; padding: 6px 0; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+    h1 { margin: 0 0 6px; font-size: clamp(2.1rem, 5.2vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+    .updated { margin: 0 0 28px; font-size: .9rem; color: var(--gris2); }
+    h2 { margin: 44px 0 10px; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; font-weight: 700; scroll-margin-top: 88px; }
+    p, li { margin: 0 0 12px; color: var(--gris); }
+    main > p:first-of-type, main > .updated + p { color: var(--tinta); font-size: 1.1rem; }
+    ul { padding-left: 22px; }
+    li::marker { color: var(--tinta); }
+    strong { color: var(--tinta); font-weight: 600; }
+    .card { margin: 4px 0 8px; padding: 18px 22px; background: var(--papel); border-left: 3px solid var(--tinta); }
+    .card p { color: var(--tinta); }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Índice (se crea solo a partir de los títulos) */
+    .indice { margin: 0 0 8px; padding: 18px 22px; border: 1px dashed var(--borde); }
+    .indice b { display: block; margin-bottom: 8px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
+    .indice ol { margin: 0; padding: 0; list-style: none; columns: 2 220px; column-gap: 24px; }
+    .indice li { margin: 0; break-inside: avoid; }
+    .indice a { display: flex; align-items: center; min-height: 48px; color: var(--tinta); text-decoration: none; }
+    .indice a:hover { text-decoration: underline; }
+    h2.resaltado { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 45%; background-position: 0 88%; transition: background-size .6s; }
+
+    footer { padding: 0 var(--margen) 40px; text-align: center; font-size: .85rem; color: var(--gris2); }
+    footer .inner { max-width: 800px; margin: 0 auto; padding-top: 20px; border-top: 1px solid var(--borde); }
+    footer a { color: var(--gris); }
+
+    /* Ventana de contacto (igual que en la web) */
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; border-radius: 3px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    .cta:hover { background: #2A3346; }
+    .cta.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
+    .cta.secundario:hover { background: var(--papel); }
+    .contacto-caja { position: fixed; inset: 0; z-index: 65; background: rgba(28,34,48,.55); display: grid; place-items: center; padding: 16px; }
+    .contacto-caja[hidden] { display: none; }
+    .hoja-contacto { position: relative; width: min(480px, 100%); background: var(--hoja); padding: 32px 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .hoja-contacto h2 { margin: 0 0 8px; font-size: 1.9rem; }
+    .hoja-contacto p { margin: 0 0 18px; }
+    .hoja-contacto .correo { display: block; margin-top: 4px; font-size: 1.3rem; color: var(--tinta); word-break: break-all; user-select: all; -webkit-user-select: all; }
+    .opciones-contacto { display: grid; gap: 10px; }
+    .hoja-contacto .cerrar { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; border: 1px solid var(--borde); border-radius: 3px; background: var(--hoja); font-size: 1.2rem; cursor: pointer; color: var(--tinta); }
+    .hoja-contacto .copiado { color: var(--boli); font-weight: 600; min-height: 1.5em; margin: 12px 0 4px; }
+    .hoja-contacto .nota { font-size: .9rem; color: var(--gris2); margin: 0; }
+    body.sin-scroll { overflow: hidden; }
+
+    @media (max-width: 560px) {
+      .logo img { height: 24px; }
+      .back { padding: 0 14px; font-size: .95rem; }
+      main { margin: 0 0 32px; box-shadow: none; border-bottom: 1px solid var(--borde); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } h2.resaltado { transition: none; } }
+    /* Al imprimir: solo el documento, en blanco y negro */
+    @media print {
+      header, footer, .indice, .contacto-caja { display: none !important; }
+      body { background: #fff; font-size: 11pt; }
+      main { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+      a { color: inherit; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <a href="./" class="logo"><img src="logo-cabecera.png" alt="EduInvest · La Letra Pequeña" width="853" height="200" /></a>
+      <a href="./" class="back">← Volver a la web</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Aviso legal</h1>
+    <p class="updated">Última actualización: 1 de diciembre de 2026</p>
+
+    <p>Esta página recoge quién está detrás de esta web y de la newsletter <strong>La Letra Pequeña</strong>, para qué sirven y en qué condiciones puedes usarlas.</p>
+
+    <h2>1. Titular</h2>
+    <div class="card">
+      <p><strong>Titular:</strong> Eduardo González Casals (@eduinvest)</p>
+      <p><strong>Contacto:</strong> <a href="mailto:consultas@eduinvest.es">consultas@eduinvest.es</a></p>
+      <p><strong>Web:</strong> eduinvest.es</p>
+      <!-- NIF y domicilio: la LSSI (art. 10 y anexo a) solo los exige si el servicio es una actividad económica. Hoy no lo es (gratis, sin publicidad ni ingresos). Si algún día hay ingresos, añadirlos aquí. -->
+    </div>
+
+    <h2>2. Qué es este proyecto</h2>
+    <p>@eduinvest es un proyecto personal e independiente de <strong>educación financiera</strong>. Su contenido principal es la newsletter gratuita La Letra Pequeña, que se envía por correo y se publica en esta web. No se cobra por el contenido ni se incluye publicidad.</p>
+
+    <h2>3. No es asesoramiento financiero</h2>
+    <p>El contenido de esta página web, así como el material distribuido a través de la newsletter "La Letra Pequeña", tiene un carácter exclusivamente educativo, divulgativo e informativo. En ningún caso constituye asesoramiento financiero, legal, fiscal o una recomendación de inversión en activos financieros.</p>
+    <ul>
+      <li>El titular <strong>no es una entidad autorizada</strong> para prestar servicios de inversión ni está registrado como asesor ante la CNMV.</li>
+      <li>No se dan <strong>recomendaciones personalizadas</strong>, ni siquiera si escribes con tu caso concreto.</li>
+      <li>Las opiniones son personales, están marcadas como tales y pueden ser erróneas. Lo que haya funcionado en el pasado no garantiza nada en el futuro.</li>
+      <li>Invertir conlleva riesgo, incluida la pérdida del capital. Cualquier decisión que tomes es solo tuya: consulta antes con un profesional autorizado.</li>
+    </ul>
+
+    <h2>4. Conflictos de interés y posiciones</h2>
+    <p>El titular hizo prácticas en banca privada. Cuando un artículo o análisis trata un activo en el que tiene posición, lo indica en ese mismo texto.</p>
+
+    <h2>5. Exactitud de la información</h2>
+    <p>Cada cifra se publica con su fuente y su fecha. Aun así, puede haber errores o datos que se queden desfasados. Cuando se detecta un error, se corrige a la vista y se anota en la fe de erratas. Si encuentras uno, escribe a <a href="mailto:consultas@eduinvest.es">consultas@eduinvest.es</a>.</p>
+
+    <h2>6. Propiedad intelectual</h2>
+    <p>Los textos, el diseño y los análisis de esta web y de la newsletter son obra del titular, salvo que se indique otra autoría. Puedes citarlos con un fragmento breve y un enlace a la fuente. Para reproducirlos enteros, pide permiso antes. Las marcas, datos y gráficos de terceros pertenecen a sus dueños y se citan con su fuente.</p>
+
+    <h2>7. Enlaces a otras webs</h2>
+    <p>Los enlaces a otras webs se incluyen como fuente o para ampliar información. El titular no controla esas webs y no responde de su contenido.</p>
+
+    <h2>8. Privacidad y cookies</h2>
+    <p>Qué datos se recogen, para qué y qué derechos tienes: <a href="privacidad.html">Política de privacidad</a>.</p>
+
+    <h2>9. Ley aplicable</h2>
+    <p>Este aviso se rige por la ley española.</p>
+  </main>
+
+  <footer>
+    <div class="inner">
+      © <span id="year"></span> @eduinvest · Contenido educativo, no constituye asesoramiento financiero.<br />
+      <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="mailto:consultas@eduinvest.es">Contacto</a>
+    </div>
+  </footer>
+
+  <!-- Ventana de contacto: en vez de abrir el programa de correo, muestra la dirección -->
+  <div class="contacto-caja" id="contacto" role="dialog" aria-modal="true" aria-labelledby="contacto-titulo" hidden>
+    <div class="hoja-contacto">
+      <button class="cerrar" type="button" id="cerrar-contacto" aria-label="Cerrar">✕</button>
+      <h2 id="contacto-titulo">Escríbeme</h2>
+      <p>Mi correo es <b class="correo">consultas@eduinvest.es</b></p>
+      <div class="opciones-contacto">
+        <button type="button" class="cta" id="copiar-correo">Copiar la dirección</button>
+        <a class="cta secundario" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=consultas@eduinvest.es" target="_blank" rel="noopener">Escribir desde Gmail</a>
+        <a class="cta secundario" href="https://outlook.live.com/mail/0/deeplink/compose?to=consultas@eduinvest.es" target="_blank" rel="noopener">Escribir desde Outlook</a>
+        <a class="cta secundario" href="mailto:consultas@eduinvest.es">Abrir mi programa de correo</a>
+      </div>
+      <p class="copiado" id="copiado" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Índice: una lista con los apartados, creada a partir de los títulos */
+  (function () {
+    var main = document.querySelector('main'), hs = main.querySelectorAll('h2'); if (hs.length < 4) return;
+    var nav = document.createElement('nav'); nav.className = 'indice'; nav.setAttribute('aria-label', 'Apartados');
+    nav.innerHTML = '<b>Apartados</b><ol></ol>';
+    var ol = nav.querySelector('ol');
+    hs.forEach(function (h, i) {
+      h.id = h.id || 'apartado-' + (i + 1);
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li);
+    });
+    var tras = main.querySelector('.updated + p') || main.querySelector('.updated');
+    tras.insertAdjacentElement('afterend', nav);
+    /* Al saltar a un apartado, se subraya con rotulador un momento */
+    function marcar() {
+      var h = location.hash && document.getElementById(location.hash.slice(1));
+      main.querySelectorAll('h2.resaltado').forEach(function (x) { x.classList.remove('resaltado'); });
+      if (h && h.tagName === 'H2') { h.classList.add('resaltado'); setTimeout(function () { h.classList.remove('resaltado'); }, 2200); }
+    }
+    window.addEventListener('hashchange', marcar); marcar();
+  })();
+
+  /* Contacto */
+  (function () {
+    var caja = document.getElementById('contacto'), body = document.body;
+    var copiar = document.getElementById('copiar-correo'), aviso = document.getElementById('copiado'), dir = 'consultas@eduinvest.es', origen = null;
+    function abrirC(a) { origen = a; caja.hidden = false; body.classList.add('sin-scroll'); aviso.textContent = ''; copiar.focus(); }
+    function cerrarC() { if (caja.hidden) return; caja.hidden = true; body.classList.remove('sin-scroll'); if (origen) origen.focus(); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
+      if (caja.contains(a)) { setTimeout(cerrarC, 0); return; }
+      e.preventDefault(); abrirC(a);
+    });
+    caja.addEventListener('click', function (e) { if (e.target === caja) cerrarC(); else if (e.target.closest('.opciones-contacto a')) setTimeout(cerrarC, 0); });
+    document.getElementById('cerrar-contacto').addEventListener('click', cerrarC);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarC(); });
+    function hecho() { aviso.textContent = 'Copiado. Pégalo en el «Para» de tu correo.'; }
+    function aMano() {
+      var t = document.createElement('textarea'); t.value = dir; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) hecho(); else throw 0; } catch (x) { aviso.textContent = 'Mantén pulsada la dirección para copiarla.'; }
+      t.remove(); copiar.focus();
+    }
+    copiar.addEventListener('click', function () { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(dir).then(hecho, aMano); else aMano(); });
+  })();
+  </script>
+</body>
+</html>
