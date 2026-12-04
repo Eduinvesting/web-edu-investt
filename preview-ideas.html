@@ -128,6 +128,7 @@
     .indice summary::-webkit-details-marker { display: none; }
     .indice summary .n { font-variant-numeric: tabular-nums; color: var(--gris2); font-weight: 500; width: max-content; }
     .indice summary .t { max-width: 34ch; }
+    .indice summary .t a { color: inherit; text-decoration: underline; text-decoration-color: var(--boli); text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .indice summary .puntos { border-bottom: 2px dotted var(--borde); transform: translateY(-.35em); min-width: 24px; }
     .indice summary .f { font-variant-numeric: tabular-nums; color: var(--gris); font-weight: 500; white-space: nowrap; font-size: 1.05rem; }
     .indice summary .mas { justify-self: end; width: 28px; height: 28px; border: 1px solid var(--borde); border-radius: 50%; display: inline-grid; place-items: center; font-weight: 400; color: var(--gris); transform: translateY(.2em); transition: transform .3s ease; }
@@ -1516,6 +1517,36 @@
       if (t > 0) b.textContent = (t / 1024 < 1000 ? Math.round(t / 1024) + ' KB' : (t / 1048576).toFixed(1).replace('.', ',') + ' MB');
     }, 800);
   });
+
+  /* Números publicados: la tarea «Publicar programados» anota cada número en articulos/publicados.json
+     al publicarlo. Aquí su título pasa a ser un enlace en Artículos y en «Lo que vas a leer».
+     Mismo dominio, sin cookies; si la lista no carga, todo se queda como está. */
+  (function () {
+    if (!window.fetch) return;
+    fetch('articulos/publicados.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+      if (!Array.isArray(lista)) return;
+      lista.forEach(function (p) {
+        if (!p || !/^\d+$/.test(p.n) || !/^articulos\/[a-z0-9-]+\.html$/.test(p.url)) return;
+        var n = String(+p.n), nn = ('0' + n).slice(-2), href = p.url;
+        document.querySelectorAll('#articulos .indice details').forEach(function (d) {
+          var num = d.querySelector('summary .n'), t = d.querySelector('summary .t');
+          if (!num || !t || String(+num.textContent) !== n || t.querySelector('a')) return;
+          var a = document.createElement('a'); a.href = href; a.textContent = t.textContent;
+          t.textContent = ''; t.appendChild(a); d.classList.add('publicado');
+          var cta = d.querySelector(':scope > p .cta');
+          if (cta) { cta.href = href; cta.textContent = 'Leer el Nº ' + nn; }
+          else { var q = document.createElement('p'), b = document.createElement('a'); b.className = 'cta'; b.href = href; b.textContent = 'Leer el Nº ' + nn; q.appendChild(b); d.appendChild(q); }
+        });
+        document.querySelectorAll('#revista .columnas article').forEach(function (art) {
+          var k = art.querySelector('.kicker'), m = k && k.textContent.match(/N[º°o]\s*0*(\d+)/);
+          if (!m || m[1] !== n) return;
+          var viejo = art.querySelector('.pronto, .enlace'), a = document.createElement('a');
+          a.className = 'enlace'; a.href = href; a.textContent = 'Leer el Nº ' + nn + ' →';
+          if (viejo) viejo.replaceWith(a); else art.appendChild(a);
+        });
+      });
+    }).catch(function () {});
+  })();
 
   /* Panel con la lista de las ideas */
   (function () {

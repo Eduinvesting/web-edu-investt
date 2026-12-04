@@ -71,7 +71,7 @@ Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las
 
 **Ojo:** GitHub solo ejecuta las horas programadas y el botón «Run workflow» con la copia del workflow que está en `main`. Hay una copia idéntica en `main` y en la rama de la web: si cambias el workflow, cámbialo en las dos (en `main`, con un PR que acepta Edu). El script vive solo en la rama de la web.
 
-**Lo que no hace:** no añade el enlace al número en la pestaña Artículos de `index.html`. Ese enlace se prepara en `preview-ideas.html` y entra con la ronda que Edu aprueba (apartado 4).
+**Enlace en la pestaña Artículos (desde el 4-dic-2026, fila 5 de automatizaciones):** al publicar `articulos/<slug>.html`, el script lee su número de `<div class="num">Nº 02 · …</div>` y lo anota en `articulos/publicados.json` (`n`, `url`, `fecha`, `titulo`). La web lee esa lista al cargar y convierte en enlace el título de ese número en Artículos (`#articulos .indice`, con el botón «Leer el Nº 02») y en «Lo que vas a leer» (`#revista`, cambia «Sale el lunes…» por «Leer el Nº 02 →»). Así no hace falta regenerar `index.html` cada lunes. Requisitos: la fila del número tiene que existir ya en la pestaña Artículos y en la revista (con el mismo número), y la página debe llevar su `Nº` en `div.num` (la plantilla ya lo hace). Si falta el número, la página se publica igual, pero no se anota. **Ojo:** este código está en `preview-ideas.html` desde el 4-dic y llega a `index.html` con la próxima ronda que Edu apruebe. Hasta entonces, la web publicada no lo usa. Las casillas de «Empieza aquí» y el Historial siguen a mano.
 
 ## 6. Cerrar
 
