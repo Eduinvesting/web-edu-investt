@@ -1160,6 +1160,7 @@
     [].forEach.call(document.querySelectorAll('.interior .sub'), function (sec) { sec.hidden = sec.id !== pestana; });
     [].forEach.call(document.querySelectorAll('[data-pestana]'), function (a) { if (a.dataset.pestana === pestana && !a.dataset.ir) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = titulos[pestana];
+    (window.contar || function (p) { (window.contarCola = window.contarCola || []).push(p); })('/#' + pestana); /* contador de visitas: contador.js */
     if (ir) { var el = document.getElementById(ir); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
     else window.scrollTo({ top: 0, behavior: 'auto' });
     alScroll();
@@ -1556,5 +1557,6 @@
   });
 })();
 </script>
+<script src="/contador.js" data-manual defer></script>
 </body>
 </html>
