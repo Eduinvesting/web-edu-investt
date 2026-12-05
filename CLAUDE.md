@@ -6,7 +6,7 @@ Historial, decisiones, preferencias del usuario y preguntas abiertas (traspaso d
 
 ## Qué es
 
-Landing page de **@eduinvest**, un proyecto independiente de educación financiera de Edu (21 años, graduado en ADE).
+Landing page de **@eduinvest**, un proyecto independiente de educación financiera de Edu (22 años, graduado en ADE).
 El producto principal es la newsletter semanal gratuita **"La Letra Pequeña"** (cada lunes).
 Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Estética: fintech premium (Stripe, Mercury), nunca genérica ni infantil.
 
