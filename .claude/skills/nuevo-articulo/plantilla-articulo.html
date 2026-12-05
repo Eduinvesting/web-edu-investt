@@ -12,6 +12,8 @@
     {{DESCRIPCION}}  1-2 frases de menos de 145 caracteres de qué va. Es lo que se ve en Google y al compartir.
     {{NUM}}          línea de arriba: «Nº 02 · Concepto · 7 min de lectura» (los minutos los usa «te quedan X min»).
     {{META}}         autor y fecha: «Edu · @eduinvest · 18 de enero de 2027».
+    {{FECHA_SALIDA}} lunes de salida, AAAA-MM-DD (p. ej. 2027-01-18). Ese día la tarea «Publicar programados»
+                     quita el «noindex», la añade al sitemap y a articulos/publicados.json (skill, apartado 5 bis).
     {{CUERPO}}       el artículo (h2, p, .article-analogy, .article-databox, .article-pullquote, fuentes, posiciones).
     {{AVISO}}        aviso educativo propio del artículo (obligatorio).
     {{OG_IMAGEN}}    https://eduinvest.es/og.jpg, o una imagen propia de 1200×630 en /articulos/og/ (JPG de menos de 100 KB).
@@ -20,6 +22,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- INDEXAR: mientras Edu no lo apruebe va «noindex, nofollow». Para que Google lo indexe, esta línea pasa a «index, follow» y la dirección se añade a /sitemap.xml. -->
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="fecha-salida" content="{{FECHA_SALIDA}}" />
   <title>{{TITULO}} — La Letra Pequeña</title>
   <meta name="description" content="{{DESCRIPCION}}" />
   <link rel="canonical" href="https://eduinvest.es/articulos/{{SLUG}}.html" />
