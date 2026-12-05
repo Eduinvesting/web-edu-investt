@@ -208,6 +208,7 @@
     footer .marca img { width: 220px; height: auto; margin-bottom: 18px; }
     footer nav a { display: block; color: var(--gris); text-decoration: none; padding: 4px 0; }
     footer nav a:hover { color: var(--tinta); text-decoration: underline; }
+    footer nav + nav { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borde); }
     footer .aviso { font-size: .95rem; color: var(--gris); line-height: 1.55; }
     footer .aviso b { color: var(--tinta); font-weight: 600; }
     footer .copy { margin-top: 32px; font-size: .9rem; color: var(--gris2); }
@@ -669,7 +670,7 @@
   <div class="foto-portada" aria-hidden="true">
     <picture><source srcset="edu.webp" type="image/webp" /><img src="edu.jpg" alt="" width="900" height="1200" fetchpriority="high" /></picture>
   </div>
-  <aside class="ficha-autor"><b>Edu González</b>Escribe La Letra Pequeña. Graduado en ADE, prácticas en banca privada. Lee cuentas anuales y folletos por gusto. @eduinvest en redes.</aside>
+  <aside class="ficha-autor"><b>Edu González</b>Escribe La Letra Pequeña. Graduado en ADE, prácticas en banca privada. Lee cuentas anuales y folletos por gusto. En redes: <a href="https://www.instagram.com/eduinvest.es/" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.linkedin.com/in/eduardo-gonzalez-casals-189938292/" target="_blank" rel="noopener">LinkedIn</a>.</aside>
 </section>
 
 <!-- ============ Qué recibes (pasa página) ============ -->
@@ -1103,11 +1104,15 @@
         <a href="aviso-legal.html">Aviso legal</a>
         <a href="mailto:consultas@eduinvest.es">consultas@eduinvest.es</a>
       </nav>
+      <nav aria-label="Redes sociales">
+        <a href="https://www.instagram.com/eduinvest.es/" target="_blank" rel="noopener">Instagram · @eduinvest.es</a>
+        <a href="https://www.linkedin.com/in/eduardo-gonzalez-casals-189938292/" target="_blank" rel="noopener">LinkedIn · Eduardo González Casals</a>
+      </nav>
     </div>
     <div class="aviso" id="aviso-legal">
       <p>El contenido de esta página web, así como el material distribuido a través de la newsletter "La Letra Pequeña", tiene un carácter exclusivamente educativo, divulgativo e informativo. En ningún caso constituye asesoramiento financiero, legal, fiscal o una recomendación de inversión en activos financieros. Las opiniones expresadas son personales y no representan a ninguna entidad regulada. Invertir conlleva riesgo de pérdida de capital. Consulta siempre a un profesional autorizado antes de tomar decisiones de inversión.</p>
       <p style="margin-top:12px"><b>Conflictos de interés:</b> hice prácticas en banca privada. Si analizo un activo en el que tengo posición, lo indico.</p>
-      <p class="copy">© <span id="year"></span> @eduinvest · Eduardo González Casals</p>
+      <p class="copy">© <span id="year"></span> @eduinvest.es · Eduardo González Casals</p>
       <p class="colofon">Colofón. Compuesta en Source Sans 3, servida desde esta misma web. Sin cookies hasta que abres el formulario de suscripción y sin publicidad. Para saber qué se lee, un contador de visitas anónimo y sin cookies; si tu navegador pide «no rastrear», no te cuenta. Al abrirla ha pesado <b id="peso">poco</b>, menos que una foto hecha con el móvil. Escrita en España.</p>
       <p class="diminuta">Si has llegado a leer esto, ya lees la letra pequeña mejor que casi todo el mundo. Aquí no hay trampa: es gratis, no hay publicidad y te das de baja con un clic. Bienvenido.</p>
     </div>
