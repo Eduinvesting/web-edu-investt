@@ -53,25 +53,39 @@ Mientras no lo apruebe, la página lleva `<meta name="robots" content="noindex, 
 3. **Añádela a `sitemap.xml`** (en la raíz del repo; `robots.txt` ya apunta a él) con un bloque `<url><loc>https://eduinvest.es/articulos/<slug>.html</loc></url>`. Mientras lleve `noindex` **no** se pone en el sitemap.
 4. Opcional: pídela en Google Search Console («Inspección de URL»).
 
-## 5 bis. Dejar un número programado (se publica solo, con el ordenador apagado)
+## 5 bis. Dejar un número listo para el lunes (con el ordenador apagado)
 
-Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las 8:00) y su «Read Online» lleva a `https://eduinvest.es/articulos/<slug>.html`. Esa página tiene que estar en vivo **antes de las 8:00 del lunes**. Para eso existe el workflow `.github/workflows/publicar-programados.yml` (script: `.github/scripts/publicar-programados.sh`).
+Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las 8:00), y su «Read Online» lleva a `https://eduinvest.es/articulos/<slug>.html`. Esa página tiene que estar en vivo **antes de las 8:00 del lunes**.
 
-1. Prepara la página como en los apartados 3 y 6, pero guárdala en **`_programados/AAAA-MM-DD/articulos/<slug>.html`**, donde la fecha es el lunes de salida (hora de Madrid). Si lleva imagen og propia, va en `_programados/AAAA-MM-DD/articulos/og/…`. La ruta bajo la fecha es la ruta final en la web.
-2. Déjala con `<meta name="robots" content="noindex, nofollow" />`: el workflow la cambia a `index, follow` al publicarla y añade su dirección a `sitemap.xml` (**no** la pongas tú en el sitemap).
-3. Verifica la página antes con un servidor local, como siempre. Las carpetas que empiezan por `_` **no se publican** en GitHub Pages: antes de su fecha la dirección da 404, y en `_programados/` tampoco se ve.
-4. Commit y push a la rama de la web (skill `publicar-cambios`). El push de `_programados/` lanza ya una pasada: si la fecha es futura, no hace nada.
-5. Ese día, a las 04:17, 05:17 y 06:17 UTC (5:17, 6:17 y 7:17 en Madrid en invierno; una hora más tarde en verano), la primera pasada que llegue el workflow mueve la página a su sitio, hace commit como `github-actions[bot]`, lo sube a la rama y espera hasta comprobar con `curl` que responde 200 sin `noindex`. Ese push con `GITHUB_TOKEN` **sí** lanza la reconstrucción de GitHub Pages (comprobado el 3-dic-2026: commit `037fd48` → «pages build and deployment»).
-6. En Beehiiv, «Custom Read Online URL» = `https://eduinvest.es/articulos/<slug>.html` (guía `guia-programar-envio.md` en la carpeta de trabajo).
-7. Haz `git pull` antes de seguir trabajando: el bot habrá subido un commit.
+**Desde el 5-dic-2026 la página se sube antes, ya en su sitio** (decisión de Edu, plan B de la fase 6). Los horarios de GitHub Actions no son fiables en este repo: el 4-dic «Publicar programados» salió unas 9 h tarde y el 5-dic no salió. Por eso la hora de las 8:00 ya no depende de ninguna tarea programada:
 
-**Plan B (antes de cada lunes):** comprueba en https://github.com/Eduinvesting/web-edu-investt/actions/workflows/publicar-programados.yml que el workflow no está desactivado (GitHub desactiva las tareas programadas de un repo público tras 60 días sin actividad; si sale el aviso, se reactiva con un botón). Si un lunes a las 7:30 la página no está en vivo, Edu abre ese enlace desde el móvil y pulsa «Run workflow» (rama `main`): una pasada saltada no manda correo de error.
+1. Prepara la página como en los apartados 3 y 6, en su ruta final **`articulos/<slug>.html`**, con:
+   - `<meta name="robots" content="noindex, nofollow" />` (ya viene en la plantilla);
+   - `<meta name="fecha-salida" content="AAAA-MM-DD" />` con el lunes de salida (placeholder `{{FECHA_SALIDA}}` de la plantilla);
+   - su número en `<div class="num">Nº 02 · …</div>`.
+2. Verifica la página con un servidor local, como siempre.
+3. **El viernes o el domingo antes**: commit y push a la rama de la web (skill `publicar-cambios`). En 1-2 min está en vivo, pero sin anunciar: no está en el sitemap ni enlazada en la web, y lleva `noindex`. Comprueba con `curl` que da 200.
+4. En Beehiiv, «Custom Read Online URL» = `https://eduinvest.es/articulos/<slug>.html` (guía `guia-programar-envio.md` en la carpeta de trabajo).
+5. **El lunes, sin prisa**, `.github/scripts/publicar-programados.sh` (modo A, «ya publicada, solo indexar») cambia `noindex` por `index, follow`, la añade a `sitemap.xml` y la anota en `articulos/publicados.json`. Lo lanzan:
+   - la tarea de GitHub «Publicar programados» (04:17, 05:17 y 06:17 UTC; puede llegar horas tarde, no pasa nada);
+   - **el respaldo: tarea de Claude en la nube «EduInvest · respaldo de los lunes»**, `trig_01F3ePenTiQvtrTVrqknUQHe` (https://claude.ai/code/routines/trig_01F3ePenTiQvtrTVrqknUQHe). Cada lunes a las 05:30 UTC (6:30 en Madrid en invierno, 7:30 en verano) comprueba que la página de ese día da 200. Si queda algo pendiente, ejecuta el script y hace push a la rama de la web. Avisa a Edu en el móvil: ✅ si todo está bien, ⚠️ si falla algo. Desde el 11-ene-2027 también avisa si un lunes no encuentra ninguna página con la fecha de ese día.
+6. Haz `git pull` antes de seguir trabajando: el bot o el respaldo habrán subido un commit.
 
-**Reglas del script:** solo publica carpetas con nombre `AAAA-MM-DD` y fecha de hoy o anterior; nunca sobrescribe un archivo que ya exista (si pasa, falla y GitHub avisa por correo); se puede lanzar a mano en GitHub → Actions → «Publicar programados» → «Run workflow».
+**Ensayo sin esperar al lunes:** `HOY=2027-01-11 bash .github/scripts/publicar-programados.sh` en una copia del repo (en macOS hace falta sed de GNU) muestra qué indexaría ese día. Para probar el respaldo de verdad: sube una página de prueba con `fecha-salida` de hoy y lanza la tarea con «Run now» en su página de claude.ai (o `RemoteTrigger run`). Después retira la página de prueba y sus líneas de `sitemap.xml` y `publicados.json` (ensayo hecho el 5-dic-2026; ver ESTADO.md).
 
-**Ojo:** GitHub solo ejecuta las horas programadas y el botón «Run workflow» con la copia del workflow que está en `main`. Hay una copia idéntica en `main` y en la rama de la web: si cambias el workflow, cámbialo en las dos (en `main`, con un PR que acepta Edu). El script vive solo en la rama de la web.
+**Nº 1 (el oro, 11-ene-2027):** `articulos/oro-activo-refugio.html` ya existe (versión de ejemplo, `noindex`), y la web y otros enlaces ya apuntan a esa dirección. Se mantiene la dirección y se actualiza **en su sitio**, no por `_programados`, que nunca sobrescribe:
+1. Cuando el texto de Edu esté revisado (hacia el 27-dic), Claude prepara la nueva versión en ese mismo archivo y se la enseña a Edu en una copia local, con la diferencia frente a la de ejemplo.
+2. Con su sí, se sube el viernes 8-ene o el domingo 10-ene, con `noindex` y `<meta name="fecha-salida" content="2027-01-11" />`. La versión de ejemplo queda en el historial de git (anota su commit en ESTADO.md antes de cambiarla).
+3. Mientras tanto, los botones «de ejemplo» de la web llevan ya al texto final; el lunes, `publicados.json` los cambia a «Leer el Nº 01».
+4. **No pongas `fecha-salida` a la versión de ejemplo**: el 11-ene se indexaría el ejemplo si el texto de Edu no hubiera llegado.
 
-**Enlace en la pestaña Artículos (desde el 4-dic-2026, fila 5 de automatizaciones):** al publicar `articulos/<slug>.html`, el script lee su número de `<div class="num">Nº 02 · …</div>` y lo anota en `articulos/publicados.json` (`n`, `url`, `fecha`, `titulo`). La web lee esa lista al cargar y convierte en enlace el título de ese número en Artículos (`#articulos .indice`, con el botón «Leer el Nº 02») y en «Lo que vas a leer» (`#revista`, cambia «Sale el lunes…» por «Leer el Nº 02 →»). Así no hace falta regenerar `index.html` cada lunes. Requisitos: la fila del número tiene que existir ya en la pestaña Artículos y en la revista (con el mismo número), y la página debe llevar su `Nº` en `div.num` (la plantilla ya lo hace). Si falta el número, la página se publica igual, pero no se anota. **Ojo:** este código está en `preview-ideas.html` desde el 4-dic y llega a `index.html` con la próxima ronda que Edu apruebe. Hasta entonces, la web publicada no lo usa. Las casillas de «Empieza aquí» y el Historial siguen a mano.
+**Modo B (antiguo), carpeta de programados:** `_programados/AAAA-MM-DD/<ruta final>`. El script lo mueve a su sitio ese día y nunca sobrescribe. Sigue funcionando, pero depende de que la tarea corra antes de las 8:00, así que **ya no se usa para los números**.
+
+**Plan B de Edu:** si un lunes a las 7:30 algo falla, abre https://github.com/Eduinvesting/web-edu-investt/actions/workflows/publicar-programados.yml desde el móvil y pulsa «Run workflow» (rama `main`). Antes de cada lunes, comprueba ahí que el workflow no esté desactivado; GitHub desactiva las tareas programadas tras 60 días sin actividad.
+
+**Ojo:** GitHub solo ejecuta las horas programadas y el botón «Run workflow» con la copia del workflow que está en `main`. Hay una copia idéntica en `main` y en la rama de la web: si cambias el workflow, cámbialo en las dos (en `main`, con una PR que acepta Edu). El script vive solo en la rama de la web, así que cambiarlo no necesita PR.
+
+**Enlace en la pestaña Artículos (desde el 4-dic-2026, fila 5 de automatizaciones):** al indexar o publicar `articulos/<slug>.html`, el script lee su número de `<div class="num">Nº 02 · …</div>` y lo anota en `articulos/publicados.json` (`n`, `url`, `fecha`, `titulo`). La web lee esa lista al cargar y convierte en enlace el título de ese número en Artículos (`#articulos .indice`, con el botón «Leer el Nº 02») y en «Lo que vas a leer» (`#revista`, cambia «Sale el lunes…» por «Leer el Nº 02 →»). Así no hace falta regenerar `index.html` cada lunes. Requisitos: la fila del número tiene que existir ya en la pestaña Artículos y en la revista (con el mismo número), y la página debe llevar su `Nº` en `div.num` (la plantilla ya lo hace). Si falta el número, la página se publica igual, pero no se anota. **Ojo:** este código está en `preview-ideas.html` desde el 4-dic y llega a `index.html` con la próxima ronda que Edu apruebe. Hasta entonces, la web publicada no lo usa. Las casillas de «Empieza aquí» y el Historial siguen a mano.
 
 ## 6. Cerrar
 
