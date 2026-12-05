@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Prueba · 13 ideas nuevas — La Letra Pequeña</title>
   <meta name="description" content="La letra pequeña del dinero, leída con calma. Cada lunes, una página que casi nadie lee: unas cuentas, un fondo, un bono. Qué dice, qué significa y qué cambia." />
-  <meta property="og:title" content="La Letra Pequeña — @eduinvest" />
+  <meta property="og:title" content="La Letra Pequeña — EduInvest" />
   <meta property="og:description" content="La letra pequeña del dinero, leída con calma. Cada lunes, con fuentes y sin recomendaciones." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://eduinvest.es/og.jpg" />
@@ -19,7 +19,7 @@
   <link rel="preload" href="edu.webp" as="image" type="image/webp" />
   <style>
     /* ============================================================
-       @eduinvest · «Papel y tinta» · ver .claude/skills/estilo-eduinvest
+       EduInvest · «Papel y tinta» · ver .claude/skills/estilo-eduinvest
     ============================================================ */
     @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
@@ -1154,7 +1154,7 @@
 
   /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
   var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
-  var titulos = { inicio: 'La Letra Pequeña — @eduinvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
+  var titulos = { inicio: 'La Letra Pequeña — EduInvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
   function mostrar(pestana, ir) {
     if (!reduce && document.startViewTransition && document.readyState === 'complete') { var vt = document.startViewTransition(function () { mostrarYa(pestana, ir); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return; }
     mostrarYa(pestana, ir);
