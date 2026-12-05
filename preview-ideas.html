@@ -354,9 +354,6 @@
     .calc .leyenda-barra { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
     .calc .leyenda-barra i { flex: none; width: 22px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
     .calc .nota { font-size: .95rem; color: var(--gris2); margin-top: 18px; }
-    /* Línea tranquila para suscribirse, a mitad de Inicio */
-    .linea-suscribir { margin: 56px 0 0; padding-top: 22px; border-top: 1px solid var(--borde); font-size: 1.15rem; color: var(--gris); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-    .linea-suscribir a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; min-height: 48px; display: inline-flex; align-items: center; }
 
     /* 6 · Papel rasgado */
     .rasgo-sombra { position: relative; z-index: 3; height: 26px; margin-bottom: -26px; filter: drop-shadow(0 3px 2px rgba(28,34,48,.10)); pointer-events: none; scroll-margin-top: 160px; }
@@ -529,7 +526,10 @@
     .comparador .asa::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; width: 48px; height: 48px; margin: -24px 0 0 -25px; display: grid; place-items: center; border-radius: 50%; background: #FFE600; color: var(--tinta); font-weight: 800; letter-spacing: .1em; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
     .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
     .comparador:focus-within .asa::after { outline: 2px solid var(--boli); outline-offset: 3px; }
-    .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); }
+    .comparar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; max-width: 880px; margin-top: 18px; }
+    .comparar-pie p { margin: 0; color: var(--gris); }
+    .comparar-pie p b { color: var(--tinta); }
+    .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); max-width: 880px; }
 
     /* R1 · Encuentra la frase que lo cambia todo */
     .trampa { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); padding: 110px var(--margen) 100px; }
@@ -600,7 +600,6 @@
     @media (max-width: 1180px) { .indice .al-margen { display: none; } }
     @media (max-width: 1240px) { .nav .marca small { display: none; } .nav ul { gap: 2px; } .nav ul a { padding: 8px 9px; white-space: nowrap; } .nav ul .cta { padding: 0 12px; margin-left: 4px; } }
     @media (max-width: 1060px) and (min-width: 901px) { .nav ul a { font-size: .95rem; padding: 8px 7px; } }
-    @media (min-width: 600px) and (max-width: 900px) { body:not(.portada-b) .foto-portada { height: 34vh; } }
     @media (max-width: 900px) {
       body { font-size: 16px; }
       .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); border-bottom: 1px solid var(--borde); flex-direction: column; align-items: stretch; padding: 8px var(--margen) 16px; gap: 2px; }
@@ -614,32 +613,26 @@
       .nav ul li:last-child { display: none; } /* en el móvil ya está arriba, a la vista */
       .nav .marca img { height: 28px; }
       .nav .marca small { display: none; }
-      /* Portada en el móvil: la foto, el titular y el botón caben en la primera pantalla */
-      .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 68px 0 48px; overflow: visible; }
-      .foto-portada { position: relative; top: auto; right: auto; width: 100%; height: clamp(120px, 19vh, 180px); order: 0; overflow: hidden; }
-      .foto-portada picture { display: block; height: 100%; }
-      .foto-portada img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
-      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 36%); }
-      .portada .texto { padding: 16px var(--margen) 0; max-width: none; order: 1; display: flex; flex-direction: column; align-items: flex-start; }
-      .portada .cabecera-num, .portada .datos { align-self: stretch; }
-      .portada .p { order: 1; margin-top: 24px; } /* el botón sube: el párrafo va detrás */
-      .portada .datos { order: 2; }
-      .ficha-autor { position: relative; right: auto; bottom: auto; width: auto; margin: 32px var(--margen) 0; order: 2; }
-      .portada .cabecera-num { margin-bottom: 14px; font-size: .72rem; letter-spacing: .1em; gap: 2px 10px; }
-      .portada .cabecera-num span + span::before { margin-right: 10px; }
-      .portada .antes { margin-bottom: 16px; padding-bottom: 8px; }
+      /* Portada en el móvil: foto de carné sujeta con un clip, titular y botón en la primera pantalla.
+         El texto y la foto comparten rejilla: la cabecera y el lema van a la izquierda de la foto; el titular, debajo. */
+      .portada { position: relative; min-height: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: min-content 1fr; column-gap: 18px; align-content: start; align-items: start; padding: 92px var(--margen) 48px; overflow: visible; }
+      .portada .texto { display: contents; }
+      .portada .texto > * { grid-column: 1 / -1; }
+      .portada .cabecera-num { grid-column: 1; grid-row: 1; align-self: start; flex-direction: column; margin-bottom: 14px; font-size: .72rem; letter-spacing: .1em; gap: 3px; }
+      .portada .cabecera-num span + span::before { content: none; } /* en columna, una línea por dato y sin puntos */
+      .portada .antes { grid-column: 1; grid-row: 2; justify-self: start; align-self: start; margin-bottom: 18px; padding-bottom: 8px; }
+      .foto-portada { grid-column: 2; grid-row: 1 / span 2; position: relative; top: auto; right: auto; z-index: 3; width: clamp(118px, 36vw, 230px); height: auto; aspect-ratio: 3 / 4; margin: 0 4px 22px 0; padding: 6px; background: var(--hoja); border: 1px solid var(--borde); box-shadow: 0 8px 20px rgba(28,34,48,.18); transform: rotate(2.5deg); }
+      .foto-portada picture { display: block; position: relative; height: 100%; overflow: hidden; }
+      .foto-portada img { position: absolute; left: -64%; top: -40%; width: 200%; max-width: none; height: auto; }
+      .foto-portada::after { content: none; }
+      .foto-portada::before { content: ""; position: absolute; left: 16px; top: -22px; z-index: 2; width: 22px; height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42'%3E%3Cpath d='M4 30V8a5 5 0 0 1 10 0v27a3.5 3.5 0 0 1-7 0V12' fill='none' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
       .portada h1 { font-size: clamp(2rem, 9.2vw, 2.8rem); max-width: none; }
       .portada .que { margin-top: 12px; }
       .portada .lead { margin-top: 14px; }
       .portada .acciones { margin-top: 20px; }
-      /* Muestra B: foto de carné sujeta con un clip */
-      .portada-b .foto-portada { position: absolute; top: 84px; right: var(--margen); z-index: 3; width: 88px; height: 112px; padding: 5px; overflow: visible; background: var(--hoja); border: 1px solid var(--borde); box-shadow: 0 6px 16px rgba(28,34,48,.18); transform: rotate(2.5deg); }
-      .portada-b .foto-portada picture { position: relative; overflow: hidden; }
-      .portada-b .foto-portada img { position: absolute; left: -73px; top: -62px; width: 187px; max-width: none; height: auto; object-fit: fill; }
-      .portada-b .foto-portada::after { content: none; }
-      .portada-b .foto-portada::before { content: ""; position: absolute; left: 12px; top: -17px; z-index: 2; width: 18px; height: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42'%3E%3Cpath d='M4 30V8a5 5 0 0 1 10 0v27a3.5 3.5 0 0 1-7 0V12' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
-      .portada-b .portada .texto { padding-top: 18px; }
-      .portada-b .portada .cabecera-num, .portada-b .portada .antes { max-width: calc(100% - 108px); }
+      .portada .p { order: 1; margin-top: 24px; } /* el botón sube: el párrafo va detrás */
+      .portada .datos { order: 2; }
+      .ficha-autor { grid-column: 1 / -1; order: 3; position: relative; right: auto; bottom: auto; width: auto; margin: 32px 0 0; }
       .datos { gap: 22px 28px; }
       .recibes { padding: 72px var(--margen) 80px; min-height: 0; border-radius: 0; box-shadow: none; }
       .recibes .titulo { margin-bottom: 32px; }
@@ -726,14 +719,9 @@
 <div class="glosa" id="glosa" role="tooltip" hidden><b></b><span></span></div>
 <aside class="panel-ideas" aria-label="Ideas de esta página de prueba">
   <div class="lista-ideas" id="ideas-lista" hidden>
-    <h3>Portada en el móvil: elige</h3>
-    <ol>
-      <li><button type="button" data-portada="a"><i>A</i>Tira de foto arriba</button></li>
-      <li><button type="button" data-portada="b"><i>B</i>Foto de carné con clip</button></li>
-    </ol>
     <h3>Ronda del 5 de diciembre</h3>
     <ol>
-      <li><span class="sin-enlace"><i>1</i>«Suscribirme» arriba, en el móvil</span></li>
+      <li><span class="sin-enlace"><i>1</i>Móvil: «Suscribirme» arriba y foto con clip</span></li>
       <li><a href="#calculadora" data-pestana="inicio" data-ir="calculadora"><i>2</i>La calculadora dibuja</a></li>
       <li><a href="#lupa" data-pestana="inicio" data-ir="lupa"><i>3</i>La lupa se presenta sola</a></li>
       <li><span class="sin-enlace"><i>4</i>Rotulador con trazo de verdad</span></li>
@@ -742,7 +730,7 @@
       <li><a href="#reglas" data-pestana="sobre-mi" data-ir="reglas"><i>7</i>Mis reglas</a></li>
       <li><a href="#anatomia" data-pestana="empieza" data-ir="anatomia"><i>8</i>Anatomía de un documento</a></li>
       <li><a href="bienvenida.html"><i>9</i>Página de bienvenida</a></li>
-      <li><span class="sin-enlace"><i>10</i>Línea para suscribirse a mitad de Inicio</span></li>
+      <li><a href="#comparar" data-pestana="inicio" data-ir="comparar"><i>10</i>Lo grande y lo pequeño: seis anuncios</a></li>
     </ol>
     <h3>Para jugar</h3>
     <ol>
@@ -946,7 +934,7 @@
 <section class="comparar" id="comparar" aria-labelledby="comparar-titulo">
   <div class="cuerpo">
     <h2 class="titulo" id="comparar-titulo">Lo que se lee en grande, y lo que dice en pequeño.</h2>
-    <p class="intro">Un anuncio inventado, de los que se ven a diario. Arrastra la raya amarilla hacia la derecha y lee lo mismo con la letra pequeña a tamaño normal.</p>
+    <p class="intro">Seis anuncios inventados, de los que se ven a diario. Arrastra la raya amarilla hacia la derecha y lee lo mismo con la letra pequeña a tamaño normal.</p>
     <div class="comparador" id="comparador">
       <div class="capa anuncio" aria-hidden="true">
         <span class="eti">Cuenta remunerada</span>
@@ -963,7 +951,8 @@
       <div class="asa" aria-hidden="true"></div>
       <input type="range" min="0" max="100" value="6" step="1" id="comparador-rango" aria-label="Cuánta letra pequeña se ve: arrastra hacia la derecha para leer más" />
     </div>
-    <p class="pista-uso">Ejemplo ilustrativo inventado: no es la oferta de ninguna entidad. Nada de esto es ilegal ni está escondido; está escrito. Solo hay que leerlo.</p>
+    <div class="comparar-pie"><button type="button" class="cta secundario" id="otro-anuncio">Otro anuncio</button><p id="anuncio-cual" aria-live="polite"></p></div>
+    <p class="pista-uso">Ejemplos ilustrativos inventados, con cifras de ejemplo: no son la oferta de ninguna entidad. Nada de esto es ilegal ni está escondido; está escrito. Solo hay que leerlo.</p>
   </div>
 </section>
 
@@ -1007,7 +996,6 @@
         <p class="nota">Supuestos de ejemplo que eliges tú: la misma rentabilidad todos los años, sin impuestos ni inflación. Sirve para ver el efecto de la comisión; no es una previsión ni una recomendación.</p>
       </div>
     </div>
-    <p class="linea-suscribir">Cada lunes, una cuenta como esta, explicada paso a paso. <a href="#suscribirme" data-pestana="suscribirme">Suscribirme</a></p>
   </div>
 </section>
 
@@ -1020,7 +1008,6 @@
       <div class="contrato" id="contrato" aria-live="polite"></div>
       <div class="veredicto" id="veredicto"></div>
     </div>
-    <p class="linea-suscribir">Cada lunes, una página de letra pequeña leída así, con calma. <a href="#suscribirme" data-pestana="suscribirme">Suscribirme</a></p>
   </div>
 </section>
 
@@ -1750,6 +1737,44 @@
     var c = document.getElementById('comparador'), r = document.getElementById('comparador-rango'); if (!c) return;
     function poner() { c.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', poner); poner();
+    /* Más anuncios de ejemplo (inventados; cifras ilustrativas). Para añadir uno, se copia una línea.
+       eti: tipo de producto · grande: el titular · sub: la frase de debajo · nota: el asterisco · letra: lo que dice en pequeño, [palabra subrayada, explicación] */
+    var anuncios = [
+      { eti: 'Cuenta remunerada', grande: 'Hasta un 5 % de rentabilidad*', sub: 'Sin comisiones. Tu dinero, disponible cuando quieras.', nota: '*Consulta condiciones.', letra: [
+        ['«Hasta un 5 %»', 'es el máximo: 5 % TAE solo los tres primeros meses y hasta 5.000 €. Después, 0,10 %.'],
+        ['«Sin comisiones»', 'si domicilias ingresos de al menos 1.000 € al mes. Si no, 4 € al mes.'],
+        ['«Disponible»', 'con 30 días de preaviso. Si sacas el dinero antes, pierdes los intereses del periodo.']] },
+      { eti: 'Préstamo personal', grande: 'Tu préstamo desde el 4,99 % TIN*', sub: 'Sin papeleos. Respuesta en 24 horas.', nota: '*Sujeto a aprobación.', letra: [
+        ['«Desde»', 'es el tipo más bajo posible: solo para 30.000 € o más, a 5 años. Para 6.000 €, 8,95 % TIN.'],
+        ['«TIN»', 'no es el coste total. Con la comisión de apertura del 1,5 %, la TAE de ese préstamo es del 5,8 %.'],
+        ['«Sin papeleos»', 'pero con nómina domiciliada y seguro de vida. Sin ellos, el tipo sube un punto.']] },
+      { eti: 'Hipoteca a tipo fijo', grande: 'Hipoteca fija al 2,35 % TIN*', sub: 'La misma cuota todos los meses.', nota: '*Tipo bonificado.', letra: [
+        ['«2,35 %»', 'es el tipo con todas las bonificaciones. Sin ellas, 3,35 % TIN.'],
+        ['«Bonificado»', 'significa contratar además nómina, seguro de hogar, seguro de vida y tarjeta con un gasto mínimo.'],
+        ['«La misma cuota»', 'mientras cumplas las condiciones. Se revisan cada año; si falta una, el tipo sube.']] },
+      { eti: 'Fondo de inversión', grande: 'Un 12 % de rentabilidad el último año*', sub: 'Gestión profesional para tus ahorros.', nota: '*Rentabilidades pasadas no garantizan rentabilidades futuras.', letra: [
+        ['«El último año»', 'fue un año concreto. En los últimos cinco, la media fue del 2,1 % al año.'],
+        ['«Rentabilidades pasadas»', 'no dicen nada del año que viene: el asterisco es la frase más importante del anuncio.'],
+        ['«Gestión profesional»', 'cuesta un 1,90 % al año en gastos corrientes, se gane o se pierda.']] },
+      { eti: 'Tarjeta de crédito', grande: 'Paga solo 30 € al mes*', sub: 'Compra hoy y paga poco a poco.', nota: '*Modalidad de pago aplazado.', letra: [
+        ['«Solo 30 € al mes»', 'es una cuota fija sobre una deuda que genera intereses al 21,9 % TAE.'],
+        ['«Poco a poco»', 'con 1.500 € de deuda y 30 € al mes, tardarías unos 9 años en devolverla.'],
+        ['«Pago aplazado»', 'en ese tiempo pagarías unos 1.740 € de intereses: más que lo que debías.']] },
+      { eti: 'Plan de pensiones', grande: 'Un 4 % extra por traer tu plan*', sub: 'Te lo ingresamos en tu cuenta.', nota: '*Promoción con compromiso de permanencia.', letra: [
+        ['«Un 4 % extra»', 'con un máximo de 4.000 €, sea cual sea el importe que traigas.'],
+        ['«Permanencia»', 'de 6 años. Si traspasas el plan antes, devuelves la parte proporcional.'],
+        ['«Tu plan»', 'cobra una comisión de gestión del 1,50 % al año. En 6 años, eso pesa más que el 4 %.']] }
+    ];
+    var boton = document.getElementById('otro-anuncio'), cual = document.getElementById('anuncio-cual'), n = 0;
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ (%|€)/g, '&nbsp;$1'); }
+    function anuncio(i) {
+      n = (i + anuncios.length) % anuncios.length; var a = anuncios[n];
+      c.querySelector('.anuncio').innerHTML = '<span class="eti">' + esc(a.eti) + '</span><b>' + esc(a.grande) + '</b><span>' + esc(a.sub) + '</span><small>' + esc(a.nota) + '</small>';
+      c.querySelector('.letra').innerHTML = '<span class="eti">La misma oferta, en letra pequeña</span>' + a.letra.map(function (l) { return '<p><i>' + esc(l[0]) + '</i> ' + esc(l[1]) + '</p>'; }).join('');
+      cual.innerHTML = 'Anuncio ' + (n + 1) + ' de ' + anuncios.length + ' · <b>' + esc(a.eti) + '</b>';
+      r.value = 6; poner();
+    }
+    if (boton) { boton.addEventListener('click', function () { anuncio(n + 1); }); anuncio(0); }
   })();
 
   /* R1 · Encuentra la frase que lo cambia todo: tres contratos de ejemplo */
@@ -1858,10 +1883,6 @@
     var b = document.getElementById('ideas-btn'), l = document.getElementById('ideas-lista'); if (!b) return;
     b.addEventListener('click', function () { var abrir = l.hidden; l.hidden = !abrir; b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
     l.addEventListener('click', function (e) { if (e.target.closest('a, button')) { l.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
-    /* Las dos muestras de la portada del móvil: botones A y B, o la dirección con ?portada=b */
-    function muestra(m) { document.body.classList.toggle('portada-b', m === 'b'); }
-    muestra(/[?&]portada=b/.test(location.search) ? 'b' : 'a');
-    [].forEach.call(l.querySelectorAll('[data-portada]'), function (bt) { bt.addEventListener('click', function () { muestra(bt.dataset.portada); mostrar('inicio'); }); });
   })();
 
   alScroll();
