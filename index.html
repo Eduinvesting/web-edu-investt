@@ -585,9 +585,58 @@
       .contrato .sello { animation: none; } .clausula { transition: none; }
     }
 
+    /* ---------- Juegos (idea de Edu, 5-dic): el de la semana va con el número del lunes ---------- */
+    .juegos .semana { max-width: 760px; }
+    .semana-cab { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 18px; margin-bottom: 8px; }
+    .semana-cab .kicker { margin: 0; }
+    .semana-cab a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; min-height: 48px; display: inline-flex; align-items: center; }
+    .tarjeta { position: relative; scroll-margin-top: 88px; background: var(--hoja); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 24px 30px 26px; }
+    .tarjeta .cab { display: flex; justify-content: space-between; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding: 6px 0; margin-bottom: 20px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+    .marcas { display: inline-flex; align-items: center; gap: 4px; }
+    .marcas i { width: 11px; height: 11px; border: 1.5px solid var(--gris2); border-radius: 2px; }
+    .marcas i:first-of-type { margin-left: 6px; }
+    .marcas i.ahora { border-color: var(--tinta); border-width: 2px; }
+    .marcas i.si { background: #1E6B3A; border-color: #1E6B3A; }
+    .marcas i.no { background: #B42318; border-color: #B42318; }
+    .tarjeta .q { font-size: clamp(1.3rem, 2.6vw, 1.6rem); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--tinta); margin: 0 0 20px; max-width: 36ch; text-wrap: balance; outline: none; }
+    .tarjeta .ops { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .tarjeta .ops button { width: 100%; min-height: 54px; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; text-align: left; font: inherit; font-size: 1.1rem; color: var(--tinta); background: var(--papel); border: 1px solid var(--borde); border-radius: 3px; padding: 10px 16px; cursor: pointer; transition: border-color .2s, background-color .2s, opacity .3s; }
+    .tarjeta .ops button:hover:not(:disabled) { border-color: var(--tinta); background: var(--hoja); }
+    .tarjeta .ops button:disabled { cursor: default; color: var(--tinta); }
+    .tarjeta .ops i { font-style: normal; font-weight: 700; color: var(--boli); }
+    .tarjeta .ops .bien { background: var(--hoja); border-color: var(--tinta); }
+    .tarjeta .ops .bien span { font-weight: 700; background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 62%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
+    .tarjeta .ops .mal span { color: var(--gris2); background: linear-gradient(#B42318, #B42318) no-repeat 0 58% / 100% 2px; }
+    .tarjeta .ops .apagada { opacity: .5; }
+    .tarjeta .despues { margin-top: 22px; }
+    .tarjeta .r { position: relative; margin: 0; padding: 16px 18px 14px; background: #FFFDF5; border: 1px solid #ECE5CF; color: var(--boli); font-style: italic; font-size: 1.07rem; line-height: 1.45; }
+    .tarjeta .r .sello { float: right; margin: -2px 0 8px 14px; font-style: normal; background: #FFFDF5; animation: estampa .35s cubic-bezier(.2,1.6,.4,1) both; }
+    .tarjeta .r .fuente { display: block; clear: both; margin-top: 8px; font-style: normal; font-size: .9rem; color: var(--gris2); }
+    .tarjeta .r a { color: inherit; }
+    .tarjeta .sig { margin-top: 18px; }
+    .tarjeta .final { text-align: left; }
+    .tarjeta .total { margin: 4px 0 6px; font-size: clamp(2.8rem, 8vw, 4.2rem); font-weight: 700; line-height: 1; letter-spacing: -.02em; outline: none; }
+    .tarjeta .frase-final { margin: 14px 0 0; font-size: 1.2rem; color: var(--boli); font-weight: 600; max-width: 34ch; }
+    .tarjeta .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .juegos .pie-juego { margin: 12px 0 0; font-size: .9rem; font-style: italic; color: var(--gris2); }
+    .anteriores { margin-top: 28px; }
+    .anteriores h3 { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); margin: 0 0 4px; }
+    .anteriores ul { list-style: none; margin: 0; padding: 0; }
+    .cab-juegos { margin: 80px 0 0; padding-top: 44px; border-top: 1px solid var(--tinta); font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; }
+    .cab-juegos + p { color: var(--gris); font-size: 1.1rem; margin: 10px 0 0; max-width: 52ch; }
+    .siempre { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .siempre a { display: flex; flex-direction: column; height: 100%; background: var(--hoja); border: 1px solid var(--borde); padding: 18px 20px 16px; color: var(--tinta); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .siempre a:hover { border-color: var(--tinta); transform: translateY(-2px); box-shadow: var(--sombra-hoja); }
+    .siempre b { font-size: 1.15rem; margin-bottom: 4px; }
+    .siempre span { color: var(--gris); font-size: 1rem; line-height: 1.4; }
+    .siempre small { margin-top: auto; padding-top: 12px; font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--boli); }
+    @media (max-width: 900px) { .tarjeta { padding: 18px 18px 22px; } .tarjeta .r .sello { float: none; display: table; margin: 0 0 10px; } .tarjeta .ops button { font-size: 1.04rem; padding: 10px 12px; } .cab-juegos { margin-top: 64px; } }
+    @media (prefers-reduced-motion: reduce) { .tarjeta .r .sello { animation: none; } .tarjeta .ops button, .siempre a { transition: none; } .siempre a:hover { transform: none; } }
+
     @media (max-width: 1180px) { .indice .al-margen { display: none; } }
-    @media (max-width: 1240px) { .nav .marca small { display: none; } .nav ul { gap: 2px; } .nav ul a { padding: 8px 9px; white-space: nowrap; } .nav ul .cta { padding: 0 12px; margin-left: 4px; } }
-    @media (max-width: 1060px) and (min-width: 901px) { .nav ul a { font-size: .95rem; padding: 8px 7px; } }
+    @media (max-width: 1420px) { .nav .marca small { display: none; } .nav .marca { flex-shrink: 0; } .nav ul { gap: 2px; } .nav ul a { padding: 8px 9px; white-space: nowrap; } .nav ul .cta { padding: 0 12px; margin-left: 4px; } }
+    @media (max-width: 1060px) and (min-width: 901px) { .nav ul a { font-size: .93rem; padding: 8px 6px; } .nav ul .cta { padding: 0 10px; } .nav .marca img { height: 28px; } }
+    @media (max-width: 1160px) and (min-width: 901px) { .nav ul .si-cabe { display: none; } } /* con «Juegos» no cabía: el logo se encogía; «Qué recibes» sigue en la portada y en el menú del móvil */
     @media (max-width: 900px) {
       body { font-size: 16px; }
       .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); border-bottom: 1px solid var(--borde); flex-direction: column; align-items: stretch; padding: 8px var(--margen) 16px; gap: 2px; }
@@ -701,9 +750,10 @@
   <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
   <ul id="navlinks" role="list">
     <li><a href="#inicio" data-pestana="inicio" aria-current="page">Inicio</a></li>
-    <li><a href="#recibes" data-pestana="inicio" data-ir="recibes">Qué recibes</a></li>
+    <li class="si-cabe"><a href="#recibes" data-pestana="inicio" data-ir="recibes">Qué recibes</a></li>
     <li><a href="#articulos" data-pestana="articulos">Artículos</a></li>
     <li><a href="#empieza" data-pestana="empieza">Empieza aquí</a></li>
+    <li><a href="#juegos" data-pestana="juegos">Juegos</a></li>
     <li><a href="#historial" data-pestana="historial">Historial</a></li>
     <li><a href="#sobre-mi" data-pestana="sobre-mi">Sobre mí</a></li>
     <li><a class="cta contacto" href="mailto:consultas@eduinvest.es">Contacta conmigo</a></li>
@@ -1124,6 +1174,65 @@
     </div>
   </section>
 
+  <!-- ============ Juegos (idea de Edu, 5-dic) ============ -->
+  <section class="juegos sub" id="juegos" hidden>
+    <div class="cuerpo">
+      <h2 class="titulo">Juegos: dos minutos para entrenar el ojo.</h2>
+      <p class="intro">Cada lunes, un juego nuevo sobre el tema del número de esa semana. Debajo, los de siempre, que también se renuevan.</p>
+
+      <div class="semana">
+        <div class="semana-cab"><p class="kicker" id="semana-cual">El juego de la semana</p><a id="semana-num" href="articulos/oro-activo-refugio.html"></a></div>
+        <div class="tarjeta" id="tarjeta" aria-live="polite"></div>
+        <p class="pie-juego">Cifras reales, cada una con su fuente al responder.</p>
+        <div class="anteriores" id="anteriores" hidden>
+          <h3>Juegos de otras semanas</h3>
+          <ul id="anteriores-lista"></ul>
+        </div>
+      </div>
+
+      <h3 class="cab-juegos">Los de siempre.</h3>
+      <p>Están repartidos por la web. Con ejemplos inventados, para practicar sin riesgo.</p>
+      <ul class="siempre">
+        <li><a href="#lupa" data-pestana="inicio" data-ir="lupa"><b>La lupa</b><span>Pasa la lupa por un documento y busca la frase que lo cambia todo.</span><small>Cambia cada lunes</small></a></li>
+        <li><a href="#comparar" data-pestana="inicio" data-ir="comparar"><b>Lo grande y lo pequeño</b><span>Seis anuncios: lo que se lee en grande y lo que dice la letra pequeña.</span><small>Seis anuncios</small></a></li>
+        <li><a href="#trampa" data-pestana="inicio" data-ir="trampa"><b>Encuentra la frase</b><span>Tres contratos. En cada uno, una frase cambia lo que parece que te ofrecen.</span><small>Tres contratos</small></a></li>
+        <li><a href="#calculadora" data-pestana="inicio" data-ir="calculadora"><b>La calculadora</b><span>Lo que se lleva una comisión con los años, dibujado.</span><small>Mueve los números</small></a></li>
+        <li><a href="#anatomia" data-pestana="empieza" data-ir="anatomia"><b>Anatomía de un documento</b><span>Un documento de datos fundamentales, punto por punto.</span><small>Cinco puntos</small></a></li>
+      </ul>
+    </div>
+
+    <!-- Un juego por número. Para el de la semana siguiente: copia esta plantilla, cambia data-num, data-desde (el lunes del número),
+         data-tema, data-titulo y data-articulo, y escribe las preguntas. data-bien = qué opción es la buena (1, 2 o 3).
+         Toda cifra lleva su fuente en la respuesta, o la etiqueta «ejemplo ilustrativo». -->
+    <template class="juego-semana" data-num="1" data-desde="2027-01-11" data-tema="El oro, en cinco cifras" data-titulo="Por qué el oro no es solo un activo refugio" data-articulo="articulos/oro-activo-refugio.html">
+      <div class="pregunta" data-bien="2">
+        <p class="q">2020 fue un gran año para el oro. ¿Cuánto subió, en dólares?</p>
+        <ul><li>Un 68 %</li><li>Un 24,6 %</li><li>Un 6 %</li></ul>
+        <p class="r">Un 24,6 %, mientras el tipo de interés real a 10 años de EE. UU. caía hasta el −1 %. El 68 % salió en la primera versión del artículo, sin fuente: era un error, y está corregido a la vista. <span class="fuente">Fuentes: World Gold Council, <a href="https://www.gold.org/goldhub/research/outlook-2021" target="_blank" rel="noopener">Gold Outlook 2021</a>; Reserva Federal de St. Louis, <a href="https://fred.stlouisfed.org/series/FII10" target="_blank" rel="noopener">serie FII10</a>.</span></p>
+      </div>
+      <div class="pregunta" data-bien="2">
+        <p class="q">En 2022 el tipo real a 10 años de EE. UU. pasó del −0,7 % al +1,4 %. Eso suele pesar sobre el oro. ¿Qué hizo?</p>
+        <ul><li>Cayó un 28 %</li><li>Se quedó casi igual: +0,4 %</li><li>Subió un 30 %</li></ul>
+        <p class="r">Aguantó: +0,4 % en dólares. Buena parte de la explicación está en las compras de los bancos centrales. <span class="fuente">Fuentes: World Gold Council, <a href="https://www.gold.org/goldhub/research/gold-market-commentary-december-2022" target="_blank" rel="noopener">Gold Market Commentary, diciembre de 2022</a>; Reserva Federal de St. Louis, <a href="https://fred.stlouisfed.org/series/FII10" target="_blank" rel="noopener">serie FII10</a>.</span></p>
+      </div>
+      <div class="pregunta" data-bien="3">
+        <p class="q">Entre 2005 y 2021, ¿qué parte del movimiento del oro iba ligada al tipo real a 10 años de EE. UU.?</p>
+        <ul><li>Un 3 %</li><li>Un 50 %</li><li>Un 84 %</li></ul>
+        <p class="r">Un 84 % (es el R² de la relación). En 2022-2023 bajó a solo un 3 %: un único motor ya no basta para explicarlo. <span class="fuente">Fuente: <a href="https://www.rbcwealthmanagement.com/en-us/insights/golds-regime-change" target="_blank" rel="noopener">RBC Wealth Management, junio de 2025</a>.</span></p>
+      </div>
+      <div class="pregunta" data-bien="2">
+        <p class="q">¿Cuántas toneladas de oro compraron los bancos centrales en 2023?</p>
+        <ul><li>Unas 100</li><li>1.037</li><li>Más de 10.000</li></ul>
+        <p class="r">1.037 toneladas: más de 1.000 por segundo año seguido. <span class="fuente">Fuente: World Gold Council, <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks" target="_blank" rel="noopener">Gold Demand Trends 2023, bancos centrales</a>.</span></p>
+      </div>
+      <div class="pregunta" data-bien="1">
+        <p class="q">¿Qué parte de la demanda de oro se llevó la tecnología, sobre todo la electrónica, en 2023?</p>
+        <ul><li>En torno al 7 %</li><li>En torno al 25 %</li><li>Más de la mitad</li></ul>
+        <p class="r">En torno al 7 %: 298 toneladas, el mínimo de la serie. Es una demanda estable, pero no mueve el precio. <span class="fuente">Fuente: World Gold Council, <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/technology" target="_blank" rel="noopener">Gold Demand Trends 2023, tecnología</a>.</span></p>
+      </div>
+    </template>
+  </section>
+
   <!-- ============ Historial ============ -->
   <section class="hist sub" id="historial" hidden>
     <div class="cuerpo">
@@ -1295,9 +1404,9 @@
   var t = ''; for (var i = 0; i < 40; i++) t += clausulas; fondo.textContent = t;
 
   /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
-  var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
-  var titulos = { inicio: 'La Letra Pequeña — EduInvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
-  var orden = ['inicio', 'articulos', 'empieza', 'historial', 'sobre-mi', 'suscribirme'], pestanaActual = null;
+  var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', juegos: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
+  var titulos = { inicio: 'La Letra Pequeña — EduInvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', juegos: 'Juegos — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
+  var orden = ['inicio', 'articulos', 'empieza', 'juegos', 'historial', 'sobre-mi', 'suscribirme'], pestanaActual = null;
   function mostrar(pestana, ir) {
     if (!vistas[pestana]) pestana = 'inicio';
     /* pasar la hoja: solo al cambiar de pestaña, y hacia el lado del menú al que se va */
@@ -1706,6 +1815,67 @@
       r.value = 6; poner();
     }
     if (boton) { boton.addEventListener('click', function () { anuncio(n + 1); }); anuncio(0); }
+  })();
+
+  /* Juegos: el de la semana sale de <template class="juego-semana">, uno por número, desde el lunes de su número a las 8:00 */
+  (function () {
+    var tarjeta = document.getElementById('tarjeta'); if (!tarjeta) return;
+    var cual = document.getElementById('semana-cual'), num = document.getElementById('semana-num');
+    var ant = document.getElementById('anteriores'), antLista = document.getElementById('anteriores-lista');
+    var juegos = [].slice.call(document.querySelectorAll('template.juego-semana')).sort(function (a, b) { return a.dataset.desde < b.dataset.desde ? -1 : 1; });
+    if (!juegos.length) return;
+    var meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    function fecha(t) { var d = t.dataset.desde.split('-'); return { ms: Date.UTC(+d[0], d[1] - 1, +d[2], 7, 0), txt: +d[2] + ' de ' + meses[d[1] - 1] }; }
+    function nn(t) { var n = +t.dataset.num; return 'Nº ' + (n < 10 ? '0' + n : n); }
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var actual = -1; juegos.forEach(function (t, i) { if (fecha(t).ms <= Date.now()) actual = i; });
+    var estreno = actual < 0; if (estreno) actual = 0;
+    var viendo, j, preguntas, paso, aciertos, hechos;
+    function ver() { if (tarjeta.getBoundingClientRect().top < 72) tarjeta.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    function marcas() { return preguntas.map(function (_, k) { return '<i class="' + (hechos[k] === true ? 'si' : hechos[k] === false ? 'no' : k === paso ? 'ahora' : '') + '"></i>'; }).join(''); }
+    function cab(txt) { return '<div class="cab"><span>' + esc(j.dataset.tema) + '</span><span class="marcas">' + txt + marcas() + '</span></div>'; }
+    function cargar(i) {
+      viendo = i; j = juegos[i]; preguntas = [].slice.call(j.content.querySelectorAll('.pregunta')); paso = 0; aciertos = 0; hechos = [];
+      cual.textContent = (i === actual ? (estreno ? 'Se estrena el lunes ' + fecha(j).txt : 'El juego de esta semana') : 'Juego de otra semana') + ' · ' + nn(j);
+      num.href = j.dataset.articulo; num.textContent = 'Va con el ' + nn(j) + ': ' + j.dataset.titulo;
+      var otros = juegos.map(function (t, k) { return k; }).filter(function (k) { return k <= actual && k !== viendo; }).reverse();
+      ant.hidden = !otros.length;
+      antLista.innerHTML = otros.map(function (k) { return '<li><button type="button" class="enlace" data-juego="' + k + '">' + (k === actual ? 'El de esta semana · ' : '') + nn(juegos[k]) + ' · ' + esc(juegos[k].dataset.tema) + '</button></li>'; }).join('');
+      pintar();
+    }
+    function pintar() {
+      var p = preguntas[paso], ops = [].slice.call(p.querySelectorAll('li'));
+      tarjeta.innerHTML = cab('Pregunta ' + (paso + 1) + ' de ' + preguntas.length) +
+        '<p class="q" tabindex="-1">' + p.querySelector('.q').innerHTML + '</p><ul class="ops">' +
+        ops.map(function (li, k) { return '<li><button type="button" data-k="' + (k + 1) + '"><i>' + 'ABCD'.charAt(k) + '</i><span>' + li.innerHTML + '</span></button></li>'; }).join('') +
+        '</ul><div class="despues" hidden></div>';
+    }
+    function responder(k) {
+      var p = preguntas[paso], buena = +p.dataset.bien, bien = k === buena;
+      hechos[paso] = bien; if (bien) aciertos++;
+      [].forEach.call(tarjeta.querySelectorAll('.ops button'), function (b) { var n = +b.dataset.k; b.disabled = true; b.classList.add(n === buena ? 'bien' : n === k ? 'mal' : 'apagada'); });
+      tarjeta.querySelector('.marcas').innerHTML = 'Pregunta ' + (paso + 1) + ' de ' + preguntas.length + marcas();
+      var d = tarjeta.querySelector('.despues'), ultima = paso + 1 === preguntas.length; d.hidden = false;
+      d.innerHTML = '<div class="r"><span class="sello ' + (bien ? 'acertada' : 'fallada') + '">' + (bien ? 'Acierto' : 'Fallo') + '</span>' + p.querySelector('.r').innerHTML + '</div>' +
+        '<button type="button" class="cta sig">' + (ultima ? 'Ver cuántas he acertado' : 'Siguiente pregunta') + '</button>';
+      d.querySelector('.sig').focus({ preventScroll: true });
+      d.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function final() {
+      var n = preguntas.length, frase = aciertos === n ? 'Todas. Lees cifras como quien lee contratos.' : aciertos === n - 1 ? 'Bien visto. La que has fallado ya no se olvida.' : aciertos >= n - 2 ? 'Bien visto. Las que has fallado ya no se olvidan.' : 'Para eso es el juego: el ojo se entrena.';
+      paso = n;
+      tarjeta.innerHTML = cab('Resultado') + '<div class="final"><p class="total" tabindex="-1"><span class="mark">' + aciertos + ' de ' + n + '</span></p><p class="frase-final">' + frase + '</p>' +
+        '<div class="acciones"><a class="cta" href="' + esc(j.dataset.articulo) + '">Leer el ' + nn(j) + '</a><button type="button" class="cta secundario otra-vez">Volver a jugar</button></div></div>';
+      tarjeta.querySelector('.total').focus({ preventScroll: true }); ver();
+    }
+    tarjeta.addEventListener('click', function (e) {
+      var b = e.target.closest('.ops button');
+      if (b) { if (!b.disabled) responder(+b.dataset.k); return; }
+      if (e.target.closest('.sig')) { paso++; if (paso < preguntas.length) { pintar(); tarjeta.querySelector('.q').focus({ preventScroll: true }); ver(); } else final(); return; }
+      if (e.target.closest('.otra-vez')) { cargar(viendo); tarjeta.querySelector('.q').focus({ preventScroll: true }); ver(); }
+    });
+    antLista.addEventListener('click', function (e) { var b = e.target.closest('[data-juego]'); if (b) { cargar(+b.dataset.juego); ver(); } });
+    cargar(actual);
   })();
 
   /* R1 · Encuentra la frase que lo cambia todo: tres contratos de ejemplo */
