@@ -212,7 +212,7 @@
     /* Sobre mí */
     .sobre .cuerpo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 64px; align-items: start; }
     .foto { background: var(--hoja); padding: 12px 12px 44px; border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); transform: rotate(-2deg); position: relative; }
-    .foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; } /* height: auto: sin él manda el alto del archivo (1200 px) y la foto sale estirada */
     .foto figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; font-size: .95rem; color: var(--gris); font-style: italic; text-align: center; }
     .sobre .titulo { margin-bottom: 20px; }
     .sobre .lema { font-size: 1.35rem; line-height: 1.4; margin-bottom: 28px; max-width: 34ch; }
@@ -613,26 +613,13 @@
       .nav ul li:last-child { display: none; } /* en el móvil ya está arriba, a la vista */
       .nav .marca img { height: 28px; }
       .nav .marca small { display: none; }
-      /* Portada en el móvil: foto de carné sujeta con un clip, titular y botón en la primera pantalla.
-         El texto y la foto comparten rejilla: la cabecera y el lema van a la izquierda de la foto; el titular, debajo. */
-      .portada { position: relative; min-height: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: min-content 1fr; column-gap: 18px; align-content: start; align-items: start; padding: 92px var(--margen) 48px; overflow: visible; }
-      .portada .texto { display: contents; }
-      .portada .texto > * { grid-column: 1 / -1; }
-      .portada .cabecera-num { grid-column: 1; grid-row: 1; align-self: start; flex-direction: column; margin-bottom: 14px; font-size: .72rem; letter-spacing: .1em; gap: 3px; }
-      .portada .cabecera-num span + span::before { content: none; } /* en columna, una línea por dato y sin puntos */
-      .portada .antes { grid-column: 1; grid-row: 2; justify-self: start; align-self: start; margin-bottom: 18px; padding-bottom: 8px; }
-      .foto-portada { grid-column: 2; grid-row: 1 / span 2; position: relative; top: auto; right: auto; z-index: 3; width: clamp(118px, 36vw, 230px); height: auto; aspect-ratio: 3 / 4; margin: 0 4px 22px 0; padding: 6px; background: var(--hoja); border: 1px solid var(--borde); box-shadow: 0 8px 20px rgba(28,34,48,.18); transform: rotate(2.5deg); }
-      .foto-portada picture { display: block; position: relative; height: 100%; overflow: hidden; }
-      .foto-portada img { position: absolute; left: -64%; top: -40%; width: 200%; max-width: none; height: auto; }
-      .foto-portada::after { content: none; }
-      .foto-portada::before { content: ""; position: absolute; left: 16px; top: -22px; z-index: 2; width: 22px; height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42'%3E%3Cpath d='M4 30V8a5 5 0 0 1 10 0v27a3.5 3.5 0 0 1-7 0V12' fill='none' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
-      .portada h1 { font-size: clamp(2rem, 9.2vw, 2.8rem); max-width: none; }
-      .portada .que { margin-top: 12px; }
-      .portada .lead { margin-top: 14px; }
-      .portada .acciones { margin-top: 20px; }
-      .portada .p { order: 1; margin-top: 24px; } /* el botón sube: el párrafo va detrás */
-      .portada .datos { order: 2; }
-      .ficha-autor { grid-column: 1 / -1; order: 3; position: relative; right: auto; bottom: auto; width: auto; margin: 32px 0 0; }
+      .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
+      .foto-portada { position: relative; top: auto; right: auto; height: auto; width: 100%; order: 0; }
+      .foto-portada img { width: 100%; height: auto; }
+      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 30%); }
+      .ficha-autor { position: relative; right: auto; bottom: auto; width: auto; margin: -56px var(--margen) 0; order: 1; }
+      .portada .texto { padding: 28px var(--margen) 0; max-width: none; order: 2; }
+      .portada h1 { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
       .datos { gap: 22px 28px; }
       .recibes { padding: 72px var(--margen) 80px; min-height: 0; border-radius: 0; box-shadow: none; }
       .recibes .titulo { margin-bottom: 32px; }
@@ -651,6 +638,8 @@
       .ruta .tabla { overflow-x: auto; margin: 0 calc(-1 * var(--margen)); padding: 0 var(--margen) 8px; }
       .ruta table { min-width: 720px; }
       .sobre .cuerpo { grid-template-columns: 1fr; gap: 36px; }
+      /* la foto de «Sobre mí» se ve entera nada más entrar, sin tener que deslizar */
+      .sobre .foto { justify-self: center; margin-top: 18px; width: min(100%, calc(39vh + 24px)); width: min(100%, calc(39svh + 24px)); }
       .ficha div { grid-template-columns: 1fr; gap: 2px; }
       .reglas { margin-top: 8px; padding-top: 36px; }
       .anatomia { margin-top: 64px; padding-top: 40px; }
@@ -721,7 +710,7 @@
   <div class="lista-ideas" id="ideas-lista" hidden>
     <h3>Ronda del 5 de diciembre</h3>
     <ol>
-      <li><span class="sin-enlace"><i>1</i>Móvil: «Suscribirme» arriba y foto con clip</span></li>
+      <li><span class="sin-enlace"><i>1</i>Móvil: «Suscribirme» arriba, junto al menú</span></li>
       <li><a href="#calculadora" data-pestana="inicio" data-ir="calculadora"><i>2</i>La calculadora dibuja</a></li>
       <li><a href="#lupa" data-pestana="inicio" data-ir="lupa"><i>3</i>La lupa se presenta sola</a></li>
       <li><span class="sin-enlace"><i>4</i>Rotulador con trazo de verdad</span></li>
