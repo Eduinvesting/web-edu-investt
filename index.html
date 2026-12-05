@@ -16,6 +16,36 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:url" content="https://eduinvest.es/" />
+  <!-- Datos para buscadores: qué es esta web y quién la escribe (no carga nada de fuera) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://eduinvest.es/#web",
+        "url": "https://eduinvest.es/",
+        "name": "La Letra Pequeña",
+        "alternateName": "EduInvest",
+        "description": "La letra pequeña del dinero, leída con calma. Cada lunes, una página que casi nadie lee: qué dice, qué significa y qué cambia.",
+        "inLanguage": "es-ES",
+        "publisher": { "@id": "https://eduinvest.es/#edu" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://eduinvest.es/#edu",
+        "name": "Eduardo González Casals",
+        "alternateName": "Edu González",
+        "url": "https://eduinvest.es/#sobre-mi",
+        "image": "https://eduinvest.es/edu.jpg",
+        "sameAs": [
+          "https://www.instagram.com/eduinvest.es/",
+          "https://www.linkedin.com/in/eduardo-gonzalez-casals-189938292/"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="fonts/SourceSans3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="edu.webp" as="image" type="image/webp" />
   <style>
@@ -25,7 +55,7 @@
     @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
 
-    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75);
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E");
       --sombra-hoja: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); --margen: clamp(24px, 6vw, 96px); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -40,12 +70,22 @@
     .vista.activa { display: block; }
     .vista.entra > * { animation: entra .45s ease both; }
     @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .nav ul a[aria-current="page"] { color: var(--tinta); background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: calc(100% - 24px) 8px; background-position: 12px 70%; }
+    /* Cambiar de pestaña es pasar una hoja: la nueva entra deslizándose, con su sombra, sobre la anterior.
+       Hacia la derecha del menú entra por la derecha; hacia la izquierda, por la izquierda. La cabecera no se mueve. */
+    .nav { view-transition-name: cabecera; }
+    ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .36s; animation-timing-function: cubic-bezier(.22,.8,.24,1); animation-fill-mode: both; }
+    ::view-transition-old(root) { animation-name: hoja-queda; }
+    ::view-transition-new(root) { animation-name: hoja-entra; box-shadow: -18px 0 44px rgba(28,34,48,.18); }
+    .atras::view-transition-new(root) { animation-name: hoja-entra-izq; box-shadow: 18px 0 44px rgba(28,34,48,.18); }
+    @keyframes hoja-queda { to { opacity: .5; } }
+    @keyframes hoja-entra { from { transform: translateX(100%); } }
+    @keyframes hoja-entra-izq { from { transform: translateX(-100%); } }
+    .nav ul a[aria-current="page"] { color: var(--tinta); background-image: var(--trazo); background-repeat: no-repeat; background-size: calc(100% - 24px) 8px; background-position: 12px 70%; }
     .nav ul a.cta[aria-current="page"] { background-image: none; color: var(--papel); }
     .interior.vista.activa { display: block; }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
     .cta:hover { background: #2A3346; }
-    .mark { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
+    .mark { background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 62%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* --trazo: rotulador con bordes irregulares y dos pasadas */
     .cuerpo { max-width: 960px; margin: 0 auto; }
     .titulo { font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; max-width: 17ch; }
 
@@ -61,6 +101,7 @@
     .nav ul .cta { min-height: 40px; padding: 0 16px; margin-left: 6px; color: var(--papel); }
     .nav ul .cta.contacto { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
     .nav ul .cta.contacto:hover { background: var(--hoja); }
+    .nav .suscribir-movil { display: none; }
     .nav .menu { display: none; background: none; border: 1px solid var(--borde); border-radius: 3px; width: 44px; height: 44px; cursor: pointer; font-size: 1.2rem; color: var(--tinta); }
 
     /* ---------- Portada: la foto integrada en el fondo (decidido el 2-dic) ---------- */
@@ -107,7 +148,7 @@
     .recibes .titulo { margin-bottom: 56px; }
     .lista { border-top: 1px solid var(--tinta); }
     .lista > div { padding: 28px 0; border-bottom: 1px solid var(--regla); display: grid; grid-template-columns: 12em 1fr; gap: 28px; align-items: baseline; opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-    .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
+    .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: var(--trazo); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
     .lista p { font-size: 1.4rem; line-height: 1.5; max-width: 52ch; color: var(--gris); }
     .recibes.visto .lista > div { opacity: 1; transform: none; }
     .recibes.visto .lista > div:nth-child(1) { transition-delay: .2s; } .recibes.visto .lista > div:nth-child(1) b { background-size: 100% 60%; transition-delay: .55s; }
@@ -129,13 +170,14 @@
     .indice summary::-webkit-details-marker { display: none; }
     .indice summary .n { font-variant-numeric: tabular-nums; color: var(--gris2); font-weight: 500; width: max-content; }
     .indice summary .t { max-width: 34ch; }
+    .indice summary .t a { color: inherit; text-decoration: underline; text-decoration-color: var(--boli); text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .indice summary .puntos { border-bottom: 2px dotted var(--borde); transform: translateY(-.35em); min-width: 24px; }
     .indice summary .f { font-variant-numeric: tabular-nums; color: var(--gris); font-weight: 500; white-space: nowrap; font-size: 1.05rem; }
     .indice summary .mas { justify-self: end; width: 28px; height: 28px; border: 1px solid var(--borde); border-radius: 50%; display: inline-grid; place-items: center; font-weight: 400; color: var(--gris); transform: translateY(.2em); transition: transform .3s ease; }
     .indice details[open] .mas { transform: translateY(.2em) rotate(45deg); }
     .indice details p { padding: 0 0 22px 3.2em; margin-left: 14px; color: var(--gris); max-width: 60ch; font-size: 1.05rem; }
     .indice details p + p { margin-top: -6px; }
-    .indice details.primero summary .n { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
+    .indice details.primero summary .n { background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
     .indice .al-margen { position: absolute; right: calc(100% + 18px); top: 22px; width: 9em; color: var(--boli); font-style: italic; font-size: .95rem; line-height: 1.3; text-align: right; }
     .proximos { margin-top: 28px; color: var(--gris); max-width: 60ch; }
 
@@ -171,7 +213,7 @@
     /* Sobre mí */
     .sobre .cuerpo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 64px; align-items: start; }
     .foto { background: var(--hoja); padding: 12px 12px 44px; border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); transform: rotate(-2deg); position: relative; }
-    .foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; } /* height: auto: sin él manda el alto del archivo (1200 px) y la foto sale estirada */
     .foto figcaption { position: absolute; left: 12px; right: 12px; bottom: 12px; font-size: .95rem; color: var(--gris); font-style: italic; text-align: center; }
     .sobre .titulo { margin-bottom: 20px; }
     .sobre .lema { font-size: 1.35rem; line-height: 1.4; margin-bottom: 28px; max-width: 34ch; }
@@ -180,6 +222,40 @@
     .ficha { margin-top: 28px; border-top: 1px solid var(--tinta); }
     .ficha div { display: grid; grid-template-columns: 11em 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--regla); font-size: 1.05rem; }
     .ficha div span:first-child { color: var(--gris2); }
+    /* Mis reglas: lo que nunca habrá */
+    #reglas, #anatomia { scroll-margin-top: 84px; }
+    .reglas { grid-column: 1 / -1; margin-top: 24px; padding-top: 48px; border-top: 1px solid var(--tinta); }
+    .reglas h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; margin-bottom: 28px; }
+    .reglas ol { list-style: none; margin: 0; padding: 0; counter-reset: regla; columns: 2 320px; column-gap: 56px; border-top: 1px solid var(--regla); }
+    .reglas li { counter-increment: regla; break-inside: avoid; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--regla); color: var(--gris); font-size: 1.08rem; }
+    .reglas li::before { content: counter(regla); color: var(--boli); font-weight: 700; font-size: 1.35rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .reglas li b { color: var(--tinta); font-weight: 600; }
+    .sobre .reglas-pie { margin: 22px 0 0; font-size: 1.02rem; max-width: 60ch; }
+    /* Anatomía de un documento: una hoja anotada con círculos a boli que se tocan */
+    .anatomia { margin-top: 88px; padding-top: 56px; border-top: 1px solid var(--tinta); }
+    .anatomia h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; max-width: 20ch; }
+    .anat-hoja { max-width: 720px; background: var(--hoja); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 30px 34px 24px; }
+    .anat-cab { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0; margin: 0 0 16px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
+    .anat-hoja h4 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 4px; }
+    .anat-hoja .anat-sub { margin: 0 0 16px; color: var(--gris2); font-size: .95rem; }
+    .anat-bloque { position: relative; margin: 0 -12px; padding: 16px 14px 14px 62px; border-top: 1px solid var(--regla); }
+    .anat-bloque h5 { font-size: 1.04rem; color: var(--tinta); margin: 0 0 4px; }
+    .anat-bloque p { margin: 0 0 6px; color: var(--gris); font-size: .98rem; }
+    .anat-bloque dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; margin: 6px 0; font-size: .98rem; color: var(--gris); }
+    .anat-bloque dd { margin: 0; text-align: right; color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .anat-riesgo { display: flex; gap: 4px; margin: 8px 0; }
+    .anat-riesgo span { width: 30px; height: 26px; display: grid; place-items: center; border: 1px solid var(--gris2); font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--gris); }
+    .anat-riesgo .on { background: var(--tinta); border-color: var(--tinta); color: var(--hoja); font-weight: 700; }
+    .punto { position: absolute; left: 6px; top: 6px; width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; font: inherit; }
+    .punto span { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid var(--boli); border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; color: var(--boli); font-weight: 700; font-size: 1.05rem; transform: rotate(-4deg); transition: background-color .2s, color .2s; }
+    .punto:hover span { background: rgba(28,79,163,.08); }
+    .anat-bloque.abierto .punto span { background: var(--boli); color: var(--hoja); }
+    .anat-bloque.abierto::after { content: ""; position: absolute; inset: 5px 0 3px; border: 2px solid var(--boli); border-radius: 18px 26px 20px 28px / 24px 18px 28px 20px; opacity: .8; pointer-events: none; }
+    .anat-bloque .anat-nota { margin: 10px 0 2px; padding: 10px 14px; background: #FFFDF5; border: 1px solid #ECE5CF; color: var(--boli); font-style: italic; font-size: 1.05rem; line-height: 1.45; }
+    .anat-nota b { display: block; font-style: normal; color: var(--tinta); }
+    .anat-nota a { color: inherit; }
+    .anat-pie { margin: 0 -12px; padding: 12px 12px 0; border-top: 1px solid var(--regla); font-size: .85rem; font-style: italic; color: var(--gris2); }
+    .anatomia .leyenda { max-width: 720px; }
 
     /* Historial */
     .hist h3 { font-size: 1.35rem; font-weight: 600; margin: 40px 0 14px; }
@@ -213,31 +289,6 @@
     footer .aviso b { color: var(--tinta); font-weight: 600; }
     footer .copy { margin-top: 32px; font-size: .9rem; color: var(--gris2); }
 
-    /* Lector del artículo */
-    .lector { position: fixed; inset: 0; z-index: 60; background: rgba(28,34,48,.55); display: none; overflow-y: auto; padding: 40px var(--margen); }
-    .lector.abierto { display: block; }
-    .lector .hoja { background: var(--hoja); max-width: 760px; margin: 0 auto; padding: 48px clamp(24px, 5vw, 64px) 64px; box-shadow: 0 30px 80px rgba(0,0,0,.35); position: relative; }
-    .lector .cerrar { position: sticky; top: 0; float: right; width: 48px; height: 48px; margin: -24px -24px 0 0; border: 1px solid var(--borde); border-radius: 3px; background: var(--hoja); font-size: 1.3rem; cursor: pointer; color: var(--tinta); }
-    .lector .num { color: var(--gris2); font-size: .95rem; }
-    .lector h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); line-height: 1.08; letter-spacing: -.015em; margin: 8px 0 12px; }
-    .lector .meta { color: var(--gris2); font-size: .95rem; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--regla); }
-    .article-body { font-size: 1.1rem; line-height: 1.65; }
-    .article-body h2 { font-size: 1.45rem; font-weight: 700; margin: 36px 0 12px; line-height: 1.2; }
-    .article-body p { margin: 0 0 16px; max-width: 66ch; }
-    .article-body a { color: var(--boli); }
-    .article-pullquote { font-size: 1.3rem; line-height: 1.4; font-weight: 600; margin: 28px 0; padding: 0 0 0 20px; border-left: 3px solid var(--tinta); max-width: 60ch; }
-    .article-analogy { background: var(--papel); border: 1px solid var(--borde); padding: 20px 24px; margin: 24px 0; }
-    .article-analogy-label { font-weight: 600; margin-bottom: 8px; }
-    .article-analogy p { margin: 0; }
-    .article-databox { border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--regla); padding: 20px 0; margin: 28px 0; }
-    .article-databox-label { font-weight: 600; margin-bottom: 14px; }
-    .article-databox-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .databox-value { font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: 6px; }
-    .databox-label { font-size: .95rem; color: var(--gris); line-height: 1.4; }
-    .article-sources { font-size: .95rem; color: var(--gris); margin-top: 16px; }
-    .article-correction { background: var(--papel); border-left: 3px solid var(--boli); padding: 16px 20px; margin: 28px 0; font-size: 1rem; color: var(--gris); }
-    .article-position { font-size: 1rem; }
-    .lector .disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--regla); font-size: .95rem; color: var(--gris2); }
     body.sin-scroll { overflow: hidden; }
 
     /* ============================================================
@@ -255,7 +306,7 @@
     .linea-correo .lc-linea { display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 2px solid var(--tinta); transition: border-color .3s; }
     .linea-correo .lc-cursor { flex: none; width: 2px; height: 1.4em; background: var(--boli); animation: parpadeo 1.1s steps(1) infinite; }
     .linea-correo .lc-texto { font-size: 1.25rem; color: var(--gris2); font-style: italic; }
-    .linea-correo .lc-flecha { margin-left: auto; font-weight: 600; padding: 6px 4px; white-space: nowrap; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; transition: background-size .4s ease; cursor: pointer; }
+    .linea-correo .lc-flecha { margin-left: auto; font-weight: 600; padding: 6px 4px; white-space: nowrap; background-image: var(--trazo); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; transition: background-size .4s ease; cursor: pointer; }
     .linea-correo:hover .lc-linea, .linea-correo:focus-visible .lc-linea { border-color: var(--boli); }
     .linea-correo:hover .lc-flecha, .linea-correo:focus-visible .lc-flecha { background-size: 100% 60%; }
     @keyframes parpadeo { 50% { opacity: 0; } }
@@ -264,8 +315,6 @@
     .form-espera a { font-style: normal; font-weight: 600; }
     .form-espera.ya-suscrito { display: block; padding: 12px 0; font-style: normal; font-size: 1rem; color: var(--tinta); line-height: 1.5; }
 
-    /* 10 · Letra capitular */
-    .article-body > h2:first-child + p::first-letter { float: left; font-size: 4.1em; line-height: .8; font-weight: 700; margin: .07em .09em 0 -.02em; color: var(--tinta); }
 
     /* 9 · Barra de lectura */
     .progreso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 75; background: var(--boli); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
@@ -289,16 +338,22 @@
     .calc .anos output { font-weight: 700; font-variant-numeric: tabular-nums; }
     .calc .salida { font-size: 1.15rem; color: var(--gris); }
     .calc .grande { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; color: var(--tinta); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 14px; }
-    .calc .barras { margin: 26px 0 8px; display: grid; gap: 16px; }
-    .calc .barra > span { display: flex; justify-content: space-between; gap: 12px; font-size: 1rem; margin-bottom: 6px; }
-    .calc .barra b { color: var(--tinta); font-variant-numeric: tabular-nums; }
-    .calc .barra i { display: block; height: 18px; background: var(--tinta); }
-    .calc .pila { display: flex; }
-    .calc .pila i { transition: width .5s cubic-bezier(.2,.8,.2,1); }
-    .calc .pila .tu { background: var(--boli); }
-    .calc .pila .comi { background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
-    .calc .leyenda-barra { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
-    .calc .leyenda-barra i { width: 14px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
+    /* El dibujo: dos líneas a boli, año a año, y el hueco de la comisión pintado con rotulador */
+    .calc .dibujo { margin: 26px 0 0; }
+    .calc .dibujo svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .calc .dibujo path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .calc .dibujo .eje { stroke: var(--borde); stroke-width: 1; }
+    .calc .dibujo .l-sin { stroke: var(--tinta); } .calc .dibujo .p-sin { fill: var(--tinta); }
+    .calc .dibujo .l-con { stroke: var(--boli); } .calc .dibujo .p-con { fill: var(--boli); }
+    .calc .dibujo .hueco { fill: url(#c-rayas); stroke: none; }
+    .calc .dibujo .anos-eje { display: flex; justify-content: space-between; margin-top: 6px; font-size: .85rem; color: var(--gris2); }
+    .calc .claves { margin: 14px 0 8px; display: grid; gap: 6px; font-size: 1rem; }
+    .calc .claves p { display: flex; align-items: center; gap: 10px; margin: 0; }
+    .calc .claves p > i { flex: none; width: 22px; border-top: 3px solid var(--tinta); border-radius: 2px; }
+    .calc .claves .con > i { border-top-color: var(--boli); }
+    .calc .claves b { margin-left: auto; color: var(--tinta); font-variant-numeric: tabular-nums; }
+    .calc .leyenda-barra { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+    .calc .leyenda-barra i { flex: none; width: 22px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
     .calc .nota { font-size: .95rem; color: var(--gris2); margin-top: 18px; }
 
     /* 6 · Papel rasgado */
@@ -354,7 +409,7 @@
     .lente { position: absolute; left: 0; top: 0; z-index: 3; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .2s; border: 2px solid var(--tinta); background: var(--hoja); box-shadow: 0 0 0 6px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.25); }
     .lente.on { opacity: 1; }
     .lente .doc { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; box-shadow: none; border-color: transparent; }
-    .lente .clave { background-image: linear-gradient(var(--marca), var(--marca)); color: var(--tinta); }
+    .lente .clave { background-image: var(--trazo); color: var(--tinta); }
     .lupa-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
     .cta.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
     .cta.secundario:hover { background: var(--papel); }
@@ -368,8 +423,8 @@
     .explica .nota { margin-top: 18px; font-size: .9rem; color: var(--gris2); }
 
     /* 3 · Rotulador que se pinta */
-    .mark.rot { background-size: 0% 60%; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .15s; }
-    .mark.rot.pintado { background-size: 100% 60%; }
+    .mark.rot { background-size: 0% 62%; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .15s; }
+    .mark.rot.pintado { background-size: 100% 62%; }
     .portada h1 .mark.rot { transition-duration: 1.1s; transition-delay: 1.3s; }
 
     /* Contacto: ventana con la dirección (sin programa de correo, mailto abre el buscador) */
@@ -427,13 +482,13 @@
     .antes-despues h5 { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
     .antes-despues ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
     .antes-despues li { padding: 12px 0; border-bottom: 1px solid var(--regla); font-size: 1.08rem; }
-    .antes-despues .mal li { color: var(--gris2); text-decoration: line-through; text-decoration-color: #B42318; text-decoration-thickness: 2px; }
+    .antes-despues .mal li { color: var(--gris2); }
+    .antes-despues .mal li span { background: linear-gradient(#B42318, #B42318) no-repeat 0 58% / 100% 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .antes-despues .bien li { color: var(--gris); }
-    .antes-despues .bien b { color: var(--tinta); background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
+    .antes-despues .bien b { color: var(--tinta); background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
     .pie-errata { margin: 20px 0 0; color: var(--gris); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+    a.enlace { display: inline-flex; align-items: center; }
     .enlace { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; min-height: 48px; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-    .article-correction { position: relative; }
-    .article-correction::after { content: "Corregido"; position: absolute; top: -14px; right: 12px; padding: 1px 10px; border: 2px solid #B42318; border-radius: 3px; background: var(--hoja); color: #B42318; font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(5deg); }
 
     /* ===================== Ronda 2 ===================== */
     /* R10 · Composición: titulares equilibrados, sin palabras sueltas al final */
@@ -467,12 +522,15 @@
     .capa.anuncio { padding-left: clamp(44px, 9vw, 96px); }
     .capa.letra .eti { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris2); }
     .capa.letra p { font-size: clamp(1rem, 2.1vw, 1.3rem); line-height: 1.35; max-width: 34em; }
-    .capa.letra p i { font-style: normal; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 85%; }
+    .capa.letra p i { font-style: normal; background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 85%; }
     .comparador .asa { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; border-left: 2px solid #FFE600; pointer-events: none; }
     .comparador .asa::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; width: 48px; height: 48px; margin: -24px 0 0 -25px; display: grid; place-items: center; border-radius: 50%; background: #FFE600; color: var(--tinta); font-weight: 800; letter-spacing: .1em; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
     .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
     .comparador:focus-within .asa::after { outline: 2px solid var(--boli); outline-offset: 3px; }
-    .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); }
+    .comparar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; max-width: 880px; margin-top: 18px; }
+    .comparar-pie p { margin: 0; color: var(--gris); }
+    .comparar-pie p b { color: var(--tinta); }
+    .comparar .pista-uso { margin-top: 14px; font-size: .95rem; color: var(--gris2); max-width: 880px; }
 
     /* R1 · Encuentra la frase que lo cambia todo */
     .trampa { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); padding: 110px var(--margen) 100px; }
@@ -487,6 +545,16 @@
     .clausula.mal { color: var(--gris2); text-decoration: line-through; text-decoration-color: rgba(180,35,24,.55); cursor: default; background: none; }
     .clausula.bien { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; cursor: default; }
     .contrato .sello { position: absolute; right: 18px; top: 16px; background: var(--papel); animation: estampa .35s cubic-bezier(.2,1.6,.4,1) both; }
+    /* La errata se corrige delante de ti, una sola vez: tachón a boli, la cifra buena y el sello */
+    .errata-ficha.espera .mal li span { background-size: 0% 2px; }
+    .errata-ficha.espera .bien li, .errata-ficha.espera > .sello { opacity: 0; }
+    .errata-ficha.corrige .mal li span { background-size: 100% 2px; transition: background-size .5s cubic-bezier(.3,.7,.3,1); }
+    .errata-ficha.corrige .bien li { opacity: 1; transition: opacity .4s ease .4s; }
+    .errata-ficha.corrige li:nth-child(2) span { transition-delay: .55s; } .errata-ficha.corrige .bien li:nth-child(2) { transition-delay: .95s; }
+    .errata-ficha.corrige li:nth-child(3) span { transition-delay: 1.1s; } .errata-ficha.corrige .bien li:nth-child(3) { transition-delay: 1.5s; }
+    .errata-ficha.corrige li:nth-child(4) span { transition-delay: 1.65s; } .errata-ficha.corrige .bien li:nth-child(4) { transition-delay: 2.05s; }
+    .errata-ficha.corrige > .sello { animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) 2.6s both; }
+    @keyframes sellazo { from { opacity: 0; scale: 1.9; } to { opacity: 1; scale: 1; } }
     @keyframes estampa { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
     .veredicto { border-top: 2px solid var(--tinta); padding-top: 16px; color: var(--gris); }
     .veredicto .marcador-t { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); margin-bottom: 10px; }
@@ -498,26 +566,6 @@
 
     /* R4 · Cabecera de periódico con la fecha y la cuenta atrás */
     .cabecera-num .falta { color: var(--tinta); }
-
-    /* R5 · Notas al margen, a bolígrafo, en el artículo */
-    .con-nota { position: relative; }
-    .nota-margen { display: block; margin: 0 0 10px; padding-left: 12px; border-left: 2px solid var(--boli); color: var(--boli); font-style: italic; font-size: .98rem; line-height: 1.3; }
-    @media (min-width: 1260px) {
-      .lector .hoja { max-width: 1010px; padding-left: 270px; }
-      .nota-margen { position: absolute; right: calc(100% + 44px); top: 4px; width: 180px; margin: 0; padding: 0; border: 0; text-align: right; transform: rotate(-2deg); }
-      .nota-margen::after { content: "→"; position: absolute; right: -1.6em; top: 0; }
-    }
-
-    /* R6 · Minutos que quedan en el artículo */
-    .quedan { position: fixed; z-index: 61; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--tinta); color: var(--papel); font-size: .92rem; font-variant-numeric: tabular-nums; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
-    .quedan.ver { opacity: 1; }
-
-    /* R7 · Citar lo que subrayas */
-    .citar { position: fixed; z-index: 70; min-height: 48px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--tinta); color: var(--papel); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.3); transform: translate(-50%, -100%); }
-    .citar[hidden] { display: none; }
-    .citar.abajo { transform: translate(-50%, 0); }
-    .citar.abajo::after { bottom: auto; top: -6px; border-top: 0; border-bottom: 6px solid var(--tinta); }
-    .citar::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tinta); }
 
     /* R8 · Colofón y R11 · mensaje escondido en letra diminuta */
     footer .colofon { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borde); font-size: .9rem; color: var(--gris2); }
@@ -534,7 +582,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .cinta .pista { animation: none; width: auto; } .cinta ul + ul { display: none; } .cinta ul { flex-wrap: wrap; } .cinta li { line-height: 1.4; padding: 12px 22px; white-space: normal; }
-      .contrato .sello { animation: none; } .quedan, .clausula { transition: none; }
+      .contrato .sello { animation: none; } .clausula { transition: none; }
     }
 
     @media (max-width: 1180px) { .indice .al-margen { display: none; } }
@@ -547,6 +595,10 @@
       .nav ul a { min-height: 48px; }
       .nav ul .cta { margin: 8px 0 0; }
       .nav .menu { display: block; }
+      .nav .suscribir-movil { display: inline-flex; position: relative; min-height: 44px; padding: 0 14px; margin: 0 8px 0 auto; font-size: .98rem; white-space: nowrap; }
+      .nav .suscribir-movil::after { content: ""; position: absolute; inset: -2px 0; } /* zona de toque de 48 px */
+      .nav .suscribir-movil[aria-current="page"] { visibility: hidden; }
+      .nav ul li:last-child { display: none; } /* en el móvil ya está arriba, a la vista */
       .nav .marca img { height: 28px; }
       .nav .marca small { display: none; }
       .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
@@ -574,13 +626,18 @@
       .ruta .tabla { overflow-x: auto; margin: 0 calc(-1 * var(--margen)); padding: 0 var(--margen) 8px; }
       .ruta table { min-width: 720px; }
       .sobre .cuerpo { grid-template-columns: 1fr; gap: 36px; }
+      /* la foto de «Sobre mí» se ve entera nada más entrar, sin tener que deslizar */
+      .sobre .foto { justify-self: center; margin-top: 18px; width: min(100%, calc(39vh + 24px)); width: min(100%, calc(39svh + 24px)); }
       .ficha div { grid-template-columns: 1fr; gap: 2px; }
+      .reglas { margin-top: 8px; padding-top: 36px; }
+      .anatomia { margin-top: 64px; padding-top: 40px; }
+      .anat-hoja { padding: 22px 18px 18px; }
+      .anat-bloque { padding-left: 56px; }
+      .punto { left: 2px; }
       .hist table { display: block; } .hist thead { display: none; } .hist tbody, .hist tr, .hist td { display: block; }
       .hist tr { border-bottom: 1px solid var(--regla); padding: 10px 0; } .hist td { border: 0; padding: 4px 0; }
       .hist td[data-l]::before { content: attr(data-l); display: block; font-size: .85rem; color: var(--gris2); }
       .suscribe .cuerpo, footer .cuerpo { grid-template-columns: 1fr; gap: 32px; }
-      .lector { padding: 0; } .lector .hoja { padding: 24px 20px 48px; } .lector .cerrar { margin: 0; }
-      .article-databox-grid { grid-template-columns: 1fr; }
       /* 12 ideas (móvil) */
       .parati { padding-top: 64px; }
       .papeles { height: 220vh; }
@@ -613,9 +670,9 @@
       .lista b { background-size: 100% 60% !important; }
       .papeles { height: auto; } .papeles .escenario { position: relative; height: 100vh; min-height: 560px; }
       .papeles .frase .dos { opacity: 1 !important; transform: none !important; }
-      .mark.rot { transition: none !important; background-size: 100% 60% !important; }
+      .mark.rot { transition: none !important; background-size: 100% 62% !important; }
       .linea-correo .lc-cursor { animation: none; }
-      .calc .pila i, .explica { transition: none; animation: none; }
+      .explica, .punto span { transition: none; animation: none; }
     }
   </style>
 </head>
@@ -636,12 +693,11 @@
     <p class="nota">Leo todo lo que llega. Eso sí: no doy consejos sobre tu dinero; para eso hay profesionales autorizados.</p>
   </div>
 </div>
-<div class="quedan" id="quedan" aria-hidden="true"></div>
-<button type="button" class="citar" id="citar" hidden>Copiar la cita</button>
 <div class="glosa" id="glosa" role="tooltip" hidden><b></b><span></span></div>
 
 <header class="nav" id="nav">
   <a class="marca" href="#inicio" data-pestana="inicio"><img src="logo-cabecera.png" alt="EduInvest" width="853" height="200" /><small>La Letra Pequeña</small></a>
+  <a class="cta suscribir-movil" href="#suscribirme" data-pestana="suscribirme">Suscribirme</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
   <ul id="navlinks" role="list">
     <li><a href="#inicio" data-pestana="inicio" aria-current="page">Inicio</a></li>
@@ -809,7 +865,7 @@
 <section class="comparar" id="comparar" aria-labelledby="comparar-titulo">
   <div class="cuerpo">
     <h2 class="titulo" id="comparar-titulo">Lo que se lee en grande, y lo que dice en pequeño.</h2>
-    <p class="intro">Un anuncio inventado, de los que se ven a diario. Arrastra la raya amarilla hacia la derecha y lee lo mismo con la letra pequeña a tamaño normal.</p>
+    <p class="intro">Seis anuncios inventados, de los que se ven a diario. Arrastra la raya amarilla hacia la derecha y lee lo mismo con la letra pequeña a tamaño normal.</p>
     <div class="comparador" id="comparador">
       <div class="capa anuncio" aria-hidden="true">
         <span class="eti">Cuenta remunerada</span>
@@ -826,7 +882,8 @@
       <div class="asa" aria-hidden="true"></div>
       <input type="range" min="0" max="100" value="6" step="1" id="comparador-rango" aria-label="Cuánta letra pequeña se ve: arrastra hacia la derecha para leer más" />
     </div>
-    <p class="pista-uso">Ejemplo ilustrativo inventado: no es la oferta de ninguna entidad. Nada de esto es ilegal ni está escondido; está escrito. Solo hay que leerlo.</p>
+    <div class="comparar-pie"><button type="button" class="cta secundario" id="otro-anuncio">Otro anuncio</button><p id="anuncio-cual" aria-live="polite"></p></div>
+    <p class="pista-uso">Ejemplos ilustrativos inventados, con cifras de ejemplo: no son la oferta de ninguna entidad. Nada de esto es ilegal ni está escondido; está escrito. Solo hay que leerlo.</p>
   </div>
 </section>
 
@@ -845,9 +902,26 @@
       <div class="salida">
         <p class="grande" id="c-grande"></p>
         <p id="c-texto" aria-live="polite"></p>
-        <div class="barras">
-          <div class="barra"><span>Sin comisión <b id="c-sin"></b></span><i></i></div>
-          <div class="barra"><span>Con la comisión <b id="c-con"></b></span><div class="pila"><i class="tu" id="c-barra-tu"></i><i class="comi" id="c-barra-comi"></i></div></div>
+        <div class="dibujo" aria-hidden="true">
+          <svg viewBox="0 0 400 200" focusable="false">
+            <defs>
+              <pattern id="c-rayas" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFE600"/><rect width="2" height="7" fill="rgba(28,34,48,.22)"/></pattern>
+              <clipPath id="c-corte"><rect id="c-corte-r" x="-8" y="-8" width="416" height="216"/></clipPath>
+            </defs>
+            <path class="eje" d="M0 199.5H400"/>
+            <g clip-path="url(#c-corte)">
+              <path class="hueco" id="c-hueco"/>
+              <path class="l-con" id="c-linea-con"/>
+              <path class="l-sin" id="c-linea-sin"/>
+              <circle class="p-con" id="c-punto-con" r="4"/>
+              <circle class="p-sin" id="c-punto-sin" r="4"/>
+            </g>
+          </svg>
+          <p class="anos-eje"><span>Hoy</span><span id="c-anos-eje"></span></p>
+        </div>
+        <div class="claves">
+          <p><i aria-hidden="true"></i>Sin comisión <b id="c-sin"></b></p>
+          <p class="con"><i aria-hidden="true"></i>Con la comisión <b id="c-con"></b></p>
           <p class="leyenda-barra"><i aria-hidden="true"></i>Lo que se lleva la comisión</p>
         </div>
         <p class="nota">Supuestos de ejemplo que eliges tú: la misma rentabilidad todos los años, sin impuestos ni inflación. Sirve para ver el efecto de la comisión; no es una previsión ni una recomendación.</p>
@@ -930,7 +1004,7 @@
     <div class="mancheta" aria-hidden="true"><span>La Letra Pequeña</span><span>Los primeros números</span><span>Enero de 2027</span></div>
     <h2 class="titulo" id="revista-titulo">Lo que vas a leer en enero.</h2>
     <div class="columnas">
-      <article><p class="kicker">Nº 01 · Concepto · 11 ene</p><h3>Por qué el oro no es solo un activo refugio</h3><p>Qué mueve el oro cuando no hay crisis. La primera versión tenía errores, y la corrección sigue a la vista.</p><button type="button" class="enlace abrir-oro">Leer el ejemplo →</button></article>
+      <article><p class="kicker">Nº 01 · Concepto · 11 ene</p><h3>Por qué el oro no es solo un activo refugio</h3><p>Qué mueve el oro cuando no hay crisis. La primera versión tenía errores, y la corrección sigue a la vista.</p><a class="enlace" href="articulos/oro-activo-refugio.html">Leer el ejemplo →</a></article>
       <article><p class="kicker">Nº 02 · Concepto · 18 ene</p><h3>Un beneficio auditado no es un beneficio de calidad</h3><p>Dos empresas con el mismo beneficio pueden estar en sitios muy distintos. En qué nota de las cuentas se ve.</p><span class="pronto">Sale el lunes 18 de enero</span></article>
       <article><p class="kicker">Nº 03 · Concepto · 25 ene</p><h3>La letra pequeña de un fondo</h3><p>Lo que de verdad pagas en comisiones, y en qué página del documento de datos fundamentales aparece.</p><span class="pronto">Sale el lunes 25 de enero</span></article>
     </div>
@@ -946,10 +1020,10 @@
   <section id="articulos" class="sub" hidden>
     <div class="cuerpo">
       <h2 class="titulo">Artículos.</h2>
-      <p class="intro">Cada lunes, uno nuevo, a partir del 11 de enero de 2027. Este es el índice de los ocho primeros: pulsa uno para ver de qué va. Cuando se publique, el título llevará al artículo.</p>
+      <p class="intro">Cada lunes, uno nuevo, a partir del 11 de enero de 2027. Este es el índice de los ocho primeros: pulsa uno para ver de qué va. Cada artículo publicado tiene su propia página, con su dirección para compartirla.</p>
       <div class="indice">
         <div class="cab"><span>Nº · Concepto</span><span>Lunes</span></div>
-        <details class="primero"><span class="al-margen">empieza por aquí</span><summary><span class="n">01</span><span class="t">Por qué el oro no es solo un activo refugio</span><span class="puntos"></span><span class="f">11 ene</span><span class="mas">+</span></summary><p>Qué mueve el oro cuando no hay crisis, y por qué la primera versión de este artículo tenía errores y cómo se corrigieron.</p><p><button type="button" class="cta" id="abrir-oro">Leer la versión actual, de ejemplo</button></p></details>
+        <details class="primero"><span class="al-margen">empieza por aquí</span><summary><span class="n">01</span><span class="t">Por qué el oro no es solo un activo refugio</span><span class="puntos"></span><span class="f">11 ene</span><span class="mas">+</span></summary><p>Qué mueve el oro cuando no hay crisis, y por qué la primera versión de este artículo tenía errores y cómo se corrigieron.</p><p><a class="cta" href="articulos/oro-activo-refugio.html">Leer la versión actual, de ejemplo</a></p></details>
         <details><summary><span class="n">02</span><span class="t">Un beneficio auditado no es un beneficio de calidad</span><span class="puntos"></span><span class="f">18 ene</span><span class="mas">+</span></summary><p>Dos empresas con el mismo beneficio pueden estar en sitios muy distintos. En qué nota de las cuentas se ve.</p></details>
         <details><summary><span class="n">03</span><span class="t">La letra pequeña de un fondo</span><span class="puntos"></span><span class="f">25 ene</span><span class="mas">+</span></summary><p>Lo que de verdad pagas en comisiones y en qué página del documento de datos fundamentales aparece.</p></details>
         <details><summary><span class="n">04</span><span class="t">La deuda pública</span><span class="puntos"></span><span class="f">1 feb</span><span class="mas">+</span></summary><p>Quién la compra, quién la paga y hasta dónde aguanta, con las cifras oficiales del mes.</p></details>
@@ -997,11 +1071,56 @@
           <tr data-prod="plan"><th>Plan de pensiones</th><td data-prod="plan" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es</td><td data-prod="plan" data-nivel="2"><span class="orden" aria-hidden="true"></span>Comisiones, rescate, fiscalidad<span class="antes" hidden>Antes de leer esto conviene saber qué es un plan de pensiones (columna «Conocer»).</span></td><td data-prod="plan" data-nivel="3"><span class="orden" aria-hidden="true"></span>Pensión pública frente a ahorro privado<span class="antes" hidden>Antes de leer esto conviene saber comisiones y rescate de un plan (columna «La letra pequeña»).</span></td></tr>
           <tr data-prod="acciones"><th>Acciones</th><td data-prod="acciones" data-nivel="1"><span class="orden" aria-hidden="true"></span>Qué es una acción, sectores</td><td data-prod="acciones" data-nivel="2"><span class="orden" aria-hidden="true"></span>Dividendos, dilución, cuentas básicas<span class="antes" hidden>Antes de leer esto conviene saber qué es una acción y qué sectores hay (columna «Conocer»).</span></td><td data-prod="acciones" data-nivel="3"><span class="orden" aria-hidden="true"></span><span class="mark" style="font-weight:600;color:var(--tinta)">Un beneficio auditado no es un beneficio de calidad</span><small>Nº 2 · 18 de enero</small><span class="antes" hidden>Antes de leer esto conviene saber las cuentas básicas: beneficio, caja y deuda (columna «La letra pequeña»).</span></td></tr>
           <tr data-prod="bonos"><th>Bonos y deuda pública</th><td data-prod="bonos" data-nivel="1"><span class="orden" aria-hidden="true"></span><span class="mark" style="font-weight:600;color:var(--tinta)">La deuda pública y la resta que lo decide todo</span><small>Nº 4 · 1 de febrero</small></td><td data-prod="bonos" data-nivel="2"><span class="orden" aria-hidden="true"></span>Duración, riesgo de tipos<span class="antes" hidden>Antes de leer esto conviene saber qué es un bono y qué es la deuda pública (columna «Conocer»).</span></td><td data-prod="bonos" data-nivel="3"><span class="orden" aria-hidden="true"></span>r − g y sostenibilidad de la deuda<span class="antes" hidden>Antes de leer esto conviene saber duración y riesgo de tipos (columna «La letra pequeña»).</span></td></tr>
-          <tr data-prod="oro"><th>Oro, Bitcoin…</th><td data-prod="oro" data-nivel="1"><span class="orden" aria-hidden="true"></span><button type="button" class="abrir-oro"><span class="mark">Por qué el oro no es solo un activo refugio</span><small>Nº 1 · 11 de enero</small></button></td><td data-prod="oro" data-nivel="2"><span class="orden" aria-hidden="true"></span>Mitos y costes<span class="antes" hidden>Antes de leer esto conviene saber qué son el oro y Bitcoin como activos (columna «Conocer»).</span></td><td data-prod="oro" data-nivel="3"><span class="orden" aria-hidden="true"></span>Su papel según el régimen macro<span class="antes" hidden>Antes de leer esto conviene saber mitos y costes de tenerlos (columna «La letra pequeña»).</span></td></tr>
+          <tr data-prod="oro"><th>Oro, Bitcoin…</th><td data-prod="oro" data-nivel="1"><span class="orden" aria-hidden="true"></span><a href="articulos/oro-activo-refugio.html"><span class="mark">Por qué el oro no es solo un activo refugio</span><small>Nº 1 · 11 de enero</small></a></td><td data-prod="oro" data-nivel="2"><span class="orden" aria-hidden="true"></span>Mitos y costes<span class="antes" hidden>Antes de leer esto conviene saber qué son el oro y Bitcoin como activos (columna «Conocer»).</span></td><td data-prod="oro" data-nivel="3"><span class="orden" aria-hidden="true"></span>Su papel según el régimen macro<span class="antes" hidden>Antes de leer esto conviene saber mitos y costes de tenerlos (columna «La letra pequeña»).</span></td></tr>
         </tbody>
       </table>
       </div>
       <p class="leyenda">Lo marcado con rotulador ya tiene número y fecha. Lo demás está por escribir. Esto es un orden de lectura, no un consejo sobre tu dinero: para eso hay profesionales autorizados.</p>
+
+      <!-- Anatomía de un documento: hoja de ejemplo con notas a boli que se tocan -->
+      <div class="anatomia" id="anatomia">
+        <h3>Anatomía de un documento: dónde mirar.</h3>
+        <p class="intro">Este es el «documento de datos fundamentales» de un fondo inventado. Los fondos que se venden a particulares en la Unión Europea lo llevan, con los mismos apartados y en el mismo orden. Toca cada número a boli y te digo qué mirar ahí.</p>
+        <div class="anat-hoja">
+          <p class="anat-cab"><span>Documento de datos fundamentales</span><span>Ejemplo ilustrativo</span></p>
+          <h4>Fondo Ejemplo Bolsa Global, FI</h4>
+          <p class="anat-sub">Sociedad gestora: Gestora Ejemplo, SGIIC, S. A. · Documento ficticio, creado para esta web.</p>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-1" aria-label="Nota 1: qué es este producto"><span>1</span></button>
+            <h5>¿Qué es este producto?</h5>
+            <p>Fondo de inversión de renta variable internacional. Invierte al menos el 75 % de su patrimonio en acciones de empresas de países desarrollados y hasta un 25 % en renta fija y liquidez.</p>
+            <p class="anat-nota" id="anat-1" hidden><b>En qué invierte de verdad.</b> El nombre orienta; este párrafo es el que cuenta. Fíjate en los porcentajes y en las palabras «al menos» y «hasta».</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-2" aria-label="Nota 2: el indicador de riesgo"><span>2</span></button>
+            <h5>¿Qué riesgos corro y qué podría obtener a cambio?</h5>
+            <div class="anat-riesgo" role="img" aria-label="Indicador de riesgo: 4 en una escala del 1 al 7"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span><span>6</span><span>7</span></div>
+            <p>El indicador de riesgo presupone que usted mantendrá el producto durante 5 años.</p>
+            <p class="anat-nota" id="anat-2" hidden><b>El riesgo, del 1 al 7.</b> Un número más alto significa que el valor puede moverse más, hacia arriba y hacia abajo. Vale solo si aguantas todo el plazo que indica.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-3" aria-label="Nota 3: los escenarios de rentabilidad"><span>3</span></button>
+            <h5>Escenarios de rentabilidad</h5>
+            <p>Inversión de 10.000 €. Lo que podría recibir si sale después de 5 años:</p>
+            <dl><dt>Tensión</dt><dd>4.870 €</dd><dt>Desfavorable</dt><dd>8.210 €</dd><dt>Moderado</dt><dd>12.340 €</dd><dt>Favorable</dt><dd>16.900 €</dd></dl>
+            <p class="anat-nota" id="anat-3" hidden><b>Cuatro futuros posibles, no una promesa.</b> Se calculan con lo que pasó en años anteriores. Lee los cuatro, no solo el favorable.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-4" aria-label="Nota 4: los costes"><span>4</span></button>
+            <h5>¿Cuáles son los costes?</h5>
+            <dl><dt>Costes de entrada</dt><dd>0 %</dd><dt>Costes de salida</dt><dd>0 %</dd><dt>Comisiones de gestión y otros costes de funcionamiento</dt><dd>1,60 % al año</dd><dt>Costes de operación</dt><dd>0,20 % al año</dd></dl>
+            <p class="anat-nota" id="anat-4" hidden><b>Lo que te cuesta cada año.</b> Suma la gestión y la operación: aquí, un 1,80 % al año, ganes o pierdas. Lo que eso pesa con el tiempo lo puedes ver en la <a href="#calculadora" data-pestana="inicio" data-ir="calculadora">calculadora de Inicio</a>.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-5" aria-label="Nota 5: cuánto tiempo mantener la inversión"><span>5</span></button>
+            <h5>¿Cuánto tiempo debo mantener la inversión, y puedo retirar dinero de manera anticipada?</h5>
+            <p>Período de mantenimiento recomendado: 5 años. Puede solicitar el reembolso cualquier día hábil, sin comisión de reembolso.</p>
+            <p class="anat-nota" id="anat-5" hidden><b>El plazo para el que está pensado.</b> Compáralo con cuándo vas a necesitar ese dinero, y mira si salir antes tiene algún coste.</p>
+          </div>
+          <p class="anat-pie">Documento de ejemplo. No corresponde a ningún producto ni entidad reales. Cifras ilustrativas.</p>
+        </div>
+        <p class="leyenda">Los apartados y su orden los fija el Reglamento (UE) n.º 1286/2014, sobre los documentos de datos fundamentales. Esto enseña a leer el documento; no es un consejo sobre ningún producto.</p>
+      </div>
     </div>
   </section>
 
@@ -1050,13 +1169,13 @@
         <h4>«Por qué el oro no es solo un activo refugio»</h4>
         <div class="antes-despues">
           <div class="mal"><h5>Lo que ponía, sin fuente</h5>
-            <ul><li>El oro subió un 68 % en 2020</li><li>El oro cayó un 28 % en 2022</li><li>Una correlación de −0,82</li><li>Un 10 % de demanda industrial</li></ul>
+            <ul><li><span>El oro subió un 68 % en 2020</span></li><li><span>El oro cayó un 28 % en 2022</span></li><li><span>Una correlación de −0,82</span></li><li><span>Un 10 % de demanda industrial</span></li></ul>
           </div>
           <div class="bien"><h5>Lo que pone ahora</h5>
             <ul><li><b>+24,6 % en 2020</b> (World Gold Council)</li><li><b>+0,4 % en 2022</b> (World Gold Council)</li><li><b>Un dato documentado</b> de RBC en su lugar</li><li><b>En torno al 7 %</b> de demanda tecnológica</li></ul>
           </div>
         </div>
-        <p class="pie-errata">La corrección sigue a la vista dentro del artículo. <button type="button" class="enlace abrir-oro">Ver el artículo corregido →</button></p>
+        <p class="pie-errata">La corrección sigue a la vista dentro del artículo. <a class="enlace" href="articulos/oro-activo-refugio.html">Ver el artículo corregido →</a></p>
       </article>
     </div>
   </section>
@@ -1081,6 +1200,23 @@
           <div><span>Lo que leo</span><span>Cuentas anuales, documentos de datos fundamentales, folletos de emisión, informes de bancos centrales</span></div>
           <div><span>Lo que no hago</span><span>Recomendar qué comprar ni gestionar dinero de nadie</span></div>
         </div>
+      </div>
+      <!-- Mis reglas: las diez líneas rojas de La Letra Pequeña -->
+      <div class="reglas" id="reglas">
+        <h3>Mis reglas: lo que nunca habrá en La Letra Pequeña.</h3>
+        <ol>
+          <li><span><b>«Compra» o «vende».</b> Tampoco «está barata» ni «es buen momento para entrar»: sería una recomendación de inversión.</span></li>
+          <li><span><b>Consejos personalizados.</b> Ni siquiera si me preguntas por tu caso: eso es asesoramiento, y está reservado a profesionales autorizados.</span></li>
+          <li><span><b>Una cifra sin fuente.</b></span></li>
+          <li><span><b>Una posición propia oculta</b> en lo que analizo.</span></li>
+          <li><span><b>Datos de clientes, de mi familia o de mi cartera</b> con importes.</span></li>
+          <li><span><b>Testimonios inventados</b> ni cifras de lectores falsas.</span></li>
+          <li><span><b>Presumir de rentabilidad.</b></span></li>
+          <li><span><b>Publicidad, afiliados ni patrocinios.</b></span></li>
+          <li><span><b>Urgencia o miedo.</b> Ni «¡última oportunidad!» ni «el mercado se va a hundir».</span></li>
+          <li><span><b>Política partidista.</b> Analizo políticas económicas, sin tomar partido por ningún partido.</span></li>
+        </ol>
+        <p class="reglas-pie">Si ves que me salto alguna, dímelo: lo corrijo a la vista y queda apuntado en el <a class="enlace" href="#historial" data-pestana="historial">Historial</a>.</p>
       </div>
     </div>
   </section>
@@ -1125,122 +1261,6 @@
   </div>
 </footer>
 
-<!-- ============ Lector del artículo ============ -->
-<div class="lector" id="lector" role="dialog" aria-modal="true" aria-labelledby="lector-titulo">
-  <div class="hoja">
-    <button class="cerrar" type="button" id="cerrar-lector" aria-label="Cerrar artículo">✕</button>
-    <div class="num">Ejemplo · Concepto · 8 min de lectura</div>
-    <h1 id="lector-titulo">Por qué el oro no es solo un activo refugio</h1>
-    <div class="meta">Edu · EduInvest · Versión corregida en noviembre de 2026</div>
-    <div class="article-body">
-<h2>Introducción: el relato incompleto del "puerto seguro"</h2>
-
-<p>
-  Cuando los mercados tiemblan, la narrativa es siempre la misma: "el oro sube porque los inversores buscan refugio". Es cierto. Pero es una verdad tan parcial que, tomada como única explicación, puede llevarte a tomar decisiones de inversión erróneas.
-</p>
-
-<p>
-  El oro no es un activo simple. Es simultáneamente una materia prima industrial, una reserva de valor milenaria, un instrumento de política monetaria para los bancos centrales y un termómetro de la confianza en el sistema financiero global. Entenderlo solo como "refugio" es como describir el agua diciendo únicamente que apaga la sed.
-</p>
-
-<div class="article-pullquote">
-  El oro no sube porque la gente tiene miedo. El oro sube cuando el coste de oportunidad de tenerlo cae —y eso ocurre en circunstancias mucho más específicas de lo que la mayoría cree.
-</div>
-
-<h2>El motor técnico: tipos reales negativos</h2>
-
-<p class="con-nota"><span class="nota-margen" role="note">Lo importante: el tipo de interés menos la inflación.</span>
-  El principal driver del precio del oro no es el miedo genérico: es la evolución de los <strong>tipos de interés reales</strong> (tipos nominales menos inflación esperada). Durante casi dos décadas la relación fue muy estrecha y tiene una lógica económica coherente. Pero, como verás en los datos, desde 2022 se ha debilitado, y entender por qué es parte de la letra pequeña.
-</p>
-
-<p>
-  El oro no ofrece cupón, dividendo ni renta. Tenerlo tiene un coste de oportunidad: todo lo que podrías ganar si invirtieras ese capital en un bono del Tesoro, por ejemplo. Cuando los tipos reales son elevados y positivos, ese coste de oportunidad es alto, y el oro resulta poco atractivo. Cuando los tipos reales caen —porque la inflación supera a los tipos nominales, o porque los bancos centrales recortan agresivamente— el coste de oportunidad del oro se desvanece, y el activo se vuelve competitivo.
-</p>
-
-<div class="article-analogy">
-  <div class="article-analogy-label">Analogía · Vida cotidiana</div>
-  <p>
-    Imagina que tienes 10.000€ guardados en casa en un cajón. Si el banco te ofrece un depósito al 4%, el coste de tener ese dinero en el cajón es de 400€ al año en intereses que dejas de ganar. Eso es exactamente lo que ocurre con el oro: no "produce" nada, y cuando el dinero en "el cajón del sistema" (bonos, depósitos) ofrece rentabilidad real positiva, el oro pierde atractivo. Cuando los tipos reales van a cero o negativo, guardar el dinero "en el cajón de oro" ya no tiene tanto coste relativo. Y el precio sube.
-  </p>
-</div>
-
-<div class="article-databox con-nota"><span class="nota-margen" role="note">Fíjate en el salto: del 84&nbsp;% al 3&nbsp;%.</span>
-  <div class="article-databox-label">Datos clave · Correlación oro / tipos reales</div>
-  <div class="article-databox-grid">
-    <div class="databox-item">
-      <div class="databox-value">84%</div>
-      <div class="databox-label">Del movimiento del oro ligado al tipo real a 10 años de EE.UU. entre 2005 y 2021 (R²). En 2022-2023, solo un 3%</div>
-    </div>
-    <div class="databox-item">
-      <div class="databox-value">+24,6%</div>
-      <div class="databox-label">Subida del oro en 2020 (en dólares), con el tipo real a 10 años cayendo hasta el −1%</div>
-    </div>
-    <div class="databox-item">
-      <div class="databox-value">+0,4%</div>
-      <div class="databox-label">Oro en 2022 (en dólares), aunque el tipo real a 10 años pasó de −0,7% a +1,4%</div>
-    </div>
-  </div>
-  <p class="article-sources">
-    Fuentes: R² de <a href="https://www.rbcwealthmanagement.com/en-us/insights/golds-regime-change" target="_blank" rel="noopener">RBC Wealth Management (jun-2025)</a>.
-    Rentabilidad del oro: World Gold Council, <a href="https://www.gold.org/goldhub/research/outlook-2021" target="_blank" rel="noopener">Gold Outlook 2021</a> y <a href="https://www.gold.org/goldhub/research/gold-market-commentary-december-2022" target="_blank" rel="noopener">Gold Market Commentary dic-2022</a>.
-    Tipo real a 10 años (medias mensuales): Reserva Federal de St. Louis, <a href="https://fred.stlouisfed.org/series/FII10" target="_blank" rel="noopener">serie FII10</a>.
-  </p>
-</div>
-
-<h2>Desarrollo: más allá del refugio — los tres factores ignorados</h2>
-
-<p>
-  Una vez establecida la correlación con los tipos reales, hay otros tres vectores que la mayoría de analistas de retail subestiman gravemente.
-</p>
-
-<p class="con-nota"><span class="nota-margen" role="note">Lo que casi nadie mira.</span>
-  <strong>1. Demanda de bancos centrales:</strong> Desde 2010, y de forma acelerada tras las sanciones a Rusia en 2022, los bancos centrales de economías emergentes —China, India, Polonia, Turquía— llevan comprando oro de forma sistemática para reducir su exposición al dólar. En 2023, los bancos centrales compraron 1.037 toneladas de oro, más de 1.000 por segundo año consecutivo (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks" target="_blank" rel="noopener">World Gold Council</a>). Eso explica buena parte de por qué en 2022 el oro aguantó aunque los tipos reales subían. Esto no es un fenómeno cíclico: es una tendencia estructural de dedolarización que tiene décadas por delante.
-</p>
-
-<p>
-  <strong>2. Demanda industrial y tecnológica:</strong> El oro no es solo joyería y lingotes. Es un conductor eléctrico excepcional con resistencia a la corrosión que lo hace imprescindible en electrónica de precisión, conectores, semiconductores y, de forma creciente, en tecnología médica y aeroespacial. La tecnología se llevó 298 toneladas en 2023, en torno al 7% de la demanda total, y la mayor parte fue electrónica (<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/technology" target="_blank" rel="noopener">World Gold Council</a>). Es una demanda estable pero pequeña, y en 2023 marcó el mínimo de la serie: no mueve el precio, pero la narrativa "refugio" la ignora.
-</p>
-
-<p>
-  <strong>3. Comportamiento en distintos ciclos de mercado:</strong> La correlación del oro con la renta variable es cercana a cero a largo plazo, pero varía significativamente según el régimen de mercado. En recesiones deflacionarias (2008-2009), el oro inicialmente cae junto a todo lo demás, porque los inversores liquidan posiciones para cubrir pérdidas en otros activos. Pero se recupera mucho más rápido. En la estanflación de los años 70 (inflación + bajo crecimiento), el oro brilló con especial intensidad. En 2022, con inflación alta pero tipos reales subiendo con fuerza, se quedó prácticamente plano en dólares: ni brilló ni se hundió. En expansiones con tipos bajos (2009-2020), también subió. El único entorno donde pierde atractivo de forma sostenida es el de crecimiento sólido con tipos reales positivos y altos.
-</p>
-
-<div class="article-pullquote">
-  Los bancos centrales de economías emergentes no compran oro porque tengan miedo. Lo compran porque quieren independencia del sistema financiero occidental. Eso es una demanda estructural, no especulativa.
-</div>
-
-<h2>Conclusión: ¿cómo pensar el oro en cartera?</h2>
-
-<p>
-  El oro es un activo legítimo y con fundamentos sólidos. Pero para entenderlo hay que saber <em>exactamente</em> qué papel cumple y qué condiciones lo favorecen.
-</p>
-
-<p>
-  No es una apuesta al apocalipsis. Puede funcionar como cobertura contra la pérdida de valor de las divisas fiduciarias, contra los tipos reales negativos y contra la inestabilidad geopolítica que fragmenta el orden financiero global. En ese sentido, quien lo incluye en una cartera diversificada suele hacerlo no como especulación, sino como póliza de seguro con fundamento macroeconómico.
-</p>
-
-<p>
-  Un error frecuente es tratarlo como algo que "sube cuando hay miedo" y olvidarlo cuando "la situación se calma". Eso es reaccionar a la narrativa, no al análisis. Y en los mercados, la narrativa siempre llega tarde.
-</p>
-
-<p>
-  <strong>Para entender el oro, la pregunta útil no es "¿está el mundo en peligro?". Es: "¿qué está pasando con los tipos reales, y qué peso tienen la dedolarización y el riesgo geopolítico?"</strong>
-</p>
-
-<div class="article-correction">
-  <strong>Corrección · noviembre de 2026.</strong> La primera versión de este artículo daba cifras sin fuente que eran erróneas: una subida del oro del 68% en 2020 (fue del 24,6%), una caída del 28% en 2022 (subió un 0,4%), una correlación de −0,82 que no he podido documentar y un 10% de demanda industrial (es en torno al 7%). Las he sustituido por datos con su fuente. Equivocarse es parte de aprender; esconderlo, no.
-</div>
-
-<p class="article-sources article-position">
-  <strong>Posiciones del autor:</strong> en el momento de publicar este artículo tengo posición en oro.
-</p>
-
-
-    </div>
-    <div class="disclaimer">Este artículo tiene carácter exclusivamente educativo e informativo. No constituye asesoramiento financiero ni recomendación de inversión. Invertir en materias primas implica riesgo de pérdida de capital.</div>
-  </div>
-</div>
-
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1274,27 +1294,23 @@
   var clausulas = 'La sociedad gestora percibirá una comisión de gestión del 1,85 % anual sobre el patrimonio del fondo, devengada diariamente. Los costes de operación de la cartera no están incluidos en los gastos corrientes. Parte de la comisión de gestión podrá ser abonada a la entidad comercializadora en concepto de incentivos. Los reembolsos solicitados durante los tres primeros años devengarán una comisión del 2 %. El partícipe declara haber recibido el documento de datos fundamentales. Las rentabilidades pasadas no garantizan rentabilidades futuras. Conforme a la NIIF 16, los contratos de arrendamiento se reconocen en el balance como un activo por derecho de uso y un pasivo por arrendamiento. Para el descuento de los pagos se utiliza el tipo de interés incremental del Grupo, estimado por la dirección. La parte de principal de los pagos por arrendamientos se presenta dentro de las actividades de financiación. El emisor podrá amortizar anticipadamente los valores en las fechas previstas en las condiciones finales. ';
   var t = ''; for (var i = 0; i < 40; i++) t += clausulas; fondo.textContent = t;
 
-  /* Lector del artículo */
-  var lector = document.getElementById('lector'), ultimo = null;
-  function abrir(e) { ultimo = e.currentTarget; lector.classList.add('abierto'); body.classList.add('sin-scroll'); lector.scrollTop = 0; document.getElementById('cerrar-lector').focus(); }
-  function cerrar() { lector.classList.remove('abierto'); body.classList.remove('sin-scroll'); if (ultimo) ultimo.focus(); }
-  document.getElementById('abrir-oro').addEventListener('click', abrir);
-  [].forEach.call(document.querySelectorAll('.abrir-oro'), function (b) { b.addEventListener('click', abrir); });
-  document.getElementById('cerrar-lector').addEventListener('click', cerrar);
-  lector.addEventListener('click', function (e) { if (e.target === lector) cerrar(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lector.classList.contains('abierto')) cerrar(); });
-
   /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
   var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
   var titulos = { inicio: 'La Letra Pequeña — EduInvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
+  var orden = ['inicio', 'articulos', 'empieza', 'historial', 'sobre-mi', 'suscribirme'], pestanaActual = null;
   function mostrar(pestana, ir) {
-    if (!reduce && document.startViewTransition && document.readyState === 'complete') { var vt = document.startViewTransition(function () { mostrarYa(pestana, ir); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return; }
+    if (!vistas[pestana]) pestana = 'inicio';
+    /* pasar la hoja: solo al cambiar de pestaña, y hacia el lado del menú al que se va */
+    if (pestanaActual && pestana !== pestanaActual && !reduce && document.startViewTransition && document.readyState === 'complete') {
+      document.documentElement.classList.toggle('atras', orden.indexOf(pestana) < orden.indexOf(pestanaActual));
+      var vt = document.startViewTransition(function () { mostrarYa(pestana, ir, true); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return;
+    }
     mostrarYa(pestana, ir);
   }
-  function mostrarYa(pestana, ir) {
+  function mostrarYa(pestana, ir, hoja) {
     if (!vistas[pestana]) pestana = 'inicio';
-    var vista = vistas[pestana];
-    [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce); });
+    var vista = vistas[pestana]; pestanaActual = pestana;
+    [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce && !hoja); });
     [].forEach.call(document.querySelectorAll('.interior .sub'), function (sec) { sec.hidden = sec.id !== pestana; });
     [].forEach.call(document.querySelectorAll('[data-pestana]'), function (a) { if (a.dataset.pestana === pestana && !a.dataset.ir) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = titulos[pestana];
@@ -1311,7 +1327,8 @@
   });
   /* direcciones de la web anterior (#hero, #newsletter, #suscripcion) siguen funcionando */
   var antiguas = { hero: 'inicio', newsletter: 'recibes', suscripcion: 'suscribirme' };
-  function desdeHash() { var h = location.hash.replace('#', ''); h = antiguas[h] || h; var el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
+  var dentro = { reglas: 'sobre-mi', anatomia: 'empieza' }; /* apartados con dirección propia dentro de una pestaña */
+  function desdeHash() { var h = location.hash.replace('#', ''); h = antiguas[h] || h; if (dentro[h]) { mostrar(dentro[h], h); return; } var el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
   window.addEventListener('popstate', desdeHash);
   desdeHash();
 
@@ -1356,6 +1373,22 @@
   })();
 
   /* ============ 12 ideas ============ */
+
+  /* Anatomía de un documento: cada número a boli abre su nota (una a la vez) */
+  (function () {
+    var puntos = [].slice.call(document.querySelectorAll('.anatomia .punto')); if (!puntos.length) return;
+    function abrir(p, on) { p.parentElement.classList.toggle('abierto', on); p.setAttribute('aria-expanded', on ? 'true' : 'false'); document.getElementById(p.getAttribute('aria-controls')).hidden = !on; }
+    puntos.forEach(function (p) { p.addEventListener('click', function () { var on = p.getAttribute('aria-expanded') !== 'true'; puntos.forEach(function (o) { abrir(o, false); }); abrir(p, on); }); });
+    abrir(puntos[0], true);
+  })();
+
+  /* La fe de erratas se corrige sola la primera vez que se ve */
+  (function () {
+    var ficha = document.querySelector('.errata-ficha'); if (!ficha || reduce || !('IntersectionObserver' in window)) return;
+    ficha.classList.add('espera');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ficha.classList.add('corrige'); io.disconnect(); } }); }, { threshold: 0.35 });
+    io.observe(ficha);
+  })();
 
   /* 3 · Rotulador: cada marca se pinta cuando entra en pantalla */
   (function () {
@@ -1411,26 +1444,45 @@
       if (aplicarGlosario) aplicarGlosario(texto);
     }
     function situar(x, y, dedo) {
-      medir(); var R = lente.offsetWidth / 2, sube = dedo ? R + 14 : 0; /* con el dedo, la lupa va por encima para que se vea */
+      medir(); var R = lente.offsetWidth / 2, sube = dedo === true ? R + 14 : 0; /* con el dedo, la lupa va por encima para que se vea */
       lente.style.transform = 'translate(' + (doc.offsetLeft + x - R).toFixed(1) + 'px,' + (doc.offsetTop + y - R - sube).toFixed(1) + 'px)';
       clon.style.transform = 'translate(' + (R - x * K).toFixed(1) + 'px,' + (R - y * K).toFixed(1) + 'px) scale(' + K + ')';
       lente.classList.add('on');
+      if (dedo === 'demo') return; /* en la presentación no se destapa la frase */
       var d = doc.getBoundingClientRect(), rs = clave.getClientRects();
       for (var i = 0; i < rs.length; i++) { var c = rs[i]; if (x > c.left - d.left - 4 && x < c.right - d.left + 4 && y > c.top - d.top - 4 && y < c.bottom - d.top + 4) { abrirExplica(); break; } }
     }
-    function desdePuntero(e) { var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top, e.pointerType === 'touch'); }
+    function desdePuntero(e) { demo = 0; var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top, e.pointerType === 'touch'); }
+    /* La lupa se presenta sola: la primera vez que se ve, cruza despacio una línea y se para. En cuanto tocas, es tuya. */
+    var demo = 0;
+    function presentar() {
+      var d = doc.getBoundingClientRect(), c = clave.getBoundingClientRect(), y = c.top - d.top > 110 ? c.top - d.top - 64 : c.bottom - d.top + 64;
+      y = Math.max(40, Math.min(doc.offsetHeight - 40, y));
+      var x0 = doc.offsetWidth * .16, x1 = doc.offsetWidth * .66, t0 = 0; demo = 1;
+      requestAnimationFrame(function paso(t) {
+        if (!demo) return; if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 2600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        situar(x0 + (x1 - x0) * e, y, 'demo');
+        if (k < 1) requestAnimationFrame(paso); else demo = 0;
+      });
+    }
+    if (!reduce && 'IntersectionObserver' in window) {
+      var ioLupa = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ioLupa.disconnect(); presentar(); } }); }, { threshold: 0.7 });
+      ioLupa.observe(doc);
+    }
     poner(semana);
     window.addEventListener('resize', medir);
     doc.addEventListener('pointerdown', desdePuntero);
     doc.addEventListener('pointermove', desdePuntero);
     doc.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') lente.classList.remove('on'); });
     boton.addEventListener('click', function () {
+      demo = 0;
       if (!explica.hidden) { cerrarExplica(); return; }
       var d = doc.getBoundingClientRect(); medir(); var c = clave.getClientRects()[0];
       situar(c.left - d.left + Math.min(c.width / 2, 80), c.top - d.top + c.height / 2);
       abrirExplica();
     });
-    otro.addEventListener('click', function () { poner(actual + 1); });
+    otro.addEventListener('click', function () { demo = 0; poner(actual + 1); });
   })();
 
   /* 7 · Calculadora: lo que se lleva una comisión con los años */
@@ -1439,20 +1491,54 @@
     var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
     var pct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
     function num(id, min, max, def) { var v = parseFloat(String(document.getElementById(id).value).replace(',', '.')); if (isNaN(v)) v = def; return Math.min(max, Math.max(min, v)); }
+    function el(id) { return document.getElementById(id); }
+    var W = 400, H = 200, ahora = null, rueda = 0;
+    /* pinta las cifras y el dibujo de un estado (dinero, años, rentabilidad, comisión) */
+    function pintar(s) {
+      var sin = s.P * Math.pow(1 + s.r, s.n), con = s.P * Math.pow((1 + s.r) * (1 - s.c), s.n), dif = Math.max(0, sin - con);
+      el('c-grande').innerHTML = 'La comisión se lleva <span class="mark rot pintado">' + eur.format(dif) + '</span>.';
+      el('c-sin').textContent = eur.format(sin);
+      el('c-con').textContent = eur.format(con);
+      var N = 40, tope = Math.max(sin, con, s.P, 1), a = '', b = '', vuelta = '', x, ya, yb;
+      for (var i = 0; i <= N; i++) {
+        var t = s.n * i / N; x = (W * i / N).toFixed(1);
+        ya = (H - 2 - s.P * Math.pow(1 + s.r, t) / tope * (H - 12)).toFixed(1);
+        yb = (H - 2 - s.P * Math.pow((1 + s.r) * (1 - s.c), t) / tope * (H - 12)).toFixed(1);
+        a += (i ? 'L' : 'M') + x + ' ' + ya; b += (i ? 'L' : 'M') + x + ' ' + yb; vuelta = 'L' + x + ' ' + yb + vuelta;
+      }
+      el('c-linea-sin').setAttribute('d', a); el('c-linea-con').setAttribute('d', b); el('c-hueco').setAttribute('d', a + vuelta + 'Z');
+      el('c-punto-sin').setAttribute('cx', W); el('c-punto-sin').setAttribute('cy', ya);
+      el('c-punto-con').setAttribute('cx', W); el('c-punto-con').setAttribute('cy', yb);
+    }
     function calcular() {
-      var P = num('c-dinero', 0, 100000000, 10000), n = num('c-anos', 1, 40, 20), r = num('c-rent', -10, 20, 5) / 100, c = num('c-comi', 0, 5, 1) / 100;
-      var anos = n + (n === 1 ? ' año' : ' años');
-      document.getElementById('c-anos-v').textContent = anos;
-      var sin = P * Math.pow(1 + r, n), con = P * Math.pow((1 + r) * (1 - c), n), dif = Math.max(0, sin - con), parte = sin > 0 ? dif / sin * 100 : 0;
-      document.getElementById('c-grande').innerHTML = 'La comisión se lleva <span class="mark rot pintado">' + eur.format(dif) + '</span>.';
-      document.getElementById('c-texto').textContent = 'Pagas un ' + pct.format(c * 100) + ' % al año, pero al cabo de ' + anos + ' te falta un ' + pct.format(parte) + ' % de lo que habrías tenido sin comisión.';
-      document.getElementById('c-sin').textContent = eur.format(sin);
-      document.getElementById('c-con').textContent = eur.format(con);
-      var w = sin > 0 ? Math.max(0, Math.min(100, con / sin * 100)) : 100;
-      document.getElementById('c-barra-tu').style.width = w.toFixed(2) + '%';
-      document.getElementById('c-barra-comi').style.width = (100 - w).toFixed(2) + '%';
+      var obj = { P: num('c-dinero', 0, 100000000, 10000), n: num('c-anos', 1, 40, 20), r: num('c-rent', -10, 20, 5) / 100, c: num('c-comi', 0, 5, 1) / 100 };
+      var anos = obj.n + (obj.n === 1 ? ' año' : ' años');
+      el('c-anos-v').textContent = anos; el('c-anos-eje').textContent = anos;
+      var sin = obj.P * Math.pow(1 + obj.r, obj.n), con = obj.P * Math.pow((1 + obj.r) * (1 - obj.c), obj.n), parte = sin > 0 ? Math.max(0, sin - con) / sin * 100 : 0;
+      el('c-texto').textContent = 'Pagas un ' + pct.format(obj.c * 100) + ' % al año, pero al cabo de ' + anos + ' te falta un ' + pct.format(parte) + ' % de lo que habrías tenido sin comisión.';
+      cancelAnimationFrame(rueda);
+      if (reduce || !ahora || document.hidden) { ahora = obj; pintar(obj); return; }
+      /* las cifras ruedan y las líneas se mueven hasta el valor nuevo, en vez de saltar */
+      var de = ahora, t0 = 0;
+      rueda = requestAnimationFrame(function paso(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+        ahora = { P: de.P + (obj.P - de.P) * e, n: de.n + (obj.n - de.n) * e, r: de.r + (obj.r - de.r) * e, c: de.c + (obj.c - de.c) * e };
+        pintar(ahora);
+        if (k < 1) rueda = requestAnimationFrame(paso); else ahora = obj;
+      });
     }
     f.addEventListener('input', calcular); f.addEventListener('submit', function (e) { e.preventDefault(); }); calcular();
+    /* la primera vez que se ve, las dos líneas se dibujan de izquierda a derecha, año a año */
+    var corte = el('c-corte-r');
+    if (!reduce && 'IntersectionObserver' in window) {
+      corte.setAttribute('width', 0);
+      var ioDib = new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (!e.isIntersecting) return; ioDib.disconnect(); var t0 = 0;
+        requestAnimationFrame(function traza(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1700), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; corte.setAttribute('width', (416 * q).toFixed(1)); if (k < 1) requestAnimationFrame(traza); });
+      }); }, { threshold: 0.6 });
+      ioDib.observe(document.querySelector('.calc .dibujo'));
+    }
   })();
 
   /* Contacto: en vez de abrir el programa de correo (que en algunos equipos lleva al buscador), una ventana con la dirección */
@@ -1460,7 +1546,7 @@
     var caja = document.getElementById('contacto'); if (!caja) return;
     var copiar = document.getElementById('copiar-correo'), aviso = document.getElementById('copiado'), dir = 'consultas@eduinvest.es', origen = null;
     function abrirC(a) { origen = a; caja.hidden = false; body.classList.add('sin-scroll'); aviso.textContent = ''; copiar.focus(); }
-    function cerrarC() { if (caja.hidden) return; caja.hidden = true; if (!lector.classList.contains('abierto')) body.classList.remove('sin-scroll'); if (origen) origen.focus(); }
+    function cerrarC() { if (caja.hidden) return; caja.hidden = true; body.classList.remove('sin-scroll'); if (origen) origen.focus(); }
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
       if (caja.contains(a)) { setTimeout(cerrarC, 0); return; }
@@ -1514,7 +1600,7 @@
       }
     }
     aplicarGlosario = function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); };
-    [].forEach.call(document.querySelectorAll('.article-body, .explica, .calc .intro, .calc .nota, .lista p, .parati .si'), function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); });
+    [].forEach.call(document.querySelectorAll('.explica, .calc .intro, .calc .nota, .lista p, .parati .si'), function (zona) { terminos.forEach(function (t) { envolver(zona, t); }); });
 
     var glosa = document.getElementById('glosa'), activo = null, fijo = false;
     function colocarG() {
@@ -1544,21 +1630,16 @@
     document.addEventListener('focusout', function (e) { if (e.target === activo && !fijo) cerrarG(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && activo) { cerrarG(); e.stopPropagation(); } }, true);
     window.addEventListener('scroll', cerrarG, { passive: true });
-    lector.addEventListener('scroll', cerrarG, { passive: true });
   })();
 
-  /* 9 · Barra de lectura: la página, o el artículo si está abierto */
+  /* 9 · Barra de lectura */
   (function () {
     var barra = document.getElementById('progreso'); if (!barra) return;
     function pintarBarra() {
-      var p;
-      if (lector.classList.contains('abierto')) p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight);
-      else { var h = document.documentElement.scrollHeight - window.innerHeight; p = h > 0 ? window.scrollY / h : 0; }
+      var h = document.documentElement.scrollHeight - window.innerHeight, p = h > 0 ? window.scrollY / h : 0;
       barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
     }
     extrasScroll.push(pintarBarra);
-    lector.addEventListener('scroll', pintarBarra, { passive: true });
-    new MutationObserver(pintarBarra).observe(lector, { attributes: true, attributeFilter: ['class'] });
   })();
 
   /* ===================== Ronda 2 ===================== */
@@ -1587,6 +1668,44 @@
     var c = document.getElementById('comparador'), r = document.getElementById('comparador-rango'); if (!c) return;
     function poner() { c.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', poner); poner();
+    /* Más anuncios de ejemplo (inventados; cifras ilustrativas). Para añadir uno, se copia una línea.
+       eti: tipo de producto · grande: el titular · sub: la frase de debajo · nota: el asterisco · letra: lo que dice en pequeño, [palabra subrayada, explicación] */
+    var anuncios = [
+      { eti: 'Cuenta remunerada', grande: 'Hasta un 5 % de rentabilidad*', sub: 'Sin comisiones. Tu dinero, disponible cuando quieras.', nota: '*Consulta condiciones.', letra: [
+        ['«Hasta un 5 %»', 'es el máximo: 5 % TAE solo los tres primeros meses y hasta 5.000 €. Después, 0,10 %.'],
+        ['«Sin comisiones»', 'si domicilias ingresos de al menos 1.000 € al mes. Si no, 4 € al mes.'],
+        ['«Disponible»', 'con 30 días de preaviso. Si sacas el dinero antes, pierdes los intereses del periodo.']] },
+      { eti: 'Préstamo personal', grande: 'Tu préstamo desde el 4,99 % TIN*', sub: 'Sin papeleos. Respuesta en 24 horas.', nota: '*Sujeto a aprobación.', letra: [
+        ['«Desde»', 'es el tipo más bajo posible: solo para 30.000 € o más, a 5 años. Para 6.000 €, 8,95 % TIN.'],
+        ['«TIN»', 'no es el coste total. Con la comisión de apertura del 1,5 %, la TAE de ese préstamo es del 5,8 %.'],
+        ['«Sin papeleos»', 'pero con nómina domiciliada y seguro de vida. Sin ellos, el tipo sube un punto.']] },
+      { eti: 'Hipoteca a tipo fijo', grande: 'Hipoteca fija al 2,35 % TIN*', sub: 'La misma cuota todos los meses.', nota: '*Tipo bonificado.', letra: [
+        ['«2,35 %»', 'es el tipo con todas las bonificaciones. Sin ellas, 3,35 % TIN.'],
+        ['«Bonificado»', 'significa contratar además nómina, seguro de hogar, seguro de vida y tarjeta con un gasto mínimo.'],
+        ['«La misma cuota»', 'mientras cumplas las condiciones. Se revisan cada año; si falta una, el tipo sube.']] },
+      { eti: 'Fondo de inversión', grande: 'Un 12 % de rentabilidad el último año*', sub: 'Gestión profesional para tus ahorros.', nota: '*Rentabilidades pasadas no garantizan rentabilidades futuras.', letra: [
+        ['«El último año»', 'fue un año concreto. En los últimos cinco, la media fue del 2,1 % al año.'],
+        ['«Rentabilidades pasadas»', 'no dicen nada del año que viene: el asterisco es la frase más importante del anuncio.'],
+        ['«Gestión profesional»', 'cuesta un 1,90 % al año en gastos corrientes, se gane o se pierda.']] },
+      { eti: 'Tarjeta de crédito', grande: 'Paga solo 30 € al mes*', sub: 'Compra hoy y paga poco a poco.', nota: '*Modalidad de pago aplazado.', letra: [
+        ['«Solo 30 € al mes»', 'es una cuota fija sobre una deuda que genera intereses al 21,9 % TAE.'],
+        ['«Poco a poco»', 'con 1.500 € de deuda y 30 € al mes, tardarías unos 9 años en devolverla.'],
+        ['«Pago aplazado»', 'en ese tiempo pagarías unos 1.740 € de intereses: más que lo que debías.']] },
+      { eti: 'Plan de pensiones', grande: 'Un 4 % extra por traer tu plan*', sub: 'Te lo ingresamos en tu cuenta.', nota: '*Promoción con compromiso de permanencia.', letra: [
+        ['«Un 4 % extra»', 'con un máximo de 4.000 €, sea cual sea el importe que traigas.'],
+        ['«Permanencia»', 'de 6 años. Si traspasas el plan antes, devuelves la parte proporcional.'],
+        ['«Tu plan»', 'cobra una comisión de gestión del 1,50 % al año. En 6 años, eso pesa más que el 4 %.']] }
+    ];
+    var boton = document.getElementById('otro-anuncio'), cual = document.getElementById('anuncio-cual'), n = 0;
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ (%|€)/g, '&nbsp;$1'); }
+    function anuncio(i) {
+      n = (i + anuncios.length) % anuncios.length; var a = anuncios[n];
+      c.querySelector('.anuncio').innerHTML = '<span class="eti">' + esc(a.eti) + '</span><b>' + esc(a.grande) + '</b><span>' + esc(a.sub) + '</span><small>' + esc(a.nota) + '</small>';
+      c.querySelector('.letra').innerHTML = '<span class="eti">La misma oferta, en letra pequeña</span>' + a.letra.map(function (l) { return '<p><i>' + esc(l[0]) + '</i> ' + esc(l[1]) + '</p>'; }).join('');
+      cual.innerHTML = 'Anuncio ' + (n + 1) + ' de ' + anuncios.length + ' · <b>' + esc(a.eti) + '</b>';
+      r.value = 6; poner();
+    }
+    if (boton) { boton.addEventListener('click', function () { anuncio(n + 1); }); anuncio(0); }
   })();
 
   /* R1 · Encuentra la frase que lo cambia todo: tres contratos de ejemplo */
@@ -1650,46 +1769,6 @@
     pintar();
   })();
 
-  /* R6 · «Te quedan X min» mientras se lee el artículo */
-  (function () {
-    var q = document.getElementById('quedan'), cuerpo = lector.querySelector('.article-body'); if (!q || !cuerpo) return;
-    var mm = (lector.querySelector('.num') || {}).textContent || '', dicho = mm.match(/(\d+)\s*min/);
-    var total = dicho ? +dicho[1] : Math.max(1, Math.round(cuerpo.textContent.trim().split(/\s+/).length / 220));
-    function pintarQ() {
-      if (!lector.classList.contains('abierto')) { q.classList.remove('ver'); return; }
-      var p = lector.scrollTop / Math.max(1, lector.scrollHeight - lector.clientHeight), m = Math.ceil(total * (1 - p));
-      q.textContent = p > .97 ? 'Has llegado al final. Gracias por leer.' : (m <= 1 ? 'Te queda menos de 1 min' : 'Te quedan ' + m + ' min');
-      q.classList.toggle('ver', lector.scrollTop > 120);
-    }
-    lector.addEventListener('scroll', pintarQ, { passive: true });
-    new MutationObserver(pintarQ).observe(lector, { attributes: true, attributeFilter: ['class'] });
-  })();
-
-  /* R7 · Subraya una frase del artículo y cópiala como cita, con la fuente */
-  (function () {
-    var bot = document.getElementById('citar'), cuerpo = lector.querySelector('.article-body'); if (!bot || !cuerpo) return;
-    var texto = '';
-    function mirar() {
-      var sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) { bot.hidden = true; return; }
-      var r = sel.getRangeAt(0); if (!cuerpo.contains(r.commonAncestorContainer)) { bot.hidden = true; return; }
-      texto = sel.toString().replace(/\s+/g, ' ').trim(); if (texto.length < 15 || texto.length > 600) { bot.hidden = true; return; }
-      var c = r.getBoundingClientRect();
-      bot.style.left = Math.min(window.innerWidth - 90, Math.max(90, c.left + c.width / 2)) + 'px';
-      var dedo = window.matchMedia('(pointer: coarse)').matches; bot.classList.toggle('abajo', dedo);
-      bot.style.top = (dedo ? Math.min(window.innerHeight - 70, c.bottom + 14) : Math.max(56, c.top - 10)) + 'px';
-      bot.textContent = 'Copiar la cita'; bot.hidden = false;
-    }
-    document.addEventListener('selectionchange', function () { clearTimeout(mirar.t); mirar.t = setTimeout(mirar, 180); });
-    lector.addEventListener('scroll', function () { bot.hidden = true; }, { passive: true });
-    bot.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    bot.addEventListener('click', function () {
-      var cita = '«' + texto + '» — Edu González, La Letra Pequeña (eduinvest.es)';
-      function ok() { bot.textContent = 'Cita copiada'; setTimeout(function () { bot.hidden = true; }, 1400); }
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(cita).then(ok, function () { bot.textContent = 'Copia con Ctrl+C'; });
-      else bot.textContent = 'Copia con Ctrl+C';
-    });
-  })();
-
   /* R8 · Colofón: lo que ha pesado la página al abrirla */
   window.addEventListener('load', function () {
     var b = document.getElementById('peso'); if (!b || !window.performance || !performance.getEntriesByType) return;
@@ -1699,6 +1778,36 @@
       if (t > 0) b.textContent = (t / 1024 < 1000 ? Math.round(t / 1024) + ' KB' : (t / 1048576).toFixed(1).replace('.', ',') + ' MB');
     }, 800);
   });
+
+  /* Números publicados: la tarea «Publicar programados» anota cada número en articulos/publicados.json
+     al publicarlo. Aquí su título pasa a ser un enlace en Artículos y en «Lo que vas a leer».
+     Mismo dominio, sin cookies; si la lista no carga, todo se queda como está. */
+  (function () {
+    if (!window.fetch) return;
+    fetch('articulos/publicados.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+      if (!Array.isArray(lista)) return;
+      lista.forEach(function (p) {
+        if (!p || !/^\d+$/.test(p.n) || !/^articulos\/[a-z0-9-]+\.html$/.test(p.url)) return;
+        var n = String(+p.n), nn = ('0' + n).slice(-2), href = p.url;
+        document.querySelectorAll('#articulos .indice details').forEach(function (d) {
+          var num = d.querySelector('summary .n'), t = d.querySelector('summary .t');
+          if (!num || !t || String(+num.textContent) !== n || t.querySelector('a')) return;
+          var a = document.createElement('a'); a.href = href; a.textContent = t.textContent;
+          t.textContent = ''; t.appendChild(a); d.classList.add('publicado');
+          var cta = d.querySelector(':scope > p .cta');
+          if (cta) { cta.href = href; cta.textContent = 'Leer el Nº ' + nn; }
+          else { var q = document.createElement('p'), b = document.createElement('a'); b.className = 'cta'; b.href = href; b.textContent = 'Leer el Nº ' + nn; q.appendChild(b); d.appendChild(q); }
+        });
+        document.querySelectorAll('#revista .columnas article').forEach(function (art) {
+          var k = art.querySelector('.kicker'), m = k && k.textContent.match(/N[º°o]\s*0*(\d+)/);
+          if (!m || m[1] !== n) return;
+          var viejo = art.querySelector('.pronto, .enlace'), a = document.createElement('a');
+          a.className = 'enlace'; a.href = href; a.textContent = 'Leer el Nº ' + nn + ' →';
+          if (viejo) viejo.replaceWith(a); else art.appendChild(a);
+        });
+      });
+    }).catch(function () {});
+  })();
 
 
   alScroll();
