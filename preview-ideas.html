@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Prueba · 13 ideas nuevas — La Letra Pequeña</title>
+  <title>Prueba · ronda del 5-dic — La Letra Pequeña</title>
   <meta name="description" content="La letra pequeña del dinero, leída con calma. Cada lunes, una página que casi nadie lee: unas cuentas, un fondo, un bono. Qué dice, qué significa y qué cambia." />
   <meta property="og:title" content="La Letra Pequeña — EduInvest" />
   <meta property="og:description" content="La letra pequeña del dinero, leída con calma. Cada lunes, con fuentes y sin recomendaciones." />
@@ -15,6 +15,36 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta property="og:url" content="https://eduinvest.es/" />
+  <!-- Datos para buscadores: qué es esta web y quién la escribe (no carga nada de fuera) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://eduinvest.es/#web",
+        "url": "https://eduinvest.es/",
+        "name": "La Letra Pequeña",
+        "alternateName": "EduInvest",
+        "description": "La letra pequeña del dinero, leída con calma. Cada lunes, una página que casi nadie lee: qué dice, qué significa y qué cambia.",
+        "inLanguage": "es-ES",
+        "publisher": { "@id": "https://eduinvest.es/#edu" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://eduinvest.es/#edu",
+        "name": "Eduardo González Casals",
+        "alternateName": "Edu González",
+        "url": "https://eduinvest.es/#sobre-mi",
+        "image": "https://eduinvest.es/edu.jpg",
+        "sameAs": [
+          "https://www.instagram.com/eduinvest.es/",
+          "https://www.linkedin.com/in/eduardo-gonzalez-casals-189938292/"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="fonts/SourceSans3-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="edu.webp" as="image" type="image/webp" />
   <style>
@@ -24,7 +54,7 @@
     @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
 
-    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75);
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E");
       --sombra-hoja: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); --margen: clamp(24px, 6vw, 96px); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -39,12 +69,22 @@
     .vista.activa { display: block; }
     .vista.entra > * { animation: entra .45s ease both; }
     @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .nav ul a[aria-current="page"] { color: var(--tinta); background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: calc(100% - 24px) 8px; background-position: 12px 70%; }
+    /* Cambiar de pestaña es pasar una hoja: la nueva entra deslizándose, con su sombra, sobre la anterior.
+       Hacia la derecha del menú entra por la derecha; hacia la izquierda, por la izquierda. La cabecera no se mueve. */
+    .nav { view-transition-name: cabecera; }
+    ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .36s; animation-timing-function: cubic-bezier(.22,.8,.24,1); animation-fill-mode: both; }
+    ::view-transition-old(root) { animation-name: hoja-queda; }
+    ::view-transition-new(root) { animation-name: hoja-entra; box-shadow: -18px 0 44px rgba(28,34,48,.18); }
+    .atras::view-transition-new(root) { animation-name: hoja-entra-izq; box-shadow: 18px 0 44px rgba(28,34,48,.18); }
+    @keyframes hoja-queda { to { opacity: .5; } }
+    @keyframes hoja-entra { from { transform: translateX(100%); } }
+    @keyframes hoja-entra-izq { from { transform: translateX(-100%); } }
+    .nav ul a[aria-current="page"] { color: var(--tinta); background-image: var(--trazo); background-repeat: no-repeat; background-size: calc(100% - 24px) 8px; background-position: 12px 70%; }
     .nav ul a.cta[aria-current="page"] { background-image: none; color: var(--papel); }
     .interior.vista.activa { display: block; }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
     .cta:hover { background: #2A3346; }
-    .mark { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
+    .mark { background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 62%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* --trazo: rotulador con bordes irregulares y dos pasadas */
     .cuerpo { max-width: 960px; margin: 0 auto; }
     .titulo { font-weight: 700; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.02; letter-spacing: -.02em; max-width: 17ch; }
 
@@ -60,6 +100,7 @@
     .nav ul .cta { min-height: 40px; padding: 0 16px; margin-left: 6px; color: var(--papel); }
     .nav ul .cta.contacto { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
     .nav ul .cta.contacto:hover { background: var(--hoja); }
+    .nav .suscribir-movil { display: none; }
     .nav .menu { display: none; background: none; border: 1px solid var(--borde); border-radius: 3px; width: 44px; height: 44px; cursor: pointer; font-size: 1.2rem; color: var(--tinta); }
 
     /* ---------- Portada: la foto integrada en el fondo (decidido el 2-dic) ---------- */
@@ -106,7 +147,7 @@
     .recibes .titulo { margin-bottom: 56px; }
     .lista { border-top: 1px solid var(--tinta); }
     .lista > div { padding: 28px 0; border-bottom: 1px solid var(--regla); display: grid; grid-template-columns: 12em 1fr; gap: 28px; align-items: baseline; opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-    .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
+    .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: var(--trazo); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
     .lista p { font-size: 1.4rem; line-height: 1.5; max-width: 52ch; color: var(--gris); }
     .recibes.visto .lista > div { opacity: 1; transform: none; }
     .recibes.visto .lista > div:nth-child(1) { transition-delay: .2s; } .recibes.visto .lista > div:nth-child(1) b { background-size: 100% 60%; transition-delay: .55s; }
@@ -135,7 +176,7 @@
     .indice details[open] .mas { transform: translateY(.2em) rotate(45deg); }
     .indice details p { padding: 0 0 22px 3.2em; margin-left: 14px; color: var(--gris); max-width: 60ch; font-size: 1.05rem; }
     .indice details p + p { margin-top: -6px; }
-    .indice details.primero summary .n { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
+    .indice details.primero summary .n { background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; color: var(--tinta); padding: 0 .15em; margin: 0 -.15em; }
     .indice .al-margen { position: absolute; right: calc(100% + 18px); top: 22px; width: 9em; color: var(--boli); font-style: italic; font-size: .95rem; line-height: 1.3; text-align: right; }
     .proximos { margin-top: 28px; color: var(--gris); max-width: 60ch; }
 
@@ -180,6 +221,40 @@
     .ficha { margin-top: 28px; border-top: 1px solid var(--tinta); }
     .ficha div { display: grid; grid-template-columns: 11em 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--regla); font-size: 1.05rem; }
     .ficha div span:first-child { color: var(--gris2); }
+    /* Mis reglas: lo que nunca habrá */
+    #reglas, #anatomia { scroll-margin-top: 84px; }
+    .reglas { grid-column: 1 / -1; margin-top: 24px; padding-top: 48px; border-top: 1px solid var(--tinta); }
+    .reglas h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; max-width: 22ch; margin-bottom: 28px; }
+    .reglas ol { list-style: none; margin: 0; padding: 0; counter-reset: regla; columns: 2 320px; column-gap: 56px; border-top: 1px solid var(--regla); }
+    .reglas li { counter-increment: regla; break-inside: avoid; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--regla); color: var(--gris); font-size: 1.08rem; }
+    .reglas li::before { content: counter(regla); color: var(--boli); font-weight: 700; font-size: 1.35rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .reglas li b { color: var(--tinta); font-weight: 600; }
+    .sobre .reglas-pie { margin: 22px 0 0; font-size: 1.02rem; max-width: 60ch; }
+    /* Anatomía de un documento: una hoja anotada con círculos a boli que se tocan */
+    .anatomia { margin-top: 88px; padding-top: 56px; border-top: 1px solid var(--tinta); }
+    .anatomia h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; max-width: 20ch; }
+    .anat-hoja { max-width: 720px; background: var(--hoja); border: 1px solid var(--borde); box-shadow: var(--sombra-hoja); padding: 30px 34px 24px; }
+    .anat-cab { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0; margin: 0 0 16px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
+    .anat-hoja h4 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 4px; }
+    .anat-hoja .anat-sub { margin: 0 0 16px; color: var(--gris2); font-size: .95rem; }
+    .anat-bloque { position: relative; margin: 0 -12px; padding: 16px 14px 14px 62px; border-top: 1px solid var(--regla); }
+    .anat-bloque h5 { font-size: 1.04rem; color: var(--tinta); margin: 0 0 4px; }
+    .anat-bloque p { margin: 0 0 6px; color: var(--gris); font-size: .98rem; }
+    .anat-bloque dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; margin: 6px 0; font-size: .98rem; color: var(--gris); }
+    .anat-bloque dd { margin: 0; text-align: right; color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .anat-riesgo { display: flex; gap: 4px; margin: 8px 0; }
+    .anat-riesgo span { width: 30px; height: 26px; display: grid; place-items: center; border: 1px solid var(--gris2); font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--gris); }
+    .anat-riesgo .on { background: var(--tinta); border-color: var(--tinta); color: var(--hoja); font-weight: 700; }
+    .punto { position: absolute; left: 6px; top: 6px; width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; font: inherit; }
+    .punto span { width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid var(--boli); border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%; color: var(--boli); font-weight: 700; font-size: 1.05rem; transform: rotate(-4deg); transition: background-color .2s, color .2s; }
+    .punto:hover span { background: rgba(28,79,163,.08); }
+    .anat-bloque.abierto .punto span { background: var(--boli); color: var(--hoja); }
+    .anat-bloque.abierto::after { content: ""; position: absolute; inset: 5px 0 3px; border: 2px solid var(--boli); border-radius: 18px 26px 20px 28px / 24px 18px 28px 20px; opacity: .8; pointer-events: none; }
+    .anat-bloque .anat-nota { margin: 10px 0 2px; padding: 10px 14px; background: #FFFDF5; border: 1px solid #ECE5CF; color: var(--boli); font-style: italic; font-size: 1.05rem; line-height: 1.45; }
+    .anat-nota b { display: block; font-style: normal; color: var(--tinta); }
+    .anat-nota a { color: inherit; }
+    .anat-pie { margin: 0 -12px; padding: 12px 12px 0; border-top: 1px solid var(--regla); font-size: .85rem; font-style: italic; color: var(--gris2); }
+    .anatomia .leyenda { max-width: 720px; }
 
     /* Historial */
     .hist h3 { font-size: 1.35rem; font-weight: 600; margin: 40px 0 14px; }
@@ -230,7 +305,7 @@
     .linea-correo .lc-linea { display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 2px solid var(--tinta); transition: border-color .3s; }
     .linea-correo .lc-cursor { flex: none; width: 2px; height: 1.4em; background: var(--boli); animation: parpadeo 1.1s steps(1) infinite; }
     .linea-correo .lc-texto { font-size: 1.25rem; color: var(--gris2); font-style: italic; }
-    .linea-correo .lc-flecha { margin-left: auto; font-weight: 600; padding: 6px 4px; white-space: nowrap; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; transition: background-size .4s ease; cursor: pointer; }
+    .linea-correo .lc-flecha { margin-left: auto; font-weight: 600; padding: 6px 4px; white-space: nowrap; background-image: var(--trazo); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; transition: background-size .4s ease; cursor: pointer; }
     .linea-correo:hover .lc-linea, .linea-correo:focus-visible .lc-linea { border-color: var(--boli); }
     .linea-correo:hover .lc-flecha, .linea-correo:focus-visible .lc-flecha { background-size: 100% 60%; }
     @keyframes parpadeo { 50% { opacity: 0; } }
@@ -262,17 +337,26 @@
     .calc .anos output { font-weight: 700; font-variant-numeric: tabular-nums; }
     .calc .salida { font-size: 1.15rem; color: var(--gris); }
     .calc .grande { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; color: var(--tinta); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 14px; }
-    .calc .barras { margin: 26px 0 8px; display: grid; gap: 16px; }
-    .calc .barra > span { display: flex; justify-content: space-between; gap: 12px; font-size: 1rem; margin-bottom: 6px; }
-    .calc .barra b { color: var(--tinta); font-variant-numeric: tabular-nums; }
-    .calc .barra i { display: block; height: 18px; background: var(--tinta); }
-    .calc .pila { display: flex; }
-    .calc .pila i { transition: width .5s cubic-bezier(.2,.8,.2,1); }
-    .calc .pila .tu { background: var(--boli); }
-    .calc .pila .comi { background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
-    .calc .leyenda-barra { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
-    .calc .leyenda-barra i { width: 14px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
+    /* El dibujo: dos líneas a boli, año a año, y el hueco de la comisión pintado con rotulador */
+    .calc .dibujo { margin: 26px 0 0; }
+    .calc .dibujo svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .calc .dibujo path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .calc .dibujo .eje { stroke: var(--borde); stroke-width: 1; }
+    .calc .dibujo .l-sin { stroke: var(--tinta); } .calc .dibujo .p-sin { fill: var(--tinta); }
+    .calc .dibujo .l-con { stroke: var(--boli); } .calc .dibujo .p-con { fill: var(--boli); }
+    .calc .dibujo .hueco { fill: url(#c-rayas); stroke: none; }
+    .calc .dibujo .anos-eje { display: flex; justify-content: space-between; margin-top: 6px; font-size: .85rem; color: var(--gris2); }
+    .calc .claves { margin: 14px 0 8px; display: grid; gap: 6px; font-size: 1rem; }
+    .calc .claves p { display: flex; align-items: center; gap: 10px; margin: 0; }
+    .calc .claves p > i { flex: none; width: 22px; border-top: 3px solid var(--tinta); border-radius: 2px; }
+    .calc .claves .con > i { border-top-color: var(--boli); }
+    .calc .claves b { margin-left: auto; color: var(--tinta); font-variant-numeric: tabular-nums; }
+    .calc .leyenda-barra { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+    .calc .leyenda-barra i { flex: none; width: 22px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
     .calc .nota { font-size: .95rem; color: var(--gris2); margin-top: 18px; }
+    /* Línea tranquila para suscribirse, a mitad de Inicio */
+    .linea-suscribir { margin: 56px 0 0; padding-top: 22px; border-top: 1px solid var(--borde); font-size: 1.15rem; color: var(--gris); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+    .linea-suscribir a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; min-height: 48px; display: inline-flex; align-items: center; }
 
     /* 6 · Papel rasgado */
     .rasgo-sombra { position: relative; z-index: 3; height: 26px; margin-bottom: -26px; filter: drop-shadow(0 3px 2px rgba(28,34,48,.10)); pointer-events: none; scroll-margin-top: 160px; }
@@ -327,7 +411,7 @@
     .lente { position: absolute; left: 0; top: 0; z-index: 3; width: 190px; height: 190px; border-radius: 50%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .2s; border: 2px solid var(--tinta); background: var(--hoja); box-shadow: 0 0 0 6px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.25); }
     .lente.on { opacity: 1; }
     .lente .doc { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; box-shadow: none; border-color: transparent; }
-    .lente .clave { background-image: linear-gradient(var(--marca), var(--marca)); color: var(--tinta); }
+    .lente .clave { background-image: var(--trazo); color: var(--tinta); }
     .lupa-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
     .cta.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
     .cta.secundario:hover { background: var(--papel); }
@@ -341,8 +425,8 @@
     .explica .nota { margin-top: 18px; font-size: .9rem; color: var(--gris2); }
 
     /* 3 · Rotulador que se pinta */
-    .mark.rot { background-size: 0% 60%; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .15s; }
-    .mark.rot.pintado { background-size: 100% 60%; }
+    .mark.rot { background-size: 0% 62%; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .15s; }
+    .mark.rot.pintado { background-size: 100% 62%; }
     .portada h1 .mark.rot { transition-duration: 1.1s; transition-delay: 1.3s; }
 
     /* Contacto: ventana con la dirección (sin programa de correo, mailto abre el buscador) */
@@ -400,9 +484,10 @@
     .antes-despues h5 { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); }
     .antes-despues ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
     .antes-despues li { padding: 12px 0; border-bottom: 1px solid var(--regla); font-size: 1.08rem; }
-    .antes-despues .mal li { color: var(--gris2); text-decoration: line-through; text-decoration-color: #B42318; text-decoration-thickness: 2px; }
+    .antes-despues .mal li { color: var(--gris2); }
+    .antes-despues .mal li span { background: linear-gradient(#B42318, #B42318) no-repeat 0 58% / 100% 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .antes-despues .bien li { color: var(--gris); }
-    .antes-despues .bien b { color: var(--tinta); background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
+    .antes-despues .bien b { color: var(--tinta); background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; }
     .pie-errata { margin: 20px 0 0; color: var(--gris); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
     a.enlace { display: inline-flex; align-items: center; }
     .enlace { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; min-height: 48px; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -439,7 +524,7 @@
     .capa.anuncio { padding-left: clamp(44px, 9vw, 96px); }
     .capa.letra .eti { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris2); }
     .capa.letra p { font-size: clamp(1rem, 2.1vw, 1.3rem); line-height: 1.35; max-width: 34em; }
-    .capa.letra p i { font-style: normal; background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 85%; }
+    .capa.letra p i { font-style: normal; background-image: var(--trazo); background-repeat: no-repeat; background-size: 100% 55%; background-position: 0 85%; }
     .comparador .asa { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; border-left: 2px solid #FFE600; pointer-events: none; }
     .comparador .asa::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; width: 48px; height: 48px; margin: -24px 0 0 -25px; display: grid; place-items: center; border-radius: 50%; background: #FFE600; color: var(--tinta); font-weight: 800; letter-spacing: .1em; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
     .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
@@ -459,6 +544,16 @@
     .clausula.mal { color: var(--gris2); text-decoration: line-through; text-decoration-color: rgba(180,35,24,.55); cursor: default; background: none; }
     .clausula.bien { background-image: linear-gradient(var(--marca), var(--marca)); background-repeat: no-repeat; cursor: default; }
     .contrato .sello { position: absolute; right: 18px; top: 16px; background: var(--papel); animation: estampa .35s cubic-bezier(.2,1.6,.4,1) both; }
+    /* La errata se corrige delante de ti, una sola vez: tachón a boli, la cifra buena y el sello */
+    .errata-ficha.espera .mal li span { background-size: 0% 2px; }
+    .errata-ficha.espera .bien li, .errata-ficha.espera > .sello { opacity: 0; }
+    .errata-ficha.corrige .mal li span { background-size: 100% 2px; transition: background-size .5s cubic-bezier(.3,.7,.3,1); }
+    .errata-ficha.corrige .bien li { opacity: 1; transition: opacity .4s ease .4s; }
+    .errata-ficha.corrige li:nth-child(2) span { transition-delay: .55s; } .errata-ficha.corrige .bien li:nth-child(2) { transition-delay: .95s; }
+    .errata-ficha.corrige li:nth-child(3) span { transition-delay: 1.1s; } .errata-ficha.corrige .bien li:nth-child(3) { transition-delay: 1.5s; }
+    .errata-ficha.corrige li:nth-child(4) span { transition-delay: 1.65s; } .errata-ficha.corrige .bien li:nth-child(4) { transition-delay: 2.05s; }
+    .errata-ficha.corrige > .sello { animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) 2.6s both; }
+    @keyframes sellazo { from { opacity: 0; scale: 1.9; } to { opacity: 1; scale: 1; } }
     @keyframes estampa { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
     .veredicto { border-top: 2px solid var(--tinta); padding-top: 16px; color: var(--gris); }
     .veredicto .marcador-t { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gris2); margin-bottom: 10px; }
@@ -505,6 +600,7 @@
     @media (max-width: 1180px) { .indice .al-margen { display: none; } }
     @media (max-width: 1240px) { .nav .marca small { display: none; } .nav ul { gap: 2px; } .nav ul a { padding: 8px 9px; white-space: nowrap; } .nav ul .cta { padding: 0 12px; margin-left: 4px; } }
     @media (max-width: 1060px) and (min-width: 901px) { .nav ul a { font-size: .95rem; padding: 8px 7px; } }
+    @media (min-width: 600px) and (max-width: 900px) { body:not(.portada-b) .foto-portada { height: 34vh; } }
     @media (max-width: 900px) {
       body { font-size: 16px; }
       .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); border-bottom: 1px solid var(--borde); flex-direction: column; align-items: stretch; padding: 8px var(--margen) 16px; gap: 2px; }
@@ -512,15 +608,38 @@
       .nav ul a { min-height: 48px; }
       .nav ul .cta { margin: 8px 0 0; }
       .nav .menu { display: block; }
+      .nav .suscribir-movil { display: inline-flex; position: relative; min-height: 44px; padding: 0 14px; margin: 0 8px 0 auto; font-size: .98rem; white-space: nowrap; }
+      .nav .suscribir-movil::after { content: ""; position: absolute; inset: -2px 0; } /* zona de toque de 48 px */
+      .nav .suscribir-movil[aria-current="page"] { visibility: hidden; }
+      .nav ul li:last-child { display: none; } /* en el móvil ya está arriba, a la vista */
       .nav .marca img { height: 28px; }
       .nav .marca small { display: none; }
-      .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 72px 0 48px; overflow: visible; }
-      .foto-portada { position: relative; top: auto; right: auto; height: auto; width: 100%; order: 0; }
-      .foto-portada img { width: 100%; height: auto; }
-      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 30%); }
-      .ficha-autor { position: relative; right: auto; bottom: auto; width: auto; margin: -56px var(--margen) 0; order: 1; }
-      .portada .texto { padding: 28px var(--margen) 0; max-width: none; order: 2; }
-      .portada h1 { font-size: clamp(2.1rem, 9.5vw, 2.8rem); }
+      /* Portada en el móvil: la foto, el titular y el botón caben en la primera pantalla */
+      .portada { position: relative; min-height: 0; grid-template-columns: 1fr; align-content: start; align-items: start; padding: 68px 0 48px; overflow: visible; }
+      .foto-portada { position: relative; top: auto; right: auto; width: 100%; height: clamp(120px, 19vh, 180px); order: 0; overflow: hidden; }
+      .foto-portada picture { display: block; height: 100%; }
+      .foto-portada img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
+      .foto-portada::after { background: linear-gradient(to top, var(--papel) 0%, rgba(0,0,0,0) 36%); }
+      .portada .texto { padding: 16px var(--margen) 0; max-width: none; order: 1; display: flex; flex-direction: column; align-items: flex-start; }
+      .portada .cabecera-num, .portada .datos { align-self: stretch; }
+      .portada .p { order: 1; margin-top: 24px; } /* el botón sube: el párrafo va detrás */
+      .portada .datos { order: 2; }
+      .ficha-autor { position: relative; right: auto; bottom: auto; width: auto; margin: 32px var(--margen) 0; order: 2; }
+      .portada .cabecera-num { margin-bottom: 14px; font-size: .72rem; letter-spacing: .1em; gap: 2px 10px; }
+      .portada .cabecera-num span + span::before { margin-right: 10px; }
+      .portada .antes { margin-bottom: 16px; padding-bottom: 8px; }
+      .portada h1 { font-size: clamp(2rem, 9.2vw, 2.8rem); max-width: none; }
+      .portada .que { margin-top: 12px; }
+      .portada .lead { margin-top: 14px; }
+      .portada .acciones { margin-top: 20px; }
+      /* Muestra B: foto de carné sujeta con un clip */
+      .portada-b .foto-portada { position: absolute; top: 84px; right: var(--margen); z-index: 3; width: 88px; height: 112px; padding: 5px; overflow: visible; background: var(--hoja); border: 1px solid var(--borde); box-shadow: 0 6px 16px rgba(28,34,48,.18); transform: rotate(2.5deg); }
+      .portada-b .foto-portada picture { position: relative; overflow: hidden; }
+      .portada-b .foto-portada img { position: absolute; left: -73px; top: -62px; width: 187px; max-width: none; height: auto; object-fit: fill; }
+      .portada-b .foto-portada::after { content: none; }
+      .portada-b .foto-portada::before { content: ""; position: absolute; left: 12px; top: -17px; z-index: 2; width: 18px; height: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42'%3E%3Cpath d='M4 30V8a5 5 0 0 1 10 0v27a3.5 3.5 0 0 1-7 0V12' fill='none' stroke='%236B7280' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+      .portada-b .portada .texto { padding-top: 18px; }
+      .portada-b .portada .cabecera-num, .portada-b .portada .antes { max-width: calc(100% - 108px); }
       .datos { gap: 22px 28px; }
       .recibes { padding: 72px var(--margen) 80px; min-height: 0; border-radius: 0; box-shadow: none; }
       .recibes .titulo { margin-bottom: 32px; }
@@ -540,6 +659,11 @@
       .ruta table { min-width: 720px; }
       .sobre .cuerpo { grid-template-columns: 1fr; gap: 36px; }
       .ficha div { grid-template-columns: 1fr; gap: 2px; }
+      .reglas { margin-top: 8px; padding-top: 36px; }
+      .anatomia { margin-top: 64px; padding-top: 40px; }
+      .anat-hoja { padding: 22px 18px 18px; }
+      .anat-bloque { padding-left: 56px; }
+      .punto { left: 2px; }
       .hist table { display: block; } .hist thead { display: none; } .hist tbody, .hist tr, .hist td { display: block; }
       .hist tr { border-bottom: 1px solid var(--regla); padding: 10px 0; } .hist td { border: 0; padding: 4px 0; }
       .hist td[data-l]::before { content: attr(data-l); display: block; font-size: .85rem; color: var(--gris2); }
@@ -576,9 +700,9 @@
       .lista b { background-size: 100% 60% !important; }
       .papeles { height: auto; } .papeles .escenario { position: relative; height: 100vh; min-height: 560px; }
       .papeles .frase .dos { opacity: 1 !important; transform: none !important; }
-      .mark.rot { transition: none !important; background-size: 100% 60% !important; }
+      .mark.rot { transition: none !important; background-size: 100% 62% !important; }
       .linea-correo .lc-cursor { animation: none; }
-      .calc .pila i, .explica { transition: none; animation: none; }
+      .explica, .punto span { transition: none; animation: none; }
     }
   </style>
 </head>
@@ -602,6 +726,24 @@
 <div class="glosa" id="glosa" role="tooltip" hidden><b></b><span></span></div>
 <aside class="panel-ideas" aria-label="Ideas de esta página de prueba">
   <div class="lista-ideas" id="ideas-lista" hidden>
+    <h3>Portada en el móvil: elige</h3>
+    <ol>
+      <li><button type="button" data-portada="a"><i>A</i>Tira de foto arriba</button></li>
+      <li><button type="button" data-portada="b"><i>B</i>Foto de carné con clip</button></li>
+    </ol>
+    <h3>Ronda del 5 de diciembre</h3>
+    <ol>
+      <li><span class="sin-enlace"><i>1</i>«Suscribirme» arriba, en el móvil</span></li>
+      <li><a href="#calculadora" data-pestana="inicio" data-ir="calculadora"><i>2</i>La calculadora dibuja</a></li>
+      <li><a href="#lupa" data-pestana="inicio" data-ir="lupa"><i>3</i>La lupa se presenta sola</a></li>
+      <li><span class="sin-enlace"><i>4</i>Rotulador con trazo de verdad</span></li>
+      <li><span class="sin-enlace"><i>5</i>Cambiar de pestaña = pasar la hoja</span></li>
+      <li><a href="#historial" data-pestana="historial"><i>6</i>La errata se corrige sola</a></li>
+      <li><a href="#reglas" data-pestana="sobre-mi" data-ir="reglas"><i>7</i>Mis reglas</a></li>
+      <li><a href="#anatomia" data-pestana="empieza" data-ir="anatomia"><i>8</i>Anatomía de un documento</a></li>
+      <li><a href="bienvenida.html"><i>9</i>Página de bienvenida</a></li>
+      <li><span class="sin-enlace"><i>10</i>Línea para suscribirse a mitad de Inicio</span></li>
+    </ol>
     <h3>Para jugar</h3>
     <ol>
       <li><a href="#trampa" data-pestana="inicio" data-ir="trampa"><i>1</i>Encuentra la frase clave</a></li>
@@ -631,11 +773,12 @@
       <li><span class="sin-enlace"><i>·</i>Menú sin solaparse en pantallas medianas</span></li>
     </ol>
   </div>
-  <button type="button" id="ideas-btn" aria-expanded="false" aria-controls="ideas-lista">Prueba · 13 ideas nuevas</button>
+  <button type="button" id="ideas-btn" aria-expanded="false" aria-controls="ideas-lista">Prueba · ronda del 5-dic</button>
 </aside>
 
 <header class="nav" id="nav">
   <a class="marca" href="#inicio" data-pestana="inicio"><img src="logo-cabecera.png" alt="EduInvest" width="853" height="200" /><small>La Letra Pequeña</small></a>
+  <a class="cta suscribir-movil" href="#suscribirme" data-pestana="suscribirme">Suscribirme</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
   <ul id="navlinks" role="list">
     <li><a href="#inicio" data-pestana="inicio" aria-current="page">Inicio</a></li>
@@ -839,14 +982,32 @@
       <div class="salida">
         <p class="grande" id="c-grande"></p>
         <p id="c-texto" aria-live="polite"></p>
-        <div class="barras">
-          <div class="barra"><span>Sin comisión <b id="c-sin"></b></span><i></i></div>
-          <div class="barra"><span>Con la comisión <b id="c-con"></b></span><div class="pila"><i class="tu" id="c-barra-tu"></i><i class="comi" id="c-barra-comi"></i></div></div>
+        <div class="dibujo" aria-hidden="true">
+          <svg viewBox="0 0 400 200" focusable="false">
+            <defs>
+              <pattern id="c-rayas" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFE600"/><rect width="2" height="7" fill="rgba(28,34,48,.22)"/></pattern>
+              <clipPath id="c-corte"><rect id="c-corte-r" x="-8" y="-8" width="416" height="216"/></clipPath>
+            </defs>
+            <path class="eje" d="M0 199.5H400"/>
+            <g clip-path="url(#c-corte)">
+              <path class="hueco" id="c-hueco"/>
+              <path class="l-con" id="c-linea-con"/>
+              <path class="l-sin" id="c-linea-sin"/>
+              <circle class="p-con" id="c-punto-con" r="4"/>
+              <circle class="p-sin" id="c-punto-sin" r="4"/>
+            </g>
+          </svg>
+          <p class="anos-eje"><span>Hoy</span><span id="c-anos-eje"></span></p>
+        </div>
+        <div class="claves">
+          <p><i aria-hidden="true"></i>Sin comisión <b id="c-sin"></b></p>
+          <p class="con"><i aria-hidden="true"></i>Con la comisión <b id="c-con"></b></p>
           <p class="leyenda-barra"><i aria-hidden="true"></i>Lo que se lleva la comisión</p>
         </div>
         <p class="nota">Supuestos de ejemplo que eliges tú: la misma rentabilidad todos los años, sin impuestos ni inflación. Sirve para ver el efecto de la comisión; no es una previsión ni una recomendación.</p>
       </div>
     </div>
+    <p class="linea-suscribir">Cada lunes, una cuenta como esta, explicada paso a paso. <a href="#suscribirme" data-pestana="suscribirme">Suscribirme</a></p>
   </div>
 </section>
 
@@ -859,6 +1020,7 @@
       <div class="contrato" id="contrato" aria-live="polite"></div>
       <div class="veredicto" id="veredicto"></div>
     </div>
+    <p class="linea-suscribir">Cada lunes, una página de letra pequeña leída así, con calma. <a href="#suscribirme" data-pestana="suscribirme">Suscribirme</a></p>
   </div>
 </section>
 
@@ -996,6 +1158,51 @@
       </table>
       </div>
       <p class="leyenda">Lo marcado con rotulador ya tiene número y fecha. Lo demás está por escribir. Esto es un orden de lectura, no un consejo sobre tu dinero: para eso hay profesionales autorizados.</p>
+
+      <!-- Anatomía de un documento: hoja de ejemplo con notas a boli que se tocan -->
+      <div class="anatomia" id="anatomia">
+        <h3>Anatomía de un documento: dónde mirar.</h3>
+        <p class="intro">Este es el «documento de datos fundamentales» de un fondo inventado. Los fondos que se venden a particulares en la Unión Europea lo llevan, con los mismos apartados y en el mismo orden. Toca cada número a boli y te digo qué mirar ahí.</p>
+        <div class="anat-hoja">
+          <p class="anat-cab"><span>Documento de datos fundamentales</span><span>Ejemplo ilustrativo</span></p>
+          <h4>Fondo Ejemplo Bolsa Global, FI</h4>
+          <p class="anat-sub">Sociedad gestora: Gestora Ejemplo, SGIIC, S. A. · Documento ficticio, creado para esta web.</p>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-1" aria-label="Nota 1: qué es este producto"><span>1</span></button>
+            <h5>¿Qué es este producto?</h5>
+            <p>Fondo de inversión de renta variable internacional. Invierte al menos el 75 % de su patrimonio en acciones de empresas de países desarrollados y hasta un 25 % en renta fija y liquidez.</p>
+            <p class="anat-nota" id="anat-1" hidden><b>En qué invierte de verdad.</b> El nombre orienta; este párrafo es el que cuenta. Fíjate en los porcentajes y en las palabras «al menos» y «hasta».</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-2" aria-label="Nota 2: el indicador de riesgo"><span>2</span></button>
+            <h5>¿Qué riesgos corro y qué podría obtener a cambio?</h5>
+            <div class="anat-riesgo" role="img" aria-label="Indicador de riesgo: 4 en una escala del 1 al 7"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span><span>6</span><span>7</span></div>
+            <p>El indicador de riesgo presupone que usted mantendrá el producto durante 5 años.</p>
+            <p class="anat-nota" id="anat-2" hidden><b>El riesgo, del 1 al 7.</b> Un número más alto significa que el valor puede moverse más, hacia arriba y hacia abajo. Vale solo si aguantas todo el plazo que indica.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-3" aria-label="Nota 3: los escenarios de rentabilidad"><span>3</span></button>
+            <h5>Escenarios de rentabilidad</h5>
+            <p>Inversión de 10.000 €. Lo que podría recibir si sale después de 5 años:</p>
+            <dl><dt>Tensión</dt><dd>4.870 €</dd><dt>Desfavorable</dt><dd>8.210 €</dd><dt>Moderado</dt><dd>12.340 €</dd><dt>Favorable</dt><dd>16.900 €</dd></dl>
+            <p class="anat-nota" id="anat-3" hidden><b>Cuatro futuros posibles, no una promesa.</b> Se calculan con lo que pasó en años anteriores. Lee los cuatro, no solo el favorable.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-4" aria-label="Nota 4: los costes"><span>4</span></button>
+            <h5>¿Cuáles son los costes?</h5>
+            <dl><dt>Costes de entrada</dt><dd>0 %</dd><dt>Costes de salida</dt><dd>0 %</dd><dt>Comisiones de gestión y otros costes de funcionamiento</dt><dd>1,60 % al año</dd><dt>Costes de operación</dt><dd>0,20 % al año</dd></dl>
+            <p class="anat-nota" id="anat-4" hidden><b>Lo que te cuesta cada año.</b> Suma la gestión y la operación: aquí, un 1,80 % al año, ganes o pierdas. Lo que eso pesa con el tiempo lo puedes ver en la <a href="#calculadora" data-pestana="inicio" data-ir="calculadora">calculadora de Inicio</a>.</p>
+          </div>
+          <div class="anat-bloque">
+            <button type="button" class="punto" aria-expanded="false" aria-controls="anat-5" aria-label="Nota 5: cuánto tiempo mantener la inversión"><span>5</span></button>
+            <h5>¿Cuánto tiempo debo mantener la inversión, y puedo retirar dinero de manera anticipada?</h5>
+            <p>Período de mantenimiento recomendado: 5 años. Puede solicitar el reembolso cualquier día hábil, sin comisión de reembolso.</p>
+            <p class="anat-nota" id="anat-5" hidden><b>El plazo para el que está pensado.</b> Compáralo con cuándo vas a necesitar ese dinero, y mira si salir antes tiene algún coste.</p>
+          </div>
+          <p class="anat-pie">Documento de ejemplo. No corresponde a ningún producto ni entidad reales. Cifras ilustrativas.</p>
+        </div>
+        <p class="leyenda">Los apartados y su orden los fija el Reglamento (UE) n.º 1286/2014, sobre los documentos de datos fundamentales. Esto enseña a leer el documento; no es un consejo sobre ningún producto.</p>
+      </div>
     </div>
   </section>
 
@@ -1044,7 +1251,7 @@
         <h4>«Por qué el oro no es solo un activo refugio»</h4>
         <div class="antes-despues">
           <div class="mal"><h5>Lo que ponía, sin fuente</h5>
-            <ul><li>El oro subió un 68 % en 2020</li><li>El oro cayó un 28 % en 2022</li><li>Una correlación de −0,82</li><li>Un 10 % de demanda industrial</li></ul>
+            <ul><li><span>El oro subió un 68 % en 2020</span></li><li><span>El oro cayó un 28 % en 2022</span></li><li><span>Una correlación de −0,82</span></li><li><span>Un 10 % de demanda industrial</span></li></ul>
           </div>
           <div class="bien"><h5>Lo que pone ahora</h5>
             <ul><li><b>+24,6 % en 2020</b> (World Gold Council)</li><li><b>+0,4 % en 2022</b> (World Gold Council)</li><li><b>Un dato documentado</b> de RBC en su lugar</li><li><b>En torno al 7 %</b> de demanda tecnológica</li></ul>
@@ -1075,6 +1282,23 @@
           <div><span>Lo que leo</span><span>Cuentas anuales, documentos de datos fundamentales, folletos de emisión, informes de bancos centrales</span></div>
           <div><span>Lo que no hago</span><span>Recomendar qué comprar ni gestionar dinero de nadie</span></div>
         </div>
+      </div>
+      <!-- Mis reglas: las diez líneas rojas de La Letra Pequeña -->
+      <div class="reglas" id="reglas">
+        <h3>Mis reglas: lo que nunca habrá en La Letra Pequeña.</h3>
+        <ol>
+          <li><span><b>«Compra» o «vende».</b> Tampoco «está barata» ni «es buen momento para entrar»: sería una recomendación de inversión.</span></li>
+          <li><span><b>Consejos personalizados.</b> Ni siquiera si me preguntas por tu caso: eso es asesoramiento, y está reservado a profesionales autorizados.</span></li>
+          <li><span><b>Una cifra sin fuente.</b></span></li>
+          <li><span><b>Una posición propia oculta</b> en lo que analizo.</span></li>
+          <li><span><b>Datos de clientes, de mi familia o de mi cartera</b> con importes.</span></li>
+          <li><span><b>Testimonios inventados</b> ni cifras de lectores falsas.</span></li>
+          <li><span><b>Presumir de rentabilidad.</b></span></li>
+          <li><span><b>Publicidad, afiliados ni patrocinios.</b></span></li>
+          <li><span><b>Urgencia o miedo.</b> Ni «¡última oportunidad!» ni «el mercado se va a hundir».</span></li>
+          <li><span><b>Política partidista.</b> Analizo políticas económicas, sin tomar partido por ningún partido.</span></li>
+        </ol>
+        <p class="reglas-pie">Si ves que me salto alguna, dímelo: lo corrijo a la vista y queda apuntado en el <a class="enlace" href="#historial" data-pestana="historial">Historial</a>.</p>
       </div>
     </div>
   </section>
@@ -1155,14 +1379,20 @@
   /* Pestañas: cada enlace del menú muestra una vista; la dirección (#numeros…) se puede compartir */
   var vistas = { inicio: 'inicio', articulos: 'interior', empieza: 'interior', historial: 'interior', 'sobre-mi': 'interior', suscribirme: 'suscribirme' };
   var titulos = { inicio: 'La Letra Pequeña — EduInvest', articulos: 'Artículos — La Letra Pequeña', empieza: 'Empieza aquí — La Letra Pequeña', historial: 'Historial — La Letra Pequeña', 'sobre-mi': 'Sobre mí — La Letra Pequeña', suscribirme: 'Suscribirme — La Letra Pequeña' };
+  var orden = ['inicio', 'articulos', 'empieza', 'historial', 'sobre-mi', 'suscribirme'], pestanaActual = null;
   function mostrar(pestana, ir) {
-    if (!reduce && document.startViewTransition && document.readyState === 'complete') { var vt = document.startViewTransition(function () { mostrarYa(pestana, ir); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return; }
+    if (!vistas[pestana]) pestana = 'inicio';
+    /* pasar la hoja: solo al cambiar de pestaña, y hacia el lado del menú al que se va */
+    if (pestanaActual && pestana !== pestanaActual && !reduce && document.startViewTransition && document.readyState === 'complete') {
+      document.documentElement.classList.toggle('atras', orden.indexOf(pestana) < orden.indexOf(pestanaActual));
+      var vt = document.startViewTransition(function () { mostrarYa(pestana, ir, true); }); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); return;
+    }
     mostrarYa(pestana, ir);
   }
-  function mostrarYa(pestana, ir) {
+  function mostrarYa(pestana, ir, hoja) {
     if (!vistas[pestana]) pestana = 'inicio';
-    var vista = vistas[pestana];
-    [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce); });
+    var vista = vistas[pestana]; pestanaActual = pestana;
+    [].forEach.call(document.querySelectorAll('.vista'), function (v) { var on = v.id === vista; v.classList.toggle('activa', on); v.classList.toggle('entra', on && !reduce && !hoja); });
     [].forEach.call(document.querySelectorAll('.interior .sub'), function (sec) { sec.hidden = sec.id !== pestana; });
     [].forEach.call(document.querySelectorAll('[data-pestana]'), function (a) { if (a.dataset.pestana === pestana && !a.dataset.ir) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.title = titulos[pestana];
@@ -1179,7 +1409,8 @@
   });
   /* direcciones de la web anterior (#hero, #newsletter, #suscripcion) siguen funcionando */
   var antiguas = { hero: 'inicio', newsletter: 'recibes', suscripcion: 'suscribirme' };
-  function desdeHash() { var h = location.hash.replace('#', ''); h = antiguas[h] || h; var el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
+  var dentro = { reglas: 'sobre-mi', anatomia: 'empieza' }; /* apartados con dirección propia dentro de una pestaña */
+  function desdeHash() { var h = location.hash.replace('#', ''); h = antiguas[h] || h; if (dentro[h]) { mostrar(dentro[h], h); return; } var el = h && document.getElementById(h); if (el && !vistas[h] && document.getElementById('inicio').contains(el)) mostrar('inicio', h); else mostrar(h || 'inicio'); }
   window.addEventListener('popstate', desdeHash);
   desdeHash();
 
@@ -1224,6 +1455,22 @@
   })();
 
   /* ============ PRUEBA · 12 ideas ============ */
+
+  /* Anatomía de un documento: cada número a boli abre su nota (una a la vez) */
+  (function () {
+    var puntos = [].slice.call(document.querySelectorAll('.anatomia .punto')); if (!puntos.length) return;
+    function abrir(p, on) { p.parentElement.classList.toggle('abierto', on); p.setAttribute('aria-expanded', on ? 'true' : 'false'); document.getElementById(p.getAttribute('aria-controls')).hidden = !on; }
+    puntos.forEach(function (p) { p.addEventListener('click', function () { var on = p.getAttribute('aria-expanded') !== 'true'; puntos.forEach(function (o) { abrir(o, false); }); abrir(p, on); }); });
+    abrir(puntos[0], true);
+  })();
+
+  /* La fe de erratas se corrige sola la primera vez que se ve */
+  (function () {
+    var ficha = document.querySelector('.errata-ficha'); if (!ficha || reduce || !('IntersectionObserver' in window)) return;
+    ficha.classList.add('espera');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ficha.classList.add('corrige'); io.disconnect(); } }); }, { threshold: 0.35 });
+    io.observe(ficha);
+  })();
 
   /* 3 · Rotulador: cada marca se pinta cuando entra en pantalla */
   (function () {
@@ -1279,26 +1526,45 @@
       if (aplicarGlosario) aplicarGlosario(texto);
     }
     function situar(x, y, dedo) {
-      medir(); var R = lente.offsetWidth / 2, sube = dedo ? R + 14 : 0; /* con el dedo, la lupa va por encima para que se vea */
+      medir(); var R = lente.offsetWidth / 2, sube = dedo === true ? R + 14 : 0; /* con el dedo, la lupa va por encima para que se vea */
       lente.style.transform = 'translate(' + (doc.offsetLeft + x - R).toFixed(1) + 'px,' + (doc.offsetTop + y - R - sube).toFixed(1) + 'px)';
       clon.style.transform = 'translate(' + (R - x * K).toFixed(1) + 'px,' + (R - y * K).toFixed(1) + 'px) scale(' + K + ')';
       lente.classList.add('on');
+      if (dedo === 'demo') return; /* en la presentación no se destapa la frase */
       var d = doc.getBoundingClientRect(), rs = clave.getClientRects();
       for (var i = 0; i < rs.length; i++) { var c = rs[i]; if (x > c.left - d.left - 4 && x < c.right - d.left + 4 && y > c.top - d.top - 4 && y < c.bottom - d.top + 4) { abrirExplica(); break; } }
     }
-    function desdePuntero(e) { var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top, e.pointerType === 'touch'); }
+    function desdePuntero(e) { demo = 0; var d = doc.getBoundingClientRect(); situar(e.clientX - d.left, e.clientY - d.top, e.pointerType === 'touch'); }
+    /* La lupa se presenta sola: la primera vez que se ve, cruza despacio una línea y se para. En cuanto tocas, es tuya. */
+    var demo = 0;
+    function presentar() {
+      var d = doc.getBoundingClientRect(), c = clave.getBoundingClientRect(), y = c.top - d.top > 110 ? c.top - d.top - 64 : c.bottom - d.top + 64;
+      y = Math.max(40, Math.min(doc.offsetHeight - 40, y));
+      var x0 = doc.offsetWidth * .16, x1 = doc.offsetWidth * .66, t0 = 0; demo = 1;
+      requestAnimationFrame(function paso(t) {
+        if (!demo) return; if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 2600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        situar(x0 + (x1 - x0) * e, y, 'demo');
+        if (k < 1) requestAnimationFrame(paso); else demo = 0;
+      });
+    }
+    if (!reduce && 'IntersectionObserver' in window) {
+      var ioLupa = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ioLupa.disconnect(); presentar(); } }); }, { threshold: 0.7 });
+      ioLupa.observe(doc);
+    }
     poner(semana);
     window.addEventListener('resize', medir);
     doc.addEventListener('pointerdown', desdePuntero);
     doc.addEventListener('pointermove', desdePuntero);
     doc.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') lente.classList.remove('on'); });
     boton.addEventListener('click', function () {
+      demo = 0;
       if (!explica.hidden) { cerrarExplica(); return; }
       var d = doc.getBoundingClientRect(); medir(); var c = clave.getClientRects()[0];
       situar(c.left - d.left + Math.min(c.width / 2, 80), c.top - d.top + c.height / 2);
       abrirExplica();
     });
-    otro.addEventListener('click', function () { poner(actual + 1); });
+    otro.addEventListener('click', function () { demo = 0; poner(actual + 1); });
   })();
 
   /* 7 · Calculadora: lo que se lleva una comisión con los años */
@@ -1307,20 +1573,54 @@
     var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
     var pct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
     function num(id, min, max, def) { var v = parseFloat(String(document.getElementById(id).value).replace(',', '.')); if (isNaN(v)) v = def; return Math.min(max, Math.max(min, v)); }
+    function el(id) { return document.getElementById(id); }
+    var W = 400, H = 200, ahora = null, rueda = 0;
+    /* pinta las cifras y el dibujo de un estado (dinero, años, rentabilidad, comisión) */
+    function pintar(s) {
+      var sin = s.P * Math.pow(1 + s.r, s.n), con = s.P * Math.pow((1 + s.r) * (1 - s.c), s.n), dif = Math.max(0, sin - con);
+      el('c-grande').innerHTML = 'La comisión se lleva <span class="mark rot pintado">' + eur.format(dif) + '</span>.';
+      el('c-sin').textContent = eur.format(sin);
+      el('c-con').textContent = eur.format(con);
+      var N = 40, tope = Math.max(sin, con, s.P, 1), a = '', b = '', vuelta = '', x, ya, yb;
+      for (var i = 0; i <= N; i++) {
+        var t = s.n * i / N; x = (W * i / N).toFixed(1);
+        ya = (H - 2 - s.P * Math.pow(1 + s.r, t) / tope * (H - 12)).toFixed(1);
+        yb = (H - 2 - s.P * Math.pow((1 + s.r) * (1 - s.c), t) / tope * (H - 12)).toFixed(1);
+        a += (i ? 'L' : 'M') + x + ' ' + ya; b += (i ? 'L' : 'M') + x + ' ' + yb; vuelta = 'L' + x + ' ' + yb + vuelta;
+      }
+      el('c-linea-sin').setAttribute('d', a); el('c-linea-con').setAttribute('d', b); el('c-hueco').setAttribute('d', a + vuelta + 'Z');
+      el('c-punto-sin').setAttribute('cx', W); el('c-punto-sin').setAttribute('cy', ya);
+      el('c-punto-con').setAttribute('cx', W); el('c-punto-con').setAttribute('cy', yb);
+    }
     function calcular() {
-      var P = num('c-dinero', 0, 100000000, 10000), n = num('c-anos', 1, 40, 20), r = num('c-rent', -10, 20, 5) / 100, c = num('c-comi', 0, 5, 1) / 100;
-      var anos = n + (n === 1 ? ' año' : ' años');
-      document.getElementById('c-anos-v').textContent = anos;
-      var sin = P * Math.pow(1 + r, n), con = P * Math.pow((1 + r) * (1 - c), n), dif = Math.max(0, sin - con), parte = sin > 0 ? dif / sin * 100 : 0;
-      document.getElementById('c-grande').innerHTML = 'La comisión se lleva <span class="mark rot pintado">' + eur.format(dif) + '</span>.';
-      document.getElementById('c-texto').textContent = 'Pagas un ' + pct.format(c * 100) + ' % al año, pero al cabo de ' + anos + ' te falta un ' + pct.format(parte) + ' % de lo que habrías tenido sin comisión.';
-      document.getElementById('c-sin').textContent = eur.format(sin);
-      document.getElementById('c-con').textContent = eur.format(con);
-      var w = sin > 0 ? Math.max(0, Math.min(100, con / sin * 100)) : 100;
-      document.getElementById('c-barra-tu').style.width = w.toFixed(2) + '%';
-      document.getElementById('c-barra-comi').style.width = (100 - w).toFixed(2) + '%';
+      var obj = { P: num('c-dinero', 0, 100000000, 10000), n: num('c-anos', 1, 40, 20), r: num('c-rent', -10, 20, 5) / 100, c: num('c-comi', 0, 5, 1) / 100 };
+      var anos = obj.n + (obj.n === 1 ? ' año' : ' años');
+      el('c-anos-v').textContent = anos; el('c-anos-eje').textContent = anos;
+      var sin = obj.P * Math.pow(1 + obj.r, obj.n), con = obj.P * Math.pow((1 + obj.r) * (1 - obj.c), obj.n), parte = sin > 0 ? Math.max(0, sin - con) / sin * 100 : 0;
+      el('c-texto').textContent = 'Pagas un ' + pct.format(obj.c * 100) + ' % al año, pero al cabo de ' + anos + ' te falta un ' + pct.format(parte) + ' % de lo que habrías tenido sin comisión.';
+      cancelAnimationFrame(rueda);
+      if (reduce || !ahora || document.hidden) { ahora = obj; pintar(obj); return; }
+      /* las cifras ruedan y las líneas se mueven hasta el valor nuevo, en vez de saltar */
+      var de = ahora, t0 = 0;
+      rueda = requestAnimationFrame(function paso(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+        ahora = { P: de.P + (obj.P - de.P) * e, n: de.n + (obj.n - de.n) * e, r: de.r + (obj.r - de.r) * e, c: de.c + (obj.c - de.c) * e };
+        pintar(ahora);
+        if (k < 1) rueda = requestAnimationFrame(paso); else ahora = obj;
+      });
     }
     f.addEventListener('input', calcular); f.addEventListener('submit', function (e) { e.preventDefault(); }); calcular();
+    /* la primera vez que se ve, las dos líneas se dibujan de izquierda a derecha, año a año */
+    var corte = el('c-corte-r');
+    if (!reduce && 'IntersectionObserver' in window) {
+      corte.setAttribute('width', 0);
+      var ioDib = new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (!e.isIntersecting) return; ioDib.disconnect(); var t0 = 0;
+        requestAnimationFrame(function traza(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1700), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; corte.setAttribute('width', (416 * q).toFixed(1)); if (k < 1) requestAnimationFrame(traza); });
+      }); }, { threshold: 0.6 });
+      ioDib.observe(document.querySelector('.calc .dibujo'));
+    }
   })();
 
   /* Contacto: en vez de abrir el programa de correo (que en algunos equipos lleva al buscador), una ventana con la dirección */
@@ -1558,6 +1858,10 @@
     var b = document.getElementById('ideas-btn'), l = document.getElementById('ideas-lista'); if (!b) return;
     b.addEventListener('click', function () { var abrir = l.hidden; l.hidden = !abrir; b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
     l.addEventListener('click', function (e) { if (e.target.closest('a, button')) { l.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+    /* Las dos muestras de la portada del móvil: botones A y B, o la dirección con ?portada=b */
+    function muestra(m) { document.body.classList.toggle('portada-b', m === 'b'); }
+    muestra(/[?&]portada=b/.test(location.search) ? 'b' : 'a');
+    [].forEach.call(l.querySelectorAll('[data-portada]'), function (bt) { bt.addEventListener('click', function () { muestra(bt.dataset.portada); mostrar('inicio'); }); });
   })();
 
   alScroll();

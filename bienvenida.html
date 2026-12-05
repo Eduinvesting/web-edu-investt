@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Página a la que se llega al confirmar la suscripción. No se indexa ni lleva contador de visitas. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Ya estás dentro — La Letra Pequeña</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <style>
+    /* Bienvenida en estilo «Papel y tinta». Rutas absolutas, sin nada de fuera. */
+    @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("/fonts/SourceSans3-latin.woff2") format("woff2"); }
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --borde: #D9D6CC; --regla: #E4E1D7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); font-family: "Source Sans 3", Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    header { padding: 14px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--borde); }
+    header a { display: inline-flex; align-items: center; min-height: 48px; }
+    header img { height: 30px; width: auto; display: block; }
+    main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 48px 16px 64px; }
+    .hoja { position: relative; width: min(680px, 100%); background: var(--hoja); padding: clamp(28px, 6vw, 56px); box-shadow: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); }
+    .cab { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; margin-bottom: 24px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+    h1 { margin: 0 0 14px; font-size: clamp(2.1rem, 6.4vw, 3.2rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+    .mark { padding: 0 .15em; margin: 0 -.15em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 85% / 100% 62%; }
+    .lead { margin: 0 0 30px; font-size: 1.25rem; color: var(--boli); font-weight: 600; line-height: 1.35; max-width: 32ch; }
+    ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); counter-reset: paso; }
+    li { counter-increment: paso; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 10px; padding: 18px 0; border-bottom: 1px solid var(--regla); }
+    li::before { content: counter(paso); font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: var(--boli); font-variant-numeric: tabular-nums; }
+    li b { display: block; font-size: 1.12rem; }
+    li p { margin: 2px 0 0; color: var(--gris); }
+    li a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
+    .sello { position: absolute; top: -16px; right: 22px; padding: 3px 12px; border: 2.5px solid #1E6B3A; border-radius: 4px; color: #1E6B3A; background: var(--hoja); font-weight: 800; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) .5s both; }
+    @keyframes sellazo { from { opacity: 0; scale: 1.9; } to { opacity: 1; scale: 1; } }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; }
+    .cta.sec { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
+    .pie { margin: 26px 0 0; padding-top: 12px; border-top: 1px dashed var(--borde); font-size: .82rem; color: var(--gris2); }
+    footer { padding: 20px clamp(16px, 5vw, 64px) 28px; border-top: 1px solid var(--borde); font-size: .82rem; color: var(--gris2); }
+    footer p { max-width: 80ch; margin: 0 auto 6px; }
+    footer a { color: var(--gris); display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; }
+    :focus-visible { outline: 2px solid var(--boli); outline-offset: 3px; }
+    @media (max-width: 560px) { header img { height: 24px; } .sello { right: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .sello { animation: none; } }
+  </style>
+</head>
+<body>
+  <header><a href="/"><img src="/logo-cabecera.png" alt="EduInvest · La Letra Pequeña" width="853" height="200" /></a></header>
+  <main>
+    <div class="hoja">
+      <span class="sello">Confirmado</span>
+      <div class="cab"><span>La Letra Pequeña</span><span>Bienvenida</span></div>
+      <h1>Hecho. <span class="mark">Ya estás dentro.</span></h1>
+      <p class="lead" id="cuando">El primer número llega el lunes 11 de enero, a las 8:00.</p>
+      <ol>
+        <li><div><b>Guarda mi dirección en tus contactos.</b><p>Es la dirección desde la que te ha llegado el correo de confirmación. Así los lunes llego a tu bandeja principal y no a «Promociones» ni a «Spam».</p></div></li>
+        <li><div><b>Mientras llega el lunes, empieza por aquí.</b><p>Una ruta de lectura, producto a producto, para saber por dónde entrar. <a href="/#empieza">Abrir «Empieza aquí»</a></p></div></li>
+        <li><div><b>Si algo no se entiende, dímelo.</b><p>Escríbeme a consultas@eduinvest.es. No doy consejos sobre tu caso; sí explico mejor lo que haya quedado oscuro.</p></div></li>
+      </ol>
+      <div class="acciones">
+        <a class="cta" href="/">Volver a la portada</a>
+        <a class="cta sec" href="https://www.instagram.com/eduinvest.es/" target="_blank" rel="noopener">Instagram · @eduinvest.es</a>
+      </div>
+      <p class="pie">Puedes darte de baja cuando quieras, con un clic, desde el pie de cualquier correo.</p>
+    </div>
+  </main>
+  <footer>
+    <p>El contenido de esta página web, así como el material distribuido a través de la newsletter 'La Letra Pequeña', tiene un carácter exclusivamente educativo, divulgativo e informativo. En ningún caso constituye asesoramiento financiero, legal, fiscal o una recomendación de inversión en activos financieros.</p>
+    <p><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></p>
+  </footer>
+  <script>
+    /* Si la dirección trae datos añadidos (por ejemplo, de la confirmación), se quitan de la barra: no se guardan ni se envían a nadie. */
+    if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+    /* Pasado el primer número, la frase ya no habla del 11 de enero. */
+    if (Date.now() > Date.UTC(2027, 0, 11, 7, 0)) document.getElementById('cuando').textContent = 'El próximo número llega el lunes, a las 8:00.';
+  </script>
+</body>
+</html>

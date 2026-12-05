@@ -1,0 +1,10 @@
+# GitHub Pages construye esta web con Jekyll. Aquí solo se le dice qué archivos
+# del taller NO se publican en eduinvest.es. Siguen en el repositorio: no se borra nada.
+exclude:
+  - CLAUDE.md
+  - ESTADO.md
+  - README.md
+  - docs
+  - preview-mercury.html
+  - muestras-portada.html
+  - "IMAGEN EDU TRADING.png"
