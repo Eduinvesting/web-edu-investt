@@ -145,6 +145,14 @@
     /* ---------- Hoja que pasa página: «Qué recibes» ---------- */
     .recibes { position: relative; z-index: 2; background: var(--hoja); border-top: 1px solid var(--borde); border-radius: 10px 10px 0 0; box-shadow: 0 -24px 60px rgba(28,34,48,.14); padding: 110px var(--margen) 100px; min-height: 100vh; }
     .recibes .titulo { margin-bottom: 56px; }
+    /* Vídeo de presentación (paso 3.16): se descarga solo al pulsar play */
+    .video-pres { position: relative; z-index: 2; background: var(--hoja); padding: 40px var(--margen) 110px; }
+    .video-pres .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 56px; align-items: center; max-width: 960px; margin: 0 auto; }
+    .video-pres .titulo { margin-bottom: 18px; }
+    .video-pres p { color: var(--gris); max-width: 46ch; }
+    .video-pres .marco { position: relative; aspect-ratio: 9 / 16; width: 100%; border-radius: 18px; overflow: hidden; background: var(--tinta); box-shadow: 0 18px 50px rgba(28,34,48,.22); }
+    .video-pres video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-pres .nota { font-size: .85rem; color: var(--gris2); margin-top: 14px; }
     .lista { border-top: 1px solid var(--tinta); }
     .lista > div { padding: 28px 0; border-bottom: 1px solid var(--regla); display: grid; grid-template-columns: 12em 1fr; gap: 28px; align-items: baseline; opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
     .lista b { justify-self: start; white-space: nowrap; font-size: 1.6rem; font-weight: 600; background-image: var(--trazo); background-repeat: no-repeat; background-size: 0% 60%; background-position: 0 85%; padding: 0 .15em; margin: 0 -.15em; transition: background-size .9s cubic-bezier(.2,.8,.2,1) .35s; }
@@ -672,6 +680,9 @@
       .datos { gap: 22px 28px; }
       .recibes { padding: 72px var(--margen) 80px; min-height: 0; border-radius: 0; box-shadow: none; }
       .recibes .titulo { margin-bottom: 32px; }
+      .video-pres { padding: 8px var(--margen) 72px; }
+      .video-pres .cuerpo { grid-template-columns: 1fr; gap: 28px; }
+      .video-pres .marco { max-width: 320px; margin: 0 auto; }
       .parati { padding: 0 var(--margen) 80px; }
       .parati .cuerpo { padding-top: 40px; }
       .parati .dos { grid-template-columns: 1fr; gap: 36px; }
@@ -852,6 +863,23 @@
       <div><b>Lunes, 8:00</b><p>Un Concepto: un tema del dinero explicado a fondo en cinco o siete minutos. Las comisiones de un fondo, qué es de verdad la deuda pública, qué hay dentro de un índice.</p></div>
       <div><b>Algunos jueves</b><p>Un Análisis: mi lectura de algo que acaba de pasar, con fecha y con fecha de revisión. Luego reviso en público si acerté o no.</p></div>
       <div><b>Nunca</b><p>Consejos personalizados, recomendaciones sobre qué hacer con tu dinero ni publicidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Vídeo de presentación (3.16) ============ -->
+<section class="video-pres" id="video" aria-labelledby="video-titulo">
+  <div class="cuerpo">
+    <div>
+      <h2 class="titulo" id="video-titulo">Por qué existe EduInvest, en un minuto.</h2>
+      <p>Nadie nos enseña a manejar el dinero, y el camino fácil siempre está bien señalizado. Este vídeo cuenta por qué escribo «La Letra Pequeña».</p>
+      <p class="nota">Dura 1 min 15 s, lleva subtítulos y no se descarga hasta que pulsas play.</p>
+    </div>
+    <div class="marco">
+      <video controls playsinline preload="none" poster="/video/presentacion.jpg" width="720" height="1280" aria-label="Vídeo de presentación de EduInvest y La Letra Pequeña">
+        <source src="/video/presentacion.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo. <a href="/video/presentacion.mp4">Descárgalo aquí</a>.
+      </video>
     </div>
   </div>
 </section>
