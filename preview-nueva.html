@@ -1982,8 +1982,11 @@
   alScroll();
 
   /* Formulario de Beehiiv: se carga solo cuando el visitante lo pide (sin cookies hasta entonces) */
+  /* Embudo (B6): cuenta, sin cookies, quién pulsa «Suscribirme» y quién abre el formulario (contador.js) */
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#suscribirme"], a[href="/#suscribirme"]'); if (a && window.contarEvento) window.contarEvento('pulsa-suscribirme'); });
   var cargar = document.getElementById('cargar-form'), caja = document.getElementById('formulario');
   cargar.addEventListener('click', function () {
+    if (window.contarEvento) window.contarEvento('abre-formulario');
     // Sin cookie de procedencia (bhv_attribution): Beehiiv solo la crea si ve etiquetas de campaña en la dirección o una web de origen.
     try {
       var dir = new URL(location.href), quitadas = false;

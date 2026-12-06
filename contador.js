@@ -8,6 +8,7 @@
    Privacy Control), en marcos ni en navegadores automáticos.
    Páginas normales: cuenta sola al cargar.
    Portada (data-manual): cuenta cada pestaña con contar('/#pestaña').
+   Eventos: contarEvento('pulsa-suscribirme') y contarEvento('abre-formulario').
    Explicado en privacidad.html §10.
 ============================================================ */
 (function () {
@@ -33,6 +34,13 @@
     });
   }
   w.contar = function (p) { if (permitido) cuandoVisible(function () { enviar(p); }); };
+  /* Eventos (B6, 6-dic): cuántas veces se pulsa «Suscribirme» y se abre el formulario. Anónimo, sin cookies. */
+  w.contarEvento = function (nombre) {
+    if (!permitido) return;
+    var url = DESTINO + '?p=' + encodeURIComponent(nombre) + '&t=' + encodeURIComponent(nombre) + '&e=true&rnd=' + Math.random().toString(36).slice(2, 7);
+    try { if (n.sendBeacon && n.sendBeacon(url)) return; } catch (e) {}
+    var img = new Image(1, 1); img.src = url;
+  };
   var cola = w.contarCola || []; w.contarCola = null;
   var yo = d.currentScript;
   if (yo && yo.hasAttribute('data-manual')) cola.forEach(w.contar);

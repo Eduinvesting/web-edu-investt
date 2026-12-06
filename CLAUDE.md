@@ -13,7 +13,7 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 ## Cómo trabajar con el usuario
 
 - **Escribe siempre en español** (castellano de España). El usuario no es programador: explica los pasos de forma sencilla, numerados y con enlaces clicables.
-- Avanzamos **sección a sección**. Antes de un cambio grande de diseño, crea una página de prueba aparte (como `preview-mercury.html`) y no toques `index.html` hasta que el usuario la apruebe.
+- Avanzamos **sección a sección**. Fotos de Edu: `edu.webp` y `edu.jpg` (la original de 1,8 MB y `preview-mercury.html` se borraron el 6-dic con el sí de Edu; están en el historial de git). Antes de un cambio grande de diseño, crea una página de prueba aparte (como `preview-ideas.html`) y no toques `index.html` hasta que el usuario la apruebe.
 - Cuando termines un cambio, da siempre la URL donde verlo (ver "Publicación").
 - **Rigor en los datos:** es una marca que se vende por el rigor. Toda cifra financiera de un artículo debe estar verificada con una fuente; si no puedes verificarla, márcala como "ejemplo ilustrativo" o no la pongas.
 
@@ -23,8 +23,6 @@ Tono: transparencia radical, rigor analítico, disciplina, anti-vendehumos. Est�
 |---|---|
 | `index.html` | **La web en producción**, generada desde `preview-ideas.html` (ver abajo). Un único archivo HTML + CSS + JS. |
 | `preview-ideas.html` | Página de trabajo: aquí se hacen los cambios antes de que Edu los apruebe. |
-| `preview-mercury.html` | Versión de prueba con el formato de mercury.com. Pendiente de aprobación. Formularios **no** conectados. `noindex`. |
-| `IMAGEN EDU TRADING.png` | Foto de Edu (vertical, 1086×1448, 1,8 MB). **El nombre tiene espacios** → en HTML se escribe `IMAGEN%20EDU%20TRADING.png`. |
 | `ESTADO.md` | Estado del proyecto, decisiones y tareas pendientes. Actualízalo al terminar cada tarea. |
 | `docs/DISENO-MERCURY.md` | Análisis del diseño de Mercury y cómo se tradujo a la marca. |
 | `docs/TRASPASO.md` | Traspaso completo del chat cloud: historial con commits, decisiones (también las descartadas), preferencias de diseño, ideas, Beehiiv, problemas técnicos y preguntas sin contestar. |

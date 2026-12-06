@@ -10,7 +10,7 @@ description: Comprueba visualmente una página de la web de @eduinvest (index.ht
 ```bash
 node .claude/skills/verificar-web/capturas.js index.html
 # o
-node .claude/skills/verificar-web/capturas.js preview-mercury.html /ruta/de/salida
+node .claude/skills/verificar-web/capturas.js preview-ideas.html /ruta/de/salida
 ```
 
 - 1.º argumento: archivo HTML del proyecto (por defecto `index.html`).
