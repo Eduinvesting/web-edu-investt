@@ -75,7 +75,7 @@ Cada número se envía **solo por correo** (Beehiiv, «Email only», lunes a las
 
 **Nº 1 (el oro, 11-ene-2027):** `articulos/oro-activo-refugio.html` ya existe (versión de ejemplo, `noindex`), y la web y otros enlaces ya apuntan a esa dirección. Se mantiene la dirección y se actualiza **en su sitio**, no por `_programados`, que nunca sobrescribe:
 1. Cuando el texto de Edu esté revisado (hacia el 27-dic), Claude prepara la nueva versión en ese mismo archivo y se la enseña a Edu en una copia local, con la diferencia frente a la de ejemplo.
-2. Con su sí, se sube el viernes 8-ene o el domingo 10-ene, con `noindex` y `<meta name="fecha-salida" content="2027-01-11" />`. La versión de ejemplo queda en el historial de git (anota su commit en ESTADO.md antes de cambiarla).
+2. Con su sí, se sube el viernes 11-dic o el domingo 13-dic (Nº 1, que sale el lunes 14-dic-2026; cambio de Edu del 7-dic), con `noindex` y `<meta name="fecha-salida" content="2026-12-14" />`. La versión de ejemplo queda en el historial de git (anota su commit en ESTADO.md antes de cambiarla).
 3. Mientras tanto, los botones «de ejemplo» de la web llevan ya al texto final; el lunes, `publicados.json` los cambia a «Leer el Nº 01».
 4. **No pongas `fecha-salida` a la versión de ejemplo**: el 11-ene se indexaría el ejemplo si el texto de Edu no hubiera llegado.
 
