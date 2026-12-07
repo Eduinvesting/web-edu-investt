@@ -50,7 +50,7 @@
       <span class="sello">Confirmado</span>
       <div class="cab"><span>La Letra Pequeña</span><span>Bienvenida</span></div>
       <h1>Hecho. <span class="mark">Ya estás dentro.</span></h1>
-      <p class="lead" id="cuando">El primer número llega el lunes 11 de enero, a las 8:00.</p>
+      <p class="lead" id="cuando">El primer número llega el lunes 14 de diciembre, a las 8:00.</p>
       <ol>
         <li><div><b>Guarda mi dirección en tus contactos.</b><p>Es la dirección desde la que te ha llegado el correo de confirmación. Así los lunes llego a tu bandeja principal y no a «Promociones» ni a «Spam».</p></div></li>
         <li><div><b>Mientras llega el lunes, empieza por aquí.</b><p>Una ruta de lectura, producto a producto, para saber por dónde entrar. <a href="/#empieza">Abrir «Empieza aquí»</a></p></div></li>
@@ -70,8 +70,8 @@
   <script>
     /* Si la dirección trae datos añadidos (por ejemplo, de la confirmación), se quitan de la barra: no se guardan ni se envían a nadie. */
     if (location.search || location.hash) history.replaceState(null, '', location.pathname);
-    /* Pasado el primer número, la frase ya no habla del 11 de enero. */
-    if (Date.now() > Date.UTC(2027, 0, 11, 7, 0)) document.getElementById('cuando').textContent = 'El próximo número llega el lunes, a las 8:00.';
+    /* Pasado el primer número, la frase ya no habla del 14 de diciembre. */
+    if (Date.now() > Date.UTC(2026, 11, 14, 7, 0)) document.getElementById('cuando').textContent = 'El próximo número llega el lunes, a las 8:00.';
   </script>
 </body>
 </html>
