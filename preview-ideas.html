@@ -54,7 +54,7 @@
     @font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-latin.woff2") format("woff2"); }
     @font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("fonts/SourceSans3-italic-latin.woff2") format("woff2"); }
 
-    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #6B7280; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E");
+    :root { --papel: #F5F4EF; --hoja: #FFFFFF; --tinta: #1C2230; --gris: #4A5160; --gris2: #5F6673; --boli: #1C4FA3; --regla: #E4E1D7; --borde: #D9D6CC; --marca: rgba(255,230,0,.75); --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E");
       --sombra-hoja: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); --margen: clamp(24px, 6vw, 96px); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -320,6 +320,10 @@
     .form-espera { display: flex; align-items: center; gap: 10px; min-height: 58px; margin: 0; border-bottom: 2px solid var(--borde); color: var(--gris2); font-style: italic; font-size: 1.1rem; }
     .form-espera .lc-cursor { flex: none; width: 2px; height: 1.4em; background: var(--boli); animation: parpadeo 1.1s steps(1) infinite; }
     .form-espera a { font-style: normal; font-weight: 600; }
+    /* Auditoría DEV-005 (7-dic): la caja del formulario solo toma alturas reales (ver el script) */
+    .beehiiv-embed-wrapper { overflow: hidden; transition: height .2s ease; }
+    .form-aparte { margin: 10px 0 0; font-size: .95rem; color: var(--gris); }
+    .form-aparte a { font-weight: 600; }
     .form-espera.ya-suscrito { display: block; padding: 12px 0; font-style: normal; font-size: 1rem; color: var(--tinta); line-height: 1.5; }
 
 
@@ -362,6 +366,11 @@
     .calc .leyenda-barra { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
     .calc .leyenda-barra i { flex: none; width: 22px; height: 14px; background-color: #FFE600; background-image: repeating-linear-gradient(45deg, rgba(28,34,48,.22) 0 2px, transparent 2px 7px); }
     .calc .nota { font-size: .95rem; color: var(--gris2); margin-top: 18px; }
+    /* Auditoría DEV-002 (7-dic): si un dato está fuera de rango, se avisa y la cuenta se pausa (no se calcula en silencio con otro número) */
+    .calc .c-aviso { margin: 6px 0 0; font-size: .95rem; font-weight: 600; color: #B42318; }
+    .calc input[aria-invalid="true"] { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
+    .calc .salida .grande, .calc .salida .claves, .calc .salida .dibujo { transition: opacity .3s; }
+    .calc .salida.en-pausa .grande, .calc .salida.en-pausa .claves, .calc .salida.en-pausa .dibujo { opacity: .25; }
 
     /* 6 · Papel rasgado */
     .rasgo-sombra { position: relative; z-index: 3; height: 26px; margin-bottom: -26px; filter: drop-shadow(0 3px 2px rgba(28,34,48,.10)); pointer-events: none; scroll-margin-top: 160px; }
@@ -831,6 +840,7 @@
   </ul>
 </header>
 
+<main id="contenido">
 <!-- ============ Portada ============ -->
 <div class="vista activa" id="inicio" data-vista>
 <section class="portada" aria-label="Portada">
@@ -1031,10 +1041,10 @@
     <p class="intro">Una comisión de gestión del 1 % parece poca cosa. Pero se cobra cada año sobre todo lo acumulado, y el interés compuesto también trabaja para ella. Cambia los supuestos y mira cuánto se lleva.</p>
     <div class="rejilla">
       <form id="calc-form" novalidate>
-        <div><label for="c-dinero">Dinero que inviertes <small>(€)</small></label><input id="c-dinero" type="number" inputmode="decimal" min="0" step="1000" value="10000" /></div>
+        <div><label for="c-dinero">Dinero que inviertes <small>(€)</small></label><input id="c-dinero" type="number" inputmode="decimal" min="0" step="1000" value="10000" /><p class="c-aviso" id="c-dinero-aviso" aria-live="polite" hidden></p></div>
         <div><div class="anos"><label for="c-anos">Años</label><output id="c-anos-v" for="c-anos">20 años</output></div><input id="c-anos" type="range" min="1" max="40" step="1" value="20" /></div>
-        <div><label for="c-rent">Rentabilidad anual supuesta, antes de comisiones <small>(%)</small></label><input id="c-rent" type="number" inputmode="decimal" min="-10" max="20" step="0.5" value="5" /></div>
-        <div><label for="c-comi">Comisión anual <small>(%)</small></label><input id="c-comi" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="1" /></div>
+        <div><label for="c-rent">Rentabilidad anual supuesta, antes de comisiones <small>(%)</small></label><input id="c-rent" type="number" inputmode="decimal" min="-10" max="20" step="0.5" value="5" /><p class="c-aviso" id="c-rent-aviso" aria-live="polite" hidden></p></div>
+        <div><label for="c-comi">Comisión anual <small>(%)</small></label><input id="c-comi" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="1" /><p class="c-aviso" id="c-comi-aviso" aria-live="polite" hidden></p></div>
       </form>
       <div class="salida">
         <p class="grande" id="c-grande"></p>
@@ -1432,6 +1442,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer id="pie">
   <div class="cuerpo">
@@ -1688,6 +1699,24 @@
     var pct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
     function num(id, min, max, def) { var v = parseFloat(String(document.getElementById(id).value).replace(',', '.')); if (isNaN(v)) v = def; return Math.min(max, Math.max(min, v)); }
     function el(id) { return document.getElementById(id); }
+    /* Auditoría DEV-002 (7-dic): antes, un 30 % se calculaba al 20 % sin decirlo. Ahora cada campo avisa y la cuenta espera al dato bueno. */
+    var miles = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: 'always' });
+    var rangos = [['c-dinero', 0, 100000000, ' €'], ['c-rent', -10, 20, ' %'], ['c-comi', 0, 5, ' %']];
+    function revisar() {
+      var bien = true;
+      rangos.forEach(function (r) {
+        var campo = el(r[0]), aviso = el(r[0] + '-aviso'), txt = String(campo.value).trim().replace(',', '.'), v = parseFloat(txt), m = '';
+        if (txt === '' || isNaN(v)) m = 'Escribe una cifra.';
+        else if (v < r[1]) m = 'El mínimo es ' + miles.format(r[1]) + r[3] + '.';
+        else if (v > r[2]) m = 'El máximo es ' + miles.format(r[2]) + r[3] + '.';
+        aviso.textContent = m; aviso.hidden = !m;
+        if (m) { campo.setAttribute('aria-invalid', 'true'); campo.setAttribute('aria-describedby', aviso.id); bien = false; }
+        else { campo.removeAttribute('aria-invalid'); campo.removeAttribute('aria-describedby'); }
+      });
+      document.querySelector('.calc .salida').classList.toggle('en-pausa', !bien);
+      if (!bien) el('c-texto').textContent = 'Corrige el dato marcado en rojo para ver la cuenta.';
+      return bien;
+    }
     var W = 400, H = 200, ahora = null, rueda = 0;
     /* pinta las cifras y el dibujo de un estado (dinero, años, rentabilidad, comisión) */
     function pintar(s) {
@@ -1707,6 +1736,7 @@
       el('c-punto-con').setAttribute('cx', W); el('c-punto-con').setAttribute('cy', yb);
     }
     function calcular() {
+      if (!revisar()) return;
       var obj = { P: num('c-dinero', 0, 100000000, 10000), n: num('c-anos', 1, 40, 20), r: num('c-rent', -10, 20, 5) / 100, c: num('c-comi', 0, 5, 1) / 100 };
       var anos = obj.n + (obj.n === 1 ? ' año' : ' años');
       el('c-anos-v').textContent = anos; el('c-anos-eje').textContent = anos;
@@ -2094,15 +2124,30 @@
     var hueco = document.createElement('div'); hueco.className = 'beehiiv-embed-wrapper'; hueco.appendChild(s);
     var espera = document.createElement('p'); espera.className = 'form-espera'; espera.setAttribute('role', 'status');
     espera.innerHTML = '<span class="lc-cursor" aria-hidden="true"></span>Cargando el formulario…';
-    cargar.replaceWith(espera); espera.after(hueco); caja.querySelector('p').textContent = 'Escribe tu correo y pulsa Suscribirme. Recibirás un mensaje para confirmar la suscripción.';
+    /* Auditoría DEV-005 (7-dic): cada vez que Beehiiv mide su formulario, estira el recuadro a 2000 px y luego lo encoge.
+       Eso dejaba un hueco enorme y, en ordenador, el cambio de tamaño de la página le hacía volver a medir (parpadeo).
+       La caja se queda con la última altura real (menos de 1200 px, que cubre el CAPTCHA) mientras Beehiiv mide. */
+    var listo = false;
+    function fijar() {
+      var fr = hueco.querySelector('iframe'); if (!fr || !fr.parentElement || fr.parentElement.style.height === '0px') return;
+      var alto = parseFloat(fr.style.height) || fr.offsetHeight;
+      if (alto > 20 && alto < 1200 && hueco.style.height !== alto + 'px') hueco.style.height = alto + 'px';
+      if (alto > 20 && alto < 1200 && !listo) { listo = true; espera.remove(); }
+    }
+    hueco.style.height = '0px';
+    new MutationObserver(fijar).observe(hueco, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+    var aparte = document.createElement('p'); aparte.className = 'form-aparte';
+    aparte.innerHTML = '¿No te deja suscribirte? <a href="https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4" target="_blank" rel="noopener">Ábrelo en una página aparte</a>.';
+    cargar.replaceWith(espera); espera.after(hueco); hueco.after(aparte); caja.querySelector('p').textContent = 'Escribe tu correo y pulsa Suscribirme. Recibirás un mensaje para confirmar la suscripción.';
+    aparte.querySelector('a').addEventListener('click', function () { if (window.contarEvento) window.contarEvento('abre-formulario-aparte'); });
     var t0 = Date.now(), avisado = false, yaSuscrito = false;
     s.addEventListener('beehiiv:form-suppressed', function () {
-      yaSuscrito = true; espera.classList.add('ya-suscrito');
+      yaSuscrito = true; aparte.remove(); espera.classList.add('ya-suscrito');
       espera.innerHTML = 'Desde este navegador ya te has suscrito: revisa tu correo (también spam y promociones).&nbsp;<a href="https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4" target="_blank" rel="noopener">¿Otro correo? Ábrelo aquí</a>';
     });
     (function mirar() {
       if (yaSuscrito) return;
-      if (hueco.getBoundingClientRect().height > 20) { espera.remove(); return; }
+      if (listo) return;
       if (!avisado && Date.now() - t0 > 8000) { avisado = true; espera.innerHTML = 'Tarda más de lo normal.&nbsp;<a href="https://subscribe-forms.beehiiv.com/v3/forms/b6e7bdab-3931-4b77-bd06-ce20ce3ce6f4" target="_blank" rel="noopener">Abrir el formulario en otra pestaña</a>'; }
       if (Date.now() - t0 < 60000) setTimeout(mirar, 200);
     })();
