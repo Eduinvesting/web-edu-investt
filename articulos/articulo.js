@@ -61,15 +61,24 @@
     };
     var terminos = Object.keys(G).sort(function (a, b) { return b.length - a.length; });
     var letra = /[a-záéíóúñü]/i;
+    /* Palabras que también se usan con otro sentido («explicado a fondo», «en el fondo», «comisión de depósito»): ahí no se subrayan.
+       Si la primera aparición no vale, se sigue buscando la siguiente (arreglo del repaso del 8-dic; igual que en la portada). */
+    var otroSentido = {
+      'fondo': /(?:^|[^a-záéíóúñü])(?:a|al|en el|sin|doble|toca|tocar|tocó|tocado|tocando|mar de|música de|ruido de|telón de|cuestión de|problema de|razón de)\s$/i,
+      'depósito': /comisi(?:ón|ones) de\s$/i
+    };
     function envolver(zona, t) {
       var w = document.createTreeWalker(zona, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest('a, button, h1, h2, h3, .termino, .nota-margen, .databox-value, .article-databox-label, .article-analogy-label') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
       var n;
       while ((n = w.nextNode())) {
-        var i = n.data.toLowerCase().indexOf(t);
-        if (i < 0 || letra.test(n.data.charAt(i - 1)) || letra.test(n.data.charAt(i + t.length))) continue;
-        var r = n.splitText(i); r.splitText(t.length);
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'termino'; b.dataset.t = t; b.setAttribute('aria-expanded', 'false'); b.textContent = r.data;
-        r.parentNode.replaceChild(b, r); return;
+        var bajo = n.data.toLowerCase(), i = -1;
+        while ((i = bajo.indexOf(t, i + 1)) >= 0) {
+          if (letra.test(bajo.charAt(i - 1)) || letra.test(bajo.charAt(i + t.length))) continue;
+          if (otroSentido[t] && otroSentido[t].test(bajo.slice(Math.max(0, i - 24), i))) continue;
+          var r = n.splitText(i); r.splitText(t.length);
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'termino'; b.dataset.t = t; b.setAttribute('aria-expanded', 'false'); b.textContent = r.data;
+          r.parentNode.replaceChild(b, r); return;
+        }
       }
     }
     terminos.forEach(function (t) { envolver(cuerpo, t); });
