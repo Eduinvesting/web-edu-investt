@@ -40,6 +40,16 @@
   (function () {
     if (!cuerpo) return;
     var G = {
+      'activo': 'Cualquier cosa en la que se puede invertir y que tiene un valor: acciones, bonos, oro o una vivienda.',
+      'bono': 'Un préstamo que haces a un Estado o a una empresa: te paga intereses y te devuelve el dinero en una fecha fijada.',
+      'letras del tesoro': 'Deuda del Estado español a corto plazo: de 3 a 12 meses. Pagas algo menos de 1.000 € por cada letra y recibes 1.000 € al vencimiento.',
+      'poder adquisitivo': 'Lo que puedes comprar con tu dinero. Si los precios suben más que tus ahorros, tienes el mismo dinero pero compras menos.',
+      'subasta': 'La forma en que el Tesoro vende su deuda: los inversores pujan, y de las pujas aceptadas sale el tipo de interés medio.',
+      'dato adelantado': 'La primera estimación de la inflación del mes, que el INE publica a final de mes. El dato definitivo sale unas dos semanas después y puede cambiar algo.',
+      'bancos centrales': 'Las instituciones públicas que gestionan la moneda de un país o de una zona, fijan los tipos de interés oficiales y guardan las reservas, entre ellas oro. En la zona euro es el BCE.',
+      'en neto': 'Compras menos ventas. Si un banco central compra 10 toneladas y vende 3, su compra neta es de 7.',
+      'onza': 'La onza troy, la medida habitual de los metales preciosos: 31,1 gramos.',
+      'reserva de valor': 'Algo que conserva su capacidad de compra con el paso del tiempo y permite guardar riqueza para más adelante.',
       'tipos de interés reales': 'El tipo de interés menos la inflación esperada. Si un bono paga un 4 % y se espera un 3 % de inflación, el tipo real ronda el 1 %.',
       'coste de oportunidad': 'Lo que dejas de ganar por elegir una opción en vez de la siguiente mejor. Tener dinero parado cuesta lo que habría rendido en otra parte.',
       'inflación': 'La subida general de los precios. Con un 3 % de inflación, 100 € de hoy compran dentro de un año lo que hoy cuesta unos 97 €.',
@@ -93,7 +103,7 @@
     function abrirG(b) {
       if (activo && activo !== b) { activo.setAttribute('aria-expanded', 'false'); activo.removeAttribute('aria-describedby'); }
       activo = b; var t = b.dataset.t;
-      glosa.querySelector('b').textContent = t === 'tae' ? 'TAE' : t.charAt(0).toUpperCase() + t.slice(1);
+      glosa.querySelector('b').textContent = t === 'tae' ? 'TAE' : t === 'letras del tesoro' ? 'Letras del Tesoro' : t.charAt(0).toUpperCase() + t.slice(1);
       glosa.querySelector('span').textContent = G[t];
       glosa.hidden = false; b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'glosa'); colocarG();
     }
