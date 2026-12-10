@@ -31,6 +31,7 @@
     li a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
     .sello { position: absolute; top: -16px; right: 22px; padding: 3px 12px; border: 2.5px solid #1E6B3A; border-radius: 4px; color: #1E6B3A; background: var(--hoja); font-weight: 800; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) .5s both; }
     @keyframes sellazo { from { opacity: 0; scale: 1.9; } to { opacity: 1; scale: 1; } }
+    .ultimo { margin: -18px 0 30px; font-weight: 600; } .ultimo a { color: var(--tinta); text-underline-offset: 4px; }
     .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 600; border-radius: 3px; }
     .cta.sec { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
@@ -71,8 +72,29 @@
   <script>
     /* Si la dirección trae datos añadidos (por ejemplo, de la confirmación), se quitan de la barra: no se guardan ni se envían a nadie. */
     if (location.search || location.hash) history.replaceState(null, '', location.pathname);
-    /* Pasado el primer número, la frase ya no habla del 14 de diciembre. */
-    if (Date.now() > Date.UTC(2026, 11, 14, 7, 0)) document.getElementById('cuando').textContent = 'El próximo número llega el lunes, a las 8:00.';
+    /* Repaso del 10-dic: pasado el primer número, la frase dice la fecha del próximo lunes y enlaza al último número publicado
+       (de articulos/publicados.json, mismo dominio, sin cookies; solo los que ya han salido, desde las 8:00 de su fecha). */
+    (function () {
+      var ahora = Date.now(), primero = Date.UTC(2026, 11, 14, 7, 0); if (ahora < primero) return;
+      var meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      var lunes = primero; while (lunes <= ahora) lunes += 7 * 864e5;
+      var d = new Date(lunes), p = document.getElementById('cuando');
+      p.textContent = 'Tu primer número llega el lunes ' + d.getUTCDate() + ' de ' + meses[d.getUTCMonth()] + ', a las 8:00.';
+      if (!window.fetch) return;
+      fetch('/articulos/publicados.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+        if (!Array.isArray(lista)) return;
+        var ult = null;
+        lista.forEach(function (x) {
+          var f = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x && x.fecha || '');
+          if (!f || !/^\d+$/.test(x.n) || !/^articulos\/[a-z0-9-]+\.html$/.test(x.url) || Date.UTC(+f[1], f[2] - 1, +f[3], 7, 0) > ahora) return;
+          if (!ult || +x.n > +ult.n) ult = x;
+        });
+        if (!ult) return;
+        var q = document.createElement('p'), e = document.createElement('a'), n = +ult.n;
+        q.className = 'ultimo'; e.href = '/' + ult.url; e.textContent = 'Mientras tanto, ya puedes leer el Nº ' + (n < 10 ? '0' + n : n) + (ult.titulo ? ': ' + ult.titulo : '') + ' →';
+        q.appendChild(e); p.parentNode.insertBefore(q, p.nextSibling);
+      }).catch(function () {});
+    })();
   </script>
 </body>
 </html>
