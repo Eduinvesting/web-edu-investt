@@ -18,7 +18,7 @@
     header a { display: inline-flex; align-items: center; min-height: 48px; }
     header img { height: 30px; width: auto; display: block; }
     main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 48px 16px 64px; }
-    .hoja { position: relative; width: min(680px, 100%); background: var(--hoja); padding: clamp(28px, 6vw, 56px); box-shadow: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); }
+    .hoja { position: relative; overflow-x: clip; width: min(680px, 100%); background: var(--hoja); padding: clamp(28px, 6vw, 56px); box-shadow: 0 1px 2px rgba(28,34,48,.08), 0 18px 40px rgba(28,34,48,.10); }
     .cab { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; margin-bottom: 24px; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
     h1 { margin: 0 0 14px; font-size: clamp(2.1rem, 6.4vw, 3.2rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
     .mark { padding: 0 .15em; margin: 0 -.15em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cg fill='%23FFE600'%3E%3Cpath fill-opacity='.62' d='M1.2 3.6C14 2.2 27 3.4 44 2.6S79 3.8 98.9 2l.8 7.6-1 7.4C81 18.4 61 16.8 41 17.7S13 17 .9 18.2L.3 10z'/%3E%3Cpath fill-opacity='.3' d='M.5 8.9C20 8 52 9.6 99.6 8.4l-.9 8.6C81 18.4 61 16.8 41 17.7S13 17 .9 18.2z'/%3E%3Cpath fill-opacity='.3' d='M.3 4.6l3.6-.7-.6 13.8-2.4.5z'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 85% / 100% 62%; }
@@ -29,7 +29,7 @@
     li b { display: block; font-size: 1.12rem; }
     li p { margin: 2px 0 0; color: var(--gris); }
     li a { color: var(--tinta); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; }
-    .sello { position: absolute; top: -16px; right: 22px; padding: 3px 12px; border: 2.5px solid #1E6B3A; border-radius: 4px; color: #1E6B3A; background: var(--hoja); font-weight: 800; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) .5s both; }
+    .sello { position: absolute; top: -16px; right: 22px; padding: 3px 12px; border: 2.5px solid #1E6B3A; border-radius: 4px; color: #1E6B3A; background: var(--hoja); font-weight: 800; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(4deg); animation: sellazo .38s cubic-bezier(.2,1.6,.4,1) .5s backwards; }
     @keyframes sellazo { from { opacity: 0; scale: 1.9; } to { opacity: 1; scale: 1; } }
     .ultimo { margin: -18px 0 30px; font-weight: 600; } .ultimo a { color: var(--tinta); text-underline-offset: 4px; }
     .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }

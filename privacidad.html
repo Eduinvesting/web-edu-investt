@@ -53,6 +53,7 @@
     footer { padding: 0 var(--margen) 40px; text-align: center; font-size: .85rem; color: var(--gris2); }
     footer .inner { max-width: 800px; margin: 0 auto; padding-top: 20px; border-top: 1px solid var(--borde); }
     footer a { color: var(--gris); }
+    footer a { position: relative; } footer a::after { content: ""; position: absolute; inset: -15px -4px; } /* zona de toque de 48 px, sin cambiar el aspecto (12-dic) */
 
     /* Ventana de contacto (igual que en la web) */
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--tinta); color: var(--papel); text-decoration: none; border-radius: 3px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
