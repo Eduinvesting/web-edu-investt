@@ -17,6 +17,18 @@ Desde el 3-dic-2026 **cada artículo tiene su propia página**: `https://eduinve
 Estilo: divulgativo pero riguroso, tuteando al lector, frases directas, sin vender nada. En español de España. Nunca contra la banca ni contra entidades concretas: el enemigo es la letra pequeña.
 
 Estructura del cuerpo:
+0. Arriba del todo, **la idea en una frase** (`<p class="idea"><strong>…</strong></p>`) y, justo debajo, el recuadro fijo **«Si solo tienes un minuto»** (decidido por Edu el 12-dic; solo en los Conceptos): tres puntos en el orden del texto, cada uno con su arranque en negrita y solo con cifras que ya estén en el artículo. Lo escribe Edu; tú lo pules.
+   ```html
+   <aside class="resumen" aria-labelledby="resumen-tit">
+     <p class="resumen-tit" id="resumen-tit">Si solo tienes un minuto</p>
+     <ol>
+       <li><strong>…</strong> …</li>
+       <li><strong>…</strong> …</li>
+       <li><strong>…</strong> …</li>
+     </ol>
+   </aside>
+   ```
+   El estilo ya está en `articulos/articulo.css` (la capitular del primer párrafo sigue funcionando con el recuadro delante). En el correo de Beehiiv: «Si solo tienes un minuto» en negrita y una lista numerada.
 1. `h2` **Introducción**: desmonta la idea simplista que tiene la mayoría. El primer párrafo lleva capitular solo.
 2. `h2` **Desarrollo** (2-3 apartados): argumentos técnicos y mecanismos.
 3. Al menos **una analogía cotidiana** en `.article-analogy` (con `.article-analogy-label`).
