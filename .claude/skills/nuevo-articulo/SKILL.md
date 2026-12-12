@@ -22,10 +22,12 @@ Estructura del cuerpo:
 3. Al menos **una analogía cotidiana** en `.article-analogy` (con `.article-analogy-label`).
 4. Una **caja de datos** `.article-databox` con 3 cifras (`.databox-value` + `.databox-label`) y sus fuentes en `.article-sources`.
 5. 1-2 **citas destacadas** `.article-pullquote`.
-6. Notas al margen opcionales: `<p class="con-nota"><span class="nota-margen" role="note">…</span>…</p>`.
+6. Notas al margen a boli **siempre** (regla de Edu, 8-dic): `<p class="con-nota"><span class="nota-margen" role="note">…</span>…</p>`. Y **todo concepto que no quede bien definido en el texto lleva su definición al pasar el ratón**: si no está en el glosario, se añade (ver punto 4 de abajo). Los textos nuevos de notas y glosario, con el sí de Edu.
 7. `h2` **Conclusión**: la pregunta correcta que debe hacerse el lector.
 8. **Posiciones del autor** (`.article-sources.article-position`) y, si hubo errores, `.article-correction`.
 9. El **aviso educativo propio del artículo** va en `{{AVISO}}` (obligatorio).
+
+**Ideas de pódcast, libros o vídeos (decidido por Edu, 12-dic):** si la idea de un número sale de algo que Edu escuchó o leyó, se nombra. En el artículo, una frase en el texto («Esto se lo escuché a [persona] en [pódcast], episodio [título]») y una línea en Fuentes: «La idea de partida: [pódcast], episodio [título] ([fecha]), con enlace». En el post de Instagram o LinkedIn, se nombra y se etiqueta a la cuenta del pódcast o de la persona. Las cifras siguen necesitando su fuente original: el pódcast da la idea, no el dato.
 
 **Rigor de los datos (no negociable):** cada cifra con una fuente verificable enlazada; si no se puede verificar, se quita o se marca «ejemplo ilustrativo». Al terminar, enumera a Edu las fuentes. Nunca recomiendes comprar o vender un activo concreto.
 
