@@ -151,8 +151,8 @@ footer .copy { margin-top: 32px; font-size: .9rem; color: var(--gris2); }
 /* ===== Piezas del formato de los números (desde el Nº 1, 9-dic-2026; aprobadas por Edu en la página de prueba) ===== */
 /* La idea en una frase, la capitular, la lista numerada, la caja de opinión, el número de la semana y la lista de fuentes */
 .article-body .idea { font-size: 1.25rem; line-height: 1.4; margin-bottom: 8px; }
-.article-body > .idea + h2 { margin-top: 24px; }
-.article-body > .idea + h2 + p::first-letter { float: left; font-size: 4.1em; line-height: .8; font-weight: 700; margin: .07em .09em 0 -.02em; color: var(--tinta); }
+.article-body > .idea + h2, .article-body > .resumen + h2 { margin-top: 24px; }
+.article-body > .idea + h2 + p::first-letter, .article-body > .idea + .resumen + h2 + p::first-letter { float: left; font-size: 4.1em; line-height: .8; font-weight: 700; margin: .07em .09em 0 -.02em; color: var(--tinta); }
 .article-body ol.motivos { margin: 0 0 20px; padding-left: 1.4em; max-width: 62ch; }
 .article-body ol.motivos li { margin-bottom: 6px; padding-left: 4px; }
 .article-body ol.motivos li::marker { font-weight: 700; }
@@ -180,3 +180,9 @@ footer .copy { margin-top: 32px; font-size: .9rem; color: var(--gris2); }
   .nota-margen::after { content: "→"; position: absolute; right: -1.5em; top: 0; }
   .con-nota::after { content: ""; display: block; clear: both; }
 }
+/* «Si solo tienes un minuto»: resumen de tres puntos tras la idea (desde el 12-dic-2026) */
+.article-body .resumen { margin: 20px 0 8px; padding: 16px 20px 6px; background: var(--hoja, #fff); border: 1px solid var(--regla); border-left: 3px solid var(--boli); border-radius: 6px; }
+.article-body .resumen .resumen-tit { font-weight: 700; font-size: .95rem; letter-spacing: .02em; text-transform: uppercase; color: var(--boli); margin: 0 0 8px; }
+.article-body .resumen ol { margin: 0 0 10px; padding-left: 1.3em; }
+.article-body .resumen li { margin-bottom: 8px; line-height: 1.5; }
+.article-body .resumen li::marker { font-weight: 700; }
